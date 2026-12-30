@@ -1,0 +1,382 @@
+<script data-page-node-id="MgZHjbCVc8nXNkTxVhvIgE" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="eJpyQw8puHq0nFIHigOioY" charset="UTF-8"><div data-page-node-id="8oOKMEv0PDa695yRvnabX1">
+<h1 data-page-node-id="O12Q00E3r1o33JCBlBixO3"><!--pnid:wxfcSfrTZvP5ZpZnNuYFv0-->7　轻竞技与社交</h1>
+
+<h2 data-page-node-id="loAQc6zb7atGVYt5JhrBt6"><!--pnid:f56wS8v7Uvc4HeaF4AbpxC-->7.1　榜单矩阵</h2>
+
+<p data-page-node-id="MAoJpHJe1pHCebGOZ3nYdR"><!--pnid:rKYtuGe7yxguNB4grLY084-->v1.0 的四张榜单各自承担了太多目标，也带来了定位授权、自建服务端与冷启动空榜三个成本。v2.0 收敛为三张榜单加一条异步擂台线：好友榜走微信开放数据域，零服务端成本；每日同关榜是唯一全服榜，靠“同题”天然可比；省榜改成手动选省、按人均归一化，不依赖定位。竞技的强度整体下调一档，从“排名”改为“为家乡上分”和“和老友打一局”。</p>
+
+<table data-page-node-id="rcGptv4QtmrqtlxUlkPJg5">
+<caption data-page-node-id="cFBrfsLOeeN3h4tls2y8aH"><!--pnid:xWs6bZ4YPBGaR9IkxKWGVv-->表 7-1　榜单与擂台设计</caption>
+<thead data-page-node-id="b5pfIJT4FGRqdpCX7sl1XV"><tr data-page-node-id="40MzIvE2rjXFqhQ9xEQpNY"><th data-page-node-id="6ppabUaRP6baCrf4ZDW960" style="width:2.4cm"><!--pnid:97V6x62Z7ZwXT8nyZ47Vj6-->玩法</th><th data-page-node-id="K720O2sUUa9CcaqERBlhWC" style="width:3.0cm"><!--pnid:BKtCB5dHvEoKFY9AlDHKaZ-->范围</th><th data-page-node-id="Higyt2W52uHGLhQp2s45b1" style="width:2.2cm"><!--pnid:GFZJbGuKhSFmF45qTn0V7Q-->周期</th><th data-page-node-id="ksyScG2TSUtaPDS62Xry2K" style="width:4.4cm"><!--pnid:MFSJG98kZ3xCDVs4HchkmI-->排序依据</th><th data-page-node-id="54XF1XJ3oBAsCB3EnzxLtR"><!--pnid:3GhmZi3F5VTfw39W31AaHE-->实现</th></tr></thead>
+<tbody data-page-node-id="DkiQANsv31BDOEjLFAFD4r">
+<tr data-page-node-id="lEOkJrwzDkQoEgoJTGKE4B"><td data-page-node-id="QeTLbIEwEP15HRkdesTc7D"><!--pnid:rRqlhG5US6Z4yvtS9790US-->好友榜</td><td data-page-node-id="Z2kSZeHuXZNfm9utdletPk"><!--pnid:8KZW8rrc1u2DE2Xus7a8ti-->微信好友</td><td data-page-node-id="GkTrSFsdFIb0npPFqzJiVT"><!--pnid:nnYtPMf4NVT13aqfNGBUpI-->周榜</td><td data-page-node-id="GTap0NMzgPic9S7aIL7TBb"><!--pnid:pov9LJgvCODP36RnBrWEWD-->本周累计分（每日同关最佳 + 新通关关卡 × 10）</td><td data-page-node-id="kn2t9ewpLWLkAeyY0GnGyw"><!--pnid:O22fjBNVDmAzBl2cIx1wYg-->开放数据域托管，本地校验，不上传服务端</td></tr>
+<tr data-page-node-id="PXAL3Dn5ogNt01OvVHQoLk"><td data-page-node-id="VHlOQ0tF27JaYOJrltv4F5"><!--pnid:8mzxRGOJg1fMYAo3aslmOj-->每日同关榜</td><td data-page-node-id="YuFfUP1Jhi4Cgc3CwnGrJ7"><!--pnid:JkSaNJEydzBxVKCRN0tHwX-->全服</td><td data-page-node-id="PhrsxjyDGkKY7jcNbzhiPe"><!--pnid:NtgFvGDPYenurYkqsFihmt-->日榜</td><td data-page-node-id="NwNdUBv3MRlhevJKFmGbrB"><!--pnid:0CDO1tRcKcnn4x6wH8W3Ay-->当日最佳成绩，分降序、同分用时升序</td><td data-page-node-id="JCUFRiQ56ZhNiDAtf3LXG3"><!--pnid:awCyKcKpUKHwRKme9nOPRv-->云数据库，服务端下发关卡与校验</td></tr>
+<tr data-page-node-id="6L6W8nfYtruskDu36zRJDD"><td data-page-node-id="p2KmqWcGK30E9QOSpyM8JO"><!--pnid:fvjOGvcYxVHdydLVjT0ml8-->省榜</td><td data-page-node-id="QvZxr4EWLAOIRRe1dPsStl"><!--pnid:Sbo3mInyBK681jI0MTjZcm-->手动选择的省份</td><td data-page-node-id="UiN7L20iKxSFkgN2u141og"><!--pnid:JrZjKUZbSQXnuhMcZvHJLL-->周榜</td><td data-page-node-id="ZNqj5aYZrolVGYzvzzKhNZ"><!--pnid:Od5e7cquiE8H23SPmKgto8-->该省参与玩家每日同关最佳分的平均值</td><td data-page-node-id="b13Ds2oe28mrpGcrpQyM5K"><!--pnid:srWnKS4V30O4zfZ6DKxGFv-->云数据库 + 每日定时聚合，参与满 30 人开榜</td></tr>
+<tr data-page-node-id="wpuXsBh7nZrR3UMln4DwIZ"><td data-page-node-id="x546W57darLX6i6YPdpSDw"><!--pnid:sb6UsNuJ5vdW3YpUyU7wzH-->擂台 PK</td><td data-page-node-id="69t1h8s4ZptqemnBHLgTYI"><!--pnid:1SItF2crGxzqcAWPaDD5q7-->好友或同省随机</td><td data-page-node-id="61UcoTOMo10AofynkQIo0o"><!--pnid:rGwhIrChIkWdUDlzVzgFcg-->即时</td><td data-page-node-id="oU8962m8KTwV3ZXIGVdOMD"><!--pnid:TU6qLtC028o0EuxKR8nGpy-->同一关卡、同一 seed，单局比分</td><td data-page-node-id="lT8sRZH3kdRRBqHvQS34f0"><!--pnid:6MxRk5MYMJ7q0bSYeppJ4A-->优先接平台“社交擂台赛”组件，自建异步 PK 兜底</td></tr>
+</tbody>
+</table>
+
+<h2 data-page-node-id="QCfnH7rznUx6HiTkTuuXfD"><!--pnid:DioKfWAEryIvUj8Uv2m0Mu-->7.2　好友榜</h2>
+
+<p data-page-node-id="6jZ7XJgMwSth3XHUGq5iAu"><!--pnid:XnxXXjPHO0oVDU9ZjArITW-->好友榜只展示前 10 名与自己所在名次，超过 10 名显示“当前第 N 名”。周分在每周一 0 点清零，清零前 2 小时置灰并提示“结算中”。好友数不足 3 人时不展示空榜，改为一张“邀请好友一起收一箱”的引导卡，点击走微信转发，不发放任何奖励。排行榜入口在关卡选择页右上，不放在首页弹窗。</p>
+
+<h2 data-page-node-id="2OKGu4BeaYJ0L0ePqS7Nu4"><!--pnid:l4w7zxdoZSAuc25vHQmCM3-->7.3　每日同关</h2>
+
+<p data-page-node-id="58CwJjQDPQU37u2188jPt3"><!--pnid:UEs8BZQjsPAShVHSMMd5uq-->每日 0 点，服务端从已开放关卡池中抽取一关作为当日同关，所有玩家拿到完全相同的关卡 JSON 与 seed（服务端下发，不在客户端即时生成，避免版本差异导致布局不一致）。参与门槛是主线通关第 5 关，每日免费 3 次，取最佳成绩上榜，不售卖次数、不用广告兑换次数。当日同关为“纯净模式”：禁用全部道具，槽位固定 5 格，续命不可用，确保排名只反映操作水平。参与即得 1 个随机道具作为参与奖励，与名次无关，避免“上榜才有奖”的攀比压力。</p>
+
+<h2 data-page-node-id="yjp1QAEMjXfOoJXUgezCRD"><!--pnid:n25FVzswx9q4mJDteTOunq-->7.4　省榜与家乡擂台</h2>
+
+<p data-page-node-id="7b4l0oUPnhUkaI9aQypTc0"><!--pnid:Ju5Fb09DmwLkFOXPyCvI3y-->省榜解决的是“地区荣誉感”这个最强的传播点，但 v1.0 的做法有两个坑：一是依赖定位授权，授权率低且合规成本高；二是按“当周通关数”排序，容易被刷简单关。v2.0 的处理：玩家在设置页手动选择省份（单选，可改，改后当周不重复计分），不调用任何定位接口；排序指标改为“该省参与玩家每日同关最佳分的平均值”，避免大省靠人数碾压小省；参与人数不足 30 人的省份不上榜，页面显示“本省已有 N 人参与，满 30 人开榜”，用真实的进度感替代空榜。榜单只展示前 20 省与本省名次，配一句可关闭的省份口号。</p>
+
+<h2 data-page-node-id="kZblOsMQC10DY05svqSjwp"><!--pnid:bGS3r9CmJmH3cjZVvwgMqM-->7.5　擂台 PK</h2>
+
+<p data-page-node-id="QqSicZM7EcCbjRyAQNFg1m"><!--pnid:vJvYvTSxYAq6tXHbom1ucd-->擂台是“竞技”二字的落点，做成异步而非实时：系统给出同一关同一 seed，双方各自打一局，先打的一方成绩作为“幽灵进度条”出现在后打者的屏幕顶部（只显示剩余件数与当前箱进度，不显示具体操作）。胜负以最终分判定，胜者得 1 枚“收工徽章”，徽章可在图鉴页兑换主题色或头像框，不影响任何数值。平台若有“社交擂台赛”组件，优先接入以拿到分享裂变与活动流量；组件不可用时用自建的“发起擂台—好友应战”链路兜底，数据落在云数据库，单条记录有效期 7 天。</p>
+
+<h2 data-page-node-id="v8Oo0xM3waqGqWryl6FVtr"><!--pnid:RE2O5MAHDucrWyIZqlmDoV-->7.6　分享与海报</h2>
+
+<p data-page-node-id="orxXXClVixvFkuhimIyf0W"><!--pnid:PiMdKnBekkos03jGqPlXGx-->分享必须满足两个条件：用户主动触发，且不附带任何奖励。v2.0 把分享从“换次数”改成“晒结果”，提供三张卡：通关成绩卡（关卡、星级、用时、本省名次）、整理前后对比卡（左图开局乱堆、右图清空后的盒子，配“58 秒收完 40 件”）、擂台邀请卡（“我在第 37 关等你，同题同 seed”）。对比卡在结算页自动生成，玩家可一键保存或转发；生成过程不请求相册权限，保存时再申请。</p>
+
+<p data-page-node-id="EJHWdnWevsWvCQGWmfV1nP"><!--pnid:DGDj1feeQbJMRDM2tRHwPs-->分享入口在结算页与名次卡上，但与“下一关”按钮保持不少于 48 像素的间距，避免误触；分享后回到原页面，不弹“分享成功”庆祝动画，不发金币。分享卡上的文字只陈述真实成绩，不使用“最强”“第一”等绝对化表述，不出现“帮我点点”“差你一个”等诱导话术。</p>
+
+<h2 data-page-node-id="7XVXZpUwI0I3bDq7iVHPkF"><!--pnid:A8ZSrswsLGzmqS9Tas0Z7b-->7.7　防作弊</h2>
+
+<p data-page-node-id="ML7DEJ7HqyERJErNBk3caM"><!--pnid:FbcTpNfseA0QGiq0WoOljt-->纯 IAA 休闲游戏不必追求绝对防作弊，目标是把“明显异常”挡在榜单之外，且不给正常玩家造成误伤。v2.0 只保留五条低成本规则，全部在服务端判定。</p>
+
+<table data-page-node-id="l1ndX7ZKbtqg5uShn0k0N8">
+<caption data-page-node-id="78XgYlF2AZM7xqsLjOld6n"><!--pnid:QKoYraQVN33WAlm2BmAebA-->表 7-2　防作弊规则（简化版）</caption>
+<thead data-page-node-id="rsbGK6ScbnjJWH5JY1fSQz"><tr data-page-node-id="iU3UxlWwwT5mF4aBolzLjP"><th data-page-node-id="GMGoCw32FdBq1EzifeUJ2q" style="width:3.4cm"><!--pnid:gzE2kSu41lcUX7PHzseY13-->手段</th><th data-page-node-id="I29RBpwOdWWx01TcVcWQRp"><!--pnid:hqw3wVTgLATupMoCWEWsnR-->规则</th></tr></thead>
+<tbody data-page-node-id="Y5LUgPEg4GjsQtI6wzvkAu">
+<tr data-page-node-id="VQ7h6ZDEk82Mu400hRDO4A"><td data-page-node-id="5AvL2x0LcSBkTapEa6ZVuI"><!--pnid:OuDaGYi4XE4LQYZmkWxCR4-->关卡来源</td><td data-page-node-id="0TpWElFzLVfXVV71ApLTTR"><!--pnid:900wkdGJe1Dg150F1MG2dC-->每日同关由服务端下发完整关卡与 seed，客户端不可修改；本地成绩永不上榜</td></tr>
+<tr data-page-node-id="U1k5oWNxfx3V15W0Jvvstq"><td data-page-node-id="ONn2tcPQPxUjL7p4rOThuj"><!--pnid:O31D2EvpHa0bzzUKhblpKT-->用时下限</td><td data-page-node-id="Ax8fsMt3AMcP934Opcishj"><!--pnid:krXAc6EZQQuNzLVdsFZPGZ-->用时低于 0.6 × 物件数（30 件即 18 秒）即丢弃</td></tr>
+<tr data-page-node-id="71FOxb1S2ylOgbSuPHzadz"><td data-page-node-id="vJIJxdxHewmReeZ1SLre4V"><!--pnid:uvHWzDbzi3bQSN4INZuyNY-->步数校验</td><td data-page-node-id="tVgRQJ6F5VvS7X1tEmMUIN"><!--pnid:oTtJA8Atd3zH3fxVbtQV5q-->提交步数必须等于物件数，多一步或少一步均丢弃</td></tr>
+<tr data-page-node-id="MzFctk7G4U8D4RlQyVAYLl"><td data-page-node-id="alZ95ZooLXLktFmpeWGInb"><!--pnid:MMFM45Y6ZgwFNg0wyZ0dOZ-->点击间隔</td><td data-page-node-id="tdRZSgxKgzMKhY5oGNyBbU"><!--pnid:NuNRxqIAy4xTERMPLuuIdD-->操作摘要中连续 5 次点击间隔小于 100 毫秒，标记为可疑，成绩进隔离池不展示</td></tr>
+<tr data-page-node-id="ODuMuyFzlFrkhemt6l0BK5"><td data-page-node-id="a9xdlgpC017L0Yevocf45Z"><!--pnid:HoRg1PKUp0wj7mnH8Q3eiW-->抽样重放</td><td data-page-node-id="0qizcYapEgoDYnEDSD9R7h"><!--pnid:k04twYWFMtv3iwqyIX7Brh-->仅对每日榜前 100 与省榜前 50 的提交做摘要重放，重放失败则移出榜单</td></tr>
+</tbody>
+</table>
+
+<h2 data-page-node-id="9VLT3XOy61GaFF2OgO7wAs"><!--pnid:e8ln03ZBzDZhHNlLgRWMaJ-->7.8　冷启动处理</h2>
+
+<p data-page-node-id="KvvWmf5iJqxChsROhL90E4"><!--pnid:umuaPZrjHBxaSvf7wrOm2L-->新服务器上线时三张榜单都是空的，空榜比没有榜更劝退。处理方式：每日同关榜在不足 100 人时显示“今日第 1 名虚位以待”，并展示“超过全国 N% 的玩家”这类相对指标；省榜按 7.4 的 30 人门槛提示进度；好友榜不足 3 人时展示邀请卡。所有“虚位”文案不伪造玩家数据、不生成机器人成绩，这一点在合规评审中会被单独检查。</p>
+</div>
+
+<div data-page-node-id="qjNSc1OMHyyCBIfeDm8R3S">
+<h1 data-page-node-id="6eOaDgQGOJXE3kwOFG7h2O"><!--pnid:OUxhmATP3kZoqMYD7m9Ru3-->8　商业化</h1>
+
+<h2 data-page-node-id="yrP8hhb28Um1nYNtIdszd2"><!--pnid:AO34OoUxpgqhSiSz0GP14Z-->8.1　模式选择与退路</h2>
+
+<p data-page-node-id="a34jRqnMyqC45QcWn2gHBv"><!--pnid:Ff5weZFcGblK4CnDpMUB5G-->首期保持纯 IAA：不需要版号，资质周期最短，适合快速验证。但 v2.0 要求在代码层预留三处接口——商品配置表、支付适配层、广告与内购的奖励统一发放函数——以便在留存与 eCPM 双达标后接入混变。触发混变的门槛定为：次日留存 ≥ 35%、人均日广告展示 ≥ 7 次、ARPDAU（到手）≥ 0.18 元，且完成两轮版本迭代。接入内购前必须取得版号，因此版号材料应在数据达标前 3 个月启动准备，而不是等决定做混变才开始。混变首期只做“去广告月卡”和“主题皮肤”两类，不做数值型付费，避免破坏单人闯关的公平性。</p>
+
+<h2 data-page-node-id="ZDaX3EJFVZph0i23JVWzln"><!--pnid:kkwnsA9PlPX3eJWJEyHyxV-->8.2　广告点位</h2>
+
+<p data-page-node-id="gqxF2uvTdKQZsMd6YT88RL"><!--pnid:KR5bbaXmgxojeQ1dXUtgEb-->四个点位全部是激励视频，不做插屏与 Banner：插屏会打断“整理”的沉浸感，Banner 在竖屏上要么遮挡场景要么挤占槽区，且与 25—55 岁人群的审美冲突。每个点位都必须是“玩家主动想看”，入口文案写明奖励内容，不写“看视频得奖励”这类模糊话术。</p>
+
+<table data-page-node-id="a14aDoIfOhrlMj4JDvmckK">
+<caption data-page-node-id="98kzgQ1GGKLQBmdu3p19qc"><!--pnid:hG2ohiVywN47KhA5xjhZ5X-->表 8-1　四个激励视频点位</caption>
+<thead data-page-node-id="50fhLN44j8mj6bI8b8UFGU"><tr data-page-node-id="jFmxROQHspgnTC3j5qgsqS"><th data-page-node-id="bgfX32eunjE86F9mBnrNDh" style="width:2.2cm"><!--pnid:ngGJAOJtQ4MYfYG4en1ZbX-->点位</th><th data-page-node-id="S9yWxGg2AF4X8ykxe5eyap" style="width:4.0cm"><!--pnid:CTELyOWjVjrUnqWltMLfks-->触发时机</th><th data-page-node-id="3edTUqlakXbS5IeDqizKSR" style="width:4.2cm"><!--pnid:sheczpqUlOjIVUEtYYXyc6-->奖励</th><th data-page-node-id="jC2OtzvU1dXP3dAaAdYBVJ" style="width:2.4cm"><!--pnid:SnS12SRQIuZryLKdkLndC8-->频次</th><th data-page-node-id="mSZAqzuNGYNZ5NebpMNgC1"><!--pnid:RQXyhq5FF2VTubk0ZWfHgq-->备注</th></tr></thead>
+<tbody data-page-node-id="gfSdGLwIGnlQwE7uZnioEd">
+<tr data-page-node-id="x4Ruy46OdkhF7MxW6GmlIK"><td data-page-node-id="Sn0uWuXRmYLIS0OJI9oQt7"><!--pnid:ZooRA9VoMdHYxlkbAbBww5-->续命</td><td data-page-node-id="FKueRjeez5j1xg8thWjlPM"><!--pnid:Wyy9qADrtGsEqcZxOoYcQ9-->失败面板次按钮</td><td data-page-node-id="0u1CzR49XbvpUKbTTkurgi"><!--pnid:nbBEEY6RljDzkgxDVevOES-->槽位 +1（至 6 格）继续本关</td><td data-page-node-id="oQQT2O1Nk3qs1a095WpMff"><!--pnid:RiFvV2VCPxKSExS5NBypPF-->每关 1 次</td><td data-page-node-id="fZnsHG1WvzhGRfkFn9qv9H"><!--pnid:aRMu8Cm4rXg6P7b8dLQ29v-->主按钮必须是“再试一次”，广告入口不可作为唯一出口</td></tr>
+<tr data-page-node-id="iLRCIMHCWKxm1hz79r8xO4"><td data-page-node-id="CZ1HhQ0rf1qXLDtL6Ourl7"><!--pnid:MyNjFCzC5HYjrfaj3OxpMi-->提示</td><td data-page-node-id="VwGIY3oX2vj6LeRFjCTWmo"><!--pnid:tgGRSSsA02JndHcZLYgQsD-->卡关 30 秒后提示按钮亮起</td><td data-page-node-id="nInJJdvzuX5GucS8PQ3H8o"><!--pnid:TMHiCqZbJ4dmRszzaH6axQ-->高亮 1 个可直飞的物件</td><td data-page-node-id="Qkz6mtf8rG2QF9smajCRWM"><!--pnid:onpqi7ePVHbdbyfmikNjxg-->每关 2 次：首次免费，第 2 次看视频</td><td data-page-node-id="gfN9YspjIqH07zGks1Bx1B"><!--pnid:fLGyjeFDHjHYeAYVLe059r-->免费优先，保护体验</td></tr>
+<tr data-page-node-id="a5gSDC5Na5tYl6vm42D5YO"><td data-page-node-id="tqsrsn2sAVgz3eVhNwClLt"><!--pnid:ZgrFEmrgcsys3ihY4vDcvA-->双倍金币</td><td data-page-node-id="kptmfUAEzkNovWEfp5x4vE"><!--pnid:5X0O37My6ZMyD3P1uIa90j-->过关结算页</td><td data-page-node-id="q8IlNtcnfywpzGosxVWEnJ"><!--pnid:cGmPasqpdV3raippanBSy3-->本关金币 ×2</td><td data-page-node-id="QtmDjgv94R7GPrf8fmgh6b"><!--pnid:dZ0Z3hCLSaReTy0DXmK6ej-->每关 1 次</td><td data-page-node-id="NjlPaS3ygEVFt9wJ2vIkCa"><!--pnid:N2hfTL9mZOk8DWRQeAYwpj-->仅结算页展示，不主动弹窗</td></tr>
+<tr data-page-node-id="ZF9ereoNJlq5FqRDIO8S5T"><td data-page-node-id="7cWEKZPvijviYA7WWgwETw"><!--pnid:adr40ULHDOvichsrgXTxin-->补道具</td><td data-page-node-id="Kl4mo2w9fj2oEvsXhPncK5"><!--pnid:J6boHS6lRAGpOeDjgs7w6X-->道具栏“补货”入口</td><td data-page-node-id="eHri1GryHqDUNUnWZsUjaB"><!--pnid:MvAw4SIC1w4FoD5zexKDdY-->三种道具各 +1</td><td data-page-node-id="XZk0aZisgVuzUKPZ8eWPff"><!--pnid:fHvOfYYmRmpSCnn0E1iC6a-->每日 2 次</td><td data-page-node-id="YUJ3AEAlP87C6t0oBdObpp"><!--pnid:ZuHU9AP2tjomucIKxr5VBy-->每日 0 点库存补到 2 个</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="jRWyR8kZDydqS1A1RKkBNN"><!--pnid:UJ5qlqz6WDRST9tmd7inzQ-->金币体系保持单货币：过关基础 10 金币、星级加成每星 5 金币、首次通关额外 20 金币；用途只有购买道具（60 金币/个）与兑换主题色、头像框（300—600 金币）。金币不可用现金购买，也不出现在广告奖励之外的地方，避免形成“看广告—攒金币—买数值”的循环。</p>
+
+<h2 data-page-node-id="LNGPZ5l4AZY0C0yQzMwCSM"><!--pnid:ZSSLqObcfNGzY5G1FIqPDY-->8.3　频控与体验保护</h2>
+
+<p data-page-node-id="jGi4HJ9JbTqcLo2aHpDpSm"><!--pnid:65TzANLnCTz1rv8wpKCXVI-->任意两次激励视频之间至少间隔 45 秒（v1.0 为 30 秒，考虑到中老年用户对连续广告的抵触，放宽到 45 秒）。单局含结算最多出现 3 次广告入口（续命 1、提示 1、双倍 1）。每日人均展示上限 12 次，达到上限后入口置灰并提示“明天再来”。首次进入游戏的前 5 分钟不出现任何广告入口，前 3 关不出现广告入口。所有广告入口在广告不可用时直接隐藏，而不是展示一个点了没反应的按钮。</p>
+
+<h2 data-page-node-id="w2SKX92uwwHjVdwhnvkY8H"><!--pnid:A4PWTh8P9XNFx7gtvUeYVq-->8.4　异常处理（合规硬要求）</h2>
+
+<p data-page-node-id="Sez3NCEr1EWGGeq2TpLpVF"><!--pnid:Q24Cc1DN8xBlKTNG5G8rmR-->激励视频的异常路径必须逐条区分，不能一律“降级发奖”。拉取失败时提示“广告暂时不可用，请稍后重试”，不发放奖励、不自动切换其他广告位；用户中途关闭视频时按平台回调的 <code data-page-node-id="PrBymV7uv6U0Ou3p4pQy5y" data-pnid-children="m5h0h1GdYIJ08sZ4ulgE7p">isEnded</code><!--pnid:rdTKPT9tleztWvfYAMO4c8--> 判断，未播完不发奖并提示“看完才能领取”；完整播完但回调异常时，以本地标记加一次重试为准，仍失败则记录日志并在下次进入时补发，不静默丢弃。以上三条对应流量主规范中“未完全播放即下发奖励”“播放完毕无奖励下发”两条违规情形，必须写进测试用例。</p>
+
+<h2 data-page-node-id="Pjj52vQtPlawI6aqUIMw49"><!--pnid:0CApoAifBA2tDMh76cp28z-->8.5　收益模型</h2>
+
+<p data-page-node-id="c0DAfvL78swtPRZUztoRjy"><!--pnid:eCWzpIY7pVLD9G7CkXgHr9-->修正 v1.0 的两处口径错误：一是把流水当成了到手收入，未扣除普通小游戏 50% 的流量主分成；二是人均展示次数取 10 次，与自身频控和实际会话局数不符。修正后的公式为：到手日收入 = DAU × 人均日展示 × eCPM ÷ 1000 × 50%。</p>
+
+<table data-page-node-id="HgibnCZyba63TdfluuNT6l">
+<caption data-page-node-id="RXZCPaYV4OvsczBuSci1n0"><!--pnid:gfxCuU3QHOsDbfIyANQ0vM-->表 8-1　三档收益测算（到手口径，不含广告金激励）</caption>
+<thead data-page-node-id="QYuujZsySQnbwdVZtixSf4"><tr data-page-node-id="dMZXcQb4ef2rM2T84iToK4"><th data-page-node-id="j1ruAnKALjo60IHOxnRCII" style="width:1.6cm"><!--pnid:7ZFFCKGtrIMAOVEbJWkf0u-->情景</th><th data-page-node-id="m9zFcddGWfXXkvQGsGaMLw" style="width:2.4cm"><!--pnid:hbWRl0WX6sccMkY0SwdCrJ-->eCPM</th><th data-page-node-id="C6XVK68pXiCJ1LFLfhLhWh" style="width:2.8cm"><!--pnid:elOknMfKbBx6lw5Q78Ar7u-->人均日展示</th><th data-page-node-id="7m5vrM9ilkQr65hgObJ25X" style="width:3.0cm"><!--pnid:o1CoHW2pGUtgAPaHMGkAby-->流水/DAU/日</th><th data-page-node-id="iuM7WbDsVTgj6fO66EsACq" style="width:3.0cm"><!--pnid:Sl6vykGf3PhImrp8r5p7k5-->到手/DAU/日</th><th data-page-node-id="AeKB10rvdf3SLw8fRcNNGs"><!--pnid:nAt8EWXxGV91BMAIpB4UrP-->1 万 DAU 月到手</th></tr></thead>
+<tbody data-page-node-id="yQDBw2ixLfl8apySbQVIfN">
+<tr data-page-node-id="FnNC7ufrbc11kcSZC2aM35"><td data-page-node-id="hfDNnAZrToIWHQ4Veje25o"><!--pnid:RSur1xVjFhqGhqkXfgOktp-->保守</td><td data-page-node-id="oAhtdmA7Qc3JwIjbuHW9LS"><!--pnid:wDbj8xp0Apke6tz7BikTo5-->25 元</td><td data-page-node-id="kJRg9ENfUtnCV7OFWw0qPE"><!--pnid:lBzAozzPP6ZaoZz8UBPuYZ-->6 次</td><td data-page-node-id="vaXz7ih49nes9rCn5DJ7nD"><!--pnid:EUEbn43PLugirTO4lKYPhg-->0.15 元</td><td data-page-node-id="ZKGJMSiDXwalAHBtPym4Vw"><!--pnid:CbWFe0J1piXOylmSPQMUeI-->0.075 元</td><td data-page-node-id="aE8KVMZtkIBq6fgXpODids"><!--pnid:ldGz4162VxUnV3SbAtcJmR-->约 2.25 万元</td></tr>
+<tr data-page-node-id="AmGw1di5k4pJTZWEyxEX5e"><td data-page-node-id="LhdacMsAOv1oGYDlP18o4O"><!--pnid:vZIShJdBT74hoXqounMszU-->基准</td><td data-page-node-id="ybjMgDoHxUTy5SqyjMBGEs"><!--pnid:Hp19e8PQrL3xAvtg76nXNn-->40 元</td><td data-page-node-id="9HQq4oL9KFSKt2Erd7CdVG"><!--pnid:uj7UWqbUWag2VGS0yyz09U-->8 次</td><td data-page-node-id="qBwjTqAC7k5a9BrDyYR4Fr"><!--pnid:4OiDQc6pRD1wzQgF8S0TGi-->0.32 元</td><td data-page-node-id="xq5FRsSloLNjgx2C0LJ6Gf"><!--pnid:lquTXJjBEqXPAMdq09Oo4e-->0.16 元</td><td data-page-node-id="YPHQoKmp45qVIqxePJhuQS"><!--pnid:s3Yee19N1UIEv6v1W9fYJA-->约 4.8 万元</td></tr>
+<tr data-page-node-id="S7A4AqJn9O3vwizevCpllT"><td data-page-node-id="a4XlozoB6GFxkrX4bXFDt0"><!--pnid:pnVIMjfaNdZD1JG6ZfieRJ-->乐观</td><td data-page-node-id="L1udfJ9VkZYcwn9aCpGuRi"><!--pnid:nkUb1ETAiAOwIiVVjLTux9-->60 元</td><td data-page-node-id="69p7AcUFSz27y8qpiXheJ4"><!--pnid:H2yLKHGtYDAZiwR1FtV3JO-->10 次</td><td data-page-node-id="SWhIxZ1quWoiPyRvXqjhpB"><!--pnid:1Fe7RIO9EtK6jGM48lBGzj-->0.60 元</td><td data-page-node-id="vCSJQVxa02RbFROTby3Hf4"><!--pnid:RunWty5EK2K34WtziBQcod-->0.30 元</td><td data-page-node-id="Sc4JeKKhLeHzl2yJm9kvBC"><!--pnid:RmEtkWwmjHayJKAkdzpXWw-->约 9.0 万元</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="zBFST44b4FcEWJZD2A71Ga"><!--pnid:mONWWSa7HyLPh2A06uS27n-->这张表最重要的推论不是收入，而是增长方式。按基准情景、次日留存 35%、7 日留存 15%、30 日留存 5% 估算，单个用户 30 日内约活跃 3.5—4 天，LTV 约 0.56—0.64 元；而休闲 IAA 小游戏的常见买量成本在 1.5—3 元区间。也就是说，<strong data-page-node-id="0Y4clTJH3OlaevCrdmmO3v"><!--pnid:8YeRcYsTeFCwyFGybSOjq6-->靠买量规模化在这款产品上算不过账</strong><!--pnid:ltcYCTX1NQJPWofTctA2iJ-->，能放大的只有自然量：分享、榜单、下拉复访、搜索与视频号内容。这正是 v2.0 把擂台、省榜、对比海报前移到首期、把广告频控收紧到 6—9 次的根本原因——它们在短期压低人均展示，换来的是留存和分享率，而后者才是这门生意真正的杠杆。若平台在首发期提供广告金激励（如新游前 90 天按比例返还广告金，仅可用于投放），可视为降低买量测试成本的补贴，不计入现金收入。</p>
+
+<h2 data-page-node-id="4QrOXzhBT0wi1QrPrMNQIu"><!--pnid:Ri1K0CJY8EbuNdrS6agMQ2-->8.6　素材与内容方向</h2>
+
+<p data-page-node-id="czTY4ba4EyS4N6L478aGIK"><!--pnid:lb5zYi8vh5ifqm8jWdEVI9-->买量与内容素材只做三种：一是“整理前后对比”，开局一团乱、收完一只整齐的盒子，3 秒讲完；二是“差一个”的悬念切片，画面停在当前箱只差 1 件、槽满一半的瞬间；三是“奶奶的原声”，用 8—12 秒的方言旁白说一句“线要顺着绕，急不得”，作为品牌记忆点。不做夸大宣传、不做与玩法不符的剧情切片、不出现“点击领取”类引导。</p>
+</div>
+
+<div data-page-node-id="FP1Tk4hJXc5S9QoPM1ZGSY">
+<h1 data-page-node-id="G09yYde64SUcmWZrB2tLdM"><!--pnid:6y4SZH2ZhDRW1hFJrUxPlP-->9　技术架构</h1>
+
+<h2 data-page-node-id="t82Qy92ejvItcGFTcAU6kO"><!--pnid:RlifoJFbi934rnsHITgH3Q-->9.1　技术选型</h2>
+
+<p data-page-node-id="4VUnQnXmttyxQu3hzP7cTv"><!--pnid:dkYVxU5KK31MCHjXX6ww3M-->保留 v1.0 的原生 Canvas 2D 与自建轻量模块，理由是包体最小、启动最快、无引擎裁剪风险。但要正视自研的隐性成本：图集加载、补间、粒子、音频池、触摸去抖、安全区适配、开放数据域，全部要自己写。因此 v2.0 增加一个第 1 周的技术验证门：若 30 件物件加粒子在中端机上无法稳定 60 帧，或第 1 周末核心循环未跑通，则切换到 Cocos Creator 3.8 并裁剪构建（关闭 3D 模块、物理、视频，主包可控制在 3MB 内）。两条路都预留同一套关卡 JSON 与模块接口，切换成本控制在 5 人日内。</p>
+
+<h2 data-page-node-id="lskYO53VIUmM2QbHoQTtg2"><!--pnid:Wkzxya2YLxntQgNLtR0pqU-->9.2　目录结构</h2>
+
+<p data-page-node-id="yZOHNn5oVujp9fnqQ3EeuA"><!--pnid:mjQeJnU4pMSSfNq9mIVo0c-->沿用 v1.0 的 <code data-page-node-id="OMg1EXYRe1mvZhm4fyWgnG" data-pnid-children="Xn3o2NcVMv5TcM7ShUuFVt">js/core</code><!--pnid:akerz5pxR45IcfwJnxKCoV-->、<code data-page-node-id="KoM6QvmaQ1zon9Dappp7KF" data-pnid-children="1jqnK4vYDiZQnO0MZBbzT5">js/game</code><!--pnid:g4vQINpkkpbolLiKD6gOuA-->、<code data-page-node-id="MkyinwpWWpdeQOusxEL8Ez" data-pnid-children="n0IVrVbDAEjOMqwmxoT0or">js/ui</code><!--pnid:xPCiyp05wZ944uoABQyzAb-->、<code data-page-node-id="erw3tQ4wYOVC9Mb37p0kao" data-pnid-children="mIC3ITkLWDiWfdNitzea1X">js/data</code><!--pnid:MGtTCIanGEVkmlEao13vIO-->、<code data-page-node-id="dhibha6GDOdvJtWWeKaj0e" data-pnid-children="n3Muwjbo9sTLaonoVFF6xO">js/sdk</code><!--pnid:oNVM7pDBPfyte91BfLnqzZ--> 五层划分，新增四项：<code data-page-node-id="ivGz5Mrfm6navFp9ot1Hc1" data-pnid-children="4trgm9vwl2CajW27BHfXbm">js/game/powerup.js</code><!--pnid:Ns2TCH8Az1iENdK70UH1M0-->（道具与库存）、<code data-page-node-id="JGIGsQY88ShVhuTyPbznwm" data-pnid-children="22Ktu4zKGDb4xoVqzNXiIh">js/game/daily.js</code><!--pnid:nIdD8sCmGzLdA3Dp9BFI7B-->（每日同关状态）、<code data-page-node-id="7M7ui1CnaWb07OH83pfVoy" data-pnid-children="LmjqNpfTbVRgI4DXCbWAGd">js/ui/poster.js</code><!--pnid:i7SoCsG01xrWuw3UsMtpA1-->（对比海报绘制）、<code data-page-node-id="IWybbPO9SkBrczrGnRY6HJ" data-pnid-children="d7wGi0XdB3CACnjcPLmZEZ">openDataContext/</code><!--pnid:KloolcQ50HHoa6tagqZFsb-->（开放数据域，好友榜）。关卡数据从 <code data-page-node-id="Gh7J00xZzVrkQwu1F79N4r" data-pnid-children="ASUzc4n3RkCENlvXvLrJjc">js/data/levels/</code><!--pnid:7yUR2X9NIQ8vi8akcbAKXR--> 迁出到分包根目录，主包只保留前 20 关。核心模块接口保持 v1.0 的 <code data-page-node-id="fDkwsSPD4NPBvaJUSYPAtw" data-pnid-children="xVRmFPjOUxPoARZWL6DNVv">board.pickable/pick/remain</code><!--pnid:i0XJBImThwZlvzDOI9Pug4-->、<code data-page-node-id="sbqaYMK2jmWJQ5nW4vHiT4" data-pnid-children="5YYNANnbOrqrr0SArkrrMC">slot.push/scanAndFlush/isFull</code><!--pnid:tl41Mf8k0pqwMxqc6eEO4A-->、<code data-page-node-id="QYNtzTBsTMGmMc6jztkoHY" data-pnid-children="DLiqHpeZa6omreP91PbSLM">box.accept/count/next</code><!--pnid:no7Qg7IqaarRL5Naku3cuN--> 命名，新增 <code data-page-node-id="VQCWGzasmWly51sSDkG7lC" data-pnid-children="4OfulpoFVoBiPxBzSy4gdU">powerup.use</code><!--pnid:R91HMIOms3tQ95Mr7IN0pP-->、<code data-page-node-id="J3kULjlYHd3BKfqbc8tQAZ" data-pnid-children="DW3KNY8n240guL00oZ5K3s">daily.submit</code><!--pnid:ofYretIIuQjhZqjenqDI4h-->、<code data-page-node-id="sEhzzJJazToZe0YHFycZWl" data-pnid-children="1B9rrv9ML8tU2C1oQIYqRl">poster.render</code><!--pnid:hesZ9tn4zu9Ap3rxIzwcwl-->。</p>
+
+<h2 data-page-node-id="gtXfG5IXrls3dG8hP8khp6"><!--pnid:AaqFUkrjPmucvAIJkK8dnN-->9.3　数据模型</h2>
+
+<p data-page-node-id="sL6AFIcCjvqZAGPpwpgsZR"><!--pnid:gvOFK3BlSIcwgguWXf9Q76-->本地存档在 v1.0 基础上增加 <code data-page-node-id="hm6uxcKHbeEmhblhcfAfG5" data-pnid-children="BRs0XeL8kWGlC9XK8BrgPY">powerups</code><!--pnid:udm1ARr704gqdKow7aSrQy-->（三种道具余量）、<code data-page-node-id="nJZcA6pI79oSW1HEMmG1ix" data-pnid-children="m5ZcVYnR27xJseXxU5sGyO">daily</code><!--pnid:WlwpQ34jOCW9ilb5lIww17-->（当日次数与最佳）、<code data-page-node-id="yE1q9MUddfoVVBLvMrwvc2" data-pnid-children="Jof2fKITip335gP8souVcb">province</code><!--pnid:CRHkROetNutDgvSEv8dVYx-->（手动选择的省份码）、<code data-page-node-id="9hF5UUFwmfCarkn1gkwmaQ" data-pnid-children="aUwrKGDTfWcrec4LgD5UOo">collection</code><!--pnid:6ACWsobVorwcmk7NdZHlwX-->（图鉴收集进度）四个字段，并加一个 <code data-page-node-id="LG0QE9nJsaZZInt297XFrs" data-pnid-children="Fc7Y2ImID2Hp0DGdlOTObe">schema</code><!--pnid:X4Da4Bvh8u4ecCNheTzkHN--> 版本号用于升级迁移。云端集合调整为三张表：<code data-page-node-id="aMDPQEv4C7I3MG5pm6STsU" data-pnid-children="9d8mgCH4NH7MOt2mUZy6BL">daily_score</code><!--pnid:auIP9NiZJBCBOcB07mS1xP-->（openid、date、score、time、steps、hash、device、ts，索引 date + score）、<code data-page-node-id="jprz8e1oSEX7SIsqqZm2ah" data-pnid-children="1FJKkMOwXuMfB1wnptKZbk">province_week</code><!--pnid:pXJm8oLmCoMdlE9t0AGJQ4-->（province、period、sumScore、players，每日定时聚合）、<code data-page-node-id="LbPnkepyEMNjDbTSYiE6ex" data-pnid-children="cQb76bgNvjvEbEmLFI9kK2">score_submit</code><!--pnid:DJ8TJLaEpfEvxHHdk7F2bf-->（校验流水，保留 30 天）。v1.0 的 <code data-page-node-id="yoZ6f2aNE7i620mirnGaoW" data-pnid-children="RkFlmGqpM6JJkwnHhfuUQ7">rank_region</code><!--pnid:Iy8zMbXgtOwyWgobJoj185--> 表删除，地区榜数据从聚合表派生。</p>
+
+<h2 data-page-node-id="EveYfTMu4AeEBplOV7BIgR"><!--pnid:4behftjYWSfWe9845WENdM-->9.4　渲染与性能</h2>
+
+<p data-page-node-id="NNkeWR0uoTTqEE6dWQIg7I"><!--pnid:rt2vYYp5LgxC8CTdQsJIGq-->三层 Canvas 结构不变：背景层只在关卡切换时重绘，场景层承载物件与粒子，UI 层承载箱子、槽与按钮。物件走对象池，池容量按 40 预留。图集合并后单帧绘制调用控制在 40 次以内（物件数从 64 降到 30 后，v1.0 的 60 次上限有余量）。目标 60 帧，低端机降级到 30 帧并关闭粒子与投影，降级阈值为主循环 16 帧均值超过 24 毫秒。首屏只加载主包与第 1 关资源，首屏可交互时间目标 2 秒以内，超过 3 秒视为不达标。</p>
+
+<h2 data-page-node-id="fTENBcearJrFfuqEkmvfKR"><!--pnid:kbaYGnleXGObhUMJXN8USj-->9.5　云开发接口与容量</h2>
+
+<p data-page-node-id="aft2EGHaB7e28jl2twjLN1"><!--pnid:DKpltddhPVbfpMluye33JW-->接口在 v1.0 基础上合并精简：<code data-page-node-id="gZHKh20WJZ2OqoYHRJozO8" data-pnid-children="KvJPyV2CQEsiqYUejqHKxA">submitDaily</code><!--pnid:XeEPwc7QUlC14l77dFK9GE--> 一次提交同时返回当日排名与个人最佳；<code data-page-node-id="kO4VIZMuIH2KiZJAtfGCpe" data-pnid-children="KzLZaIgWpsH7nySBDrkA2b">getDailyLevel</code><!--pnid:aJeru9Lp8w34rqxQFmSNHx--> 下发关卡 JSON 与 seed；<code data-page-node-id="dKnn19osPQqeyoXoANicCx" data-pnid-children="INp7yhdo2cbzNweUNtOtfm">getProvinceRank</code><!--pnid:IrcblFJBzRzMmwGiymBlOl--> 返回前 20 省与自省名次；<code data-page-node-id="O40rtr9InVTrMYw9trgaLn" data-pnid-children="yy5KkFajECUI5ByEjRQxEc">getFriendRank</code><!--pnid:EjPMyDSzf509hpA8XHmoQ9--> 删除（改由开放数据域本地读取）。所有写接口做幂等，同一 openid 同一 date 重复提交返回首次结果。</p>
+
+<table data-page-node-id="fYYsB8z7VVYedbDJO4nGTa">
+<caption data-page-node-id="9MwrIRdi3rjzx9p0QePhpw"><!--pnid:Gp38qOGjiS9yycuBYZTSsB-->表 9-1　容量估算与扩容路径</caption>
+<thead data-page-node-id="TtaQpwDyXWxeS6xEnn9lDd"><tr data-page-node-id="gqddixUagtFtc3PUlnwqsa"><th data-page-node-id="75OTbhvqbuUuTtukdLltfv" style="width:2.6cm"><!--pnid:bJtf2ZawV30Ny7uyg7ae5d-->规模</th><th data-page-node-id="rfxzonDIWcx7zqaboN29Yk" style="width:4.4cm"><!--pnid:ZAkQV4P9LhR0EWOSrwAtRw-->日写入量</th><th data-page-node-id="ruYhA3iwRk5aVYfqFevlrp" style="width:4.0cm"><!--pnid:a0VSLB6y4qffptifeBmTPs-->日查询量</th><th data-page-node-id="2HO5lD7DTlAifp5kqPxVT6"><!--pnid:iOGWaKauYCwjyvmSEPxHBJ-->部署建议</th></tr></thead>
+<tbody data-page-node-id="zDbP0PqtB5alCuYJn8R810">
+<tr data-page-node-id="G08ieL9O6O6eHZeB5rh2b2"><td data-page-node-id="02XtuBgIbpOUp8JjGlOw8t"><!--pnid:p15RxV68CbRktfkUtgbRxQ-->1,000 DAU</td><td data-page-node-id="3Gfe9EeWNKOB8F4oZUCR2c"><!--pnid:8jPoeJPPf0QhLjfbrJlIa5-->约 3 千条</td><td data-page-node-id="iZB085lXl58MEhtsN8J9kE"><!--pnid:xduQHUsHGn6BpGhXwTH7xA-->约 2 万次</td><td data-page-node-id="perNaxYKRZsKXamxW5NWJn"><!--pnid:vIf5qUansLhQ8W82xWKQ6u-->云开发基础版足够</td></tr>
+<tr data-page-node-id="4jbEPSpdiBZLJvXq9AH51I"><td data-page-node-id="4ghOdCGq6QyPcbEQVAaMVT"><!--pnid:LHr3eZgvU7ngJyctnvw38g-->1 万 DAU</td><td data-page-node-id="u3BkS4850jxtx4soAqmjgS"><!--pnid:TAa6drvLYqLBY9SfLOPbTJ-->约 3 万条</td><td data-page-node-id="1ZWl3Gi484wUOheDIBiPgr"><!--pnid:TKe4NahxCtwc3lBVISD1hi-->约 20 万次</td><td data-page-node-id="YTUuzJWMUYWpd2BpYgwXCH"><!--pnid:dv4gj3APuXmXjvIV45Wjfz-->云开发按量套餐，加复合索引与查询缓存</td></tr>
+<tr data-page-node-id="A4U1QGd3nKPNZ5KcPdzRgz"><td data-page-node-id="XsTwpePyfQxu78KqfkSPjU"><!--pnid:2zjgNRiBiGSmCofd3W0Mx3-->10 万 DAU</td><td data-page-node-id="psFN7wzV7EuwSdQBCWqXqL"><!--pnid:Yihmt8uEzcdkika6BTiNHb-->约 30 万条</td><td data-page-node-id="pppE8jTzx8GW2Uja32iKrT"><!--pnid:CuGjTEla6VBVGQBDhndI5t-->约 200 万次</td><td data-page-node-id="orn1RHni9D0FR4VRGN2VRj"><!--pnid:h9r5hDVDLr564yau1ZGe88-->迁云托管或自建 MySQL + Redis，榜单排行用 ZSET 缓存前 100</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="vdruQo0qd5KGk8eE5qHgpH"><!--pnid:GW507yRBWHsnfd1sucM8iw-->榜单查询是最容易打满配额的部分：每日榜取前 100、省榜取前 20，全部走缓存，缓存 60 秒过期；个人名次用计数估计（分数高于自己的记录数），避免全表排序。云函数设 3 秒超时与降级返回，客户端在超时时展示本地成绩与“结算中”。</p>
+
+<h2 data-page-node-id="M4dsiPu2vjrRZ0tR4QY7pp"><!--pnid:1PWD3BDi8P1JprHYiNHStv-->9.6　兼容与测试</h2>
+
+<p data-page-node-id="R8FranYXkG4bxW4tlQXUv7"><!--pnid:7OKvDeVGAZvhPCE0tNbhVZ-->机型矩阵覆盖 iOS 与 Android 各三档（高端、中端、三年前低端），重点测四件事：低端机连续游玩 10 分钟的帧率与内存；弱网（2G 模拟）下分包下载与榜单超时；切后台 5 分钟后恢复是否丢进度；iOS 与 Android 的触摸坐标、安全区、音频播放差异。分享与开放数据域必须用真机验证，开发者工具的行为与真机不一致。PC 端只需验证竖屏居中、鼠标点击与滚轮不误触。</p>
+</div>
+
+<div data-page-node-id="4C7iMEQetG53ULRC4VR5cS">
+<h1 data-page-node-id="JDPytwrNKmjgi7QMAlFwmF"><!--pnid:zW3Y2kqthFvFBhNX4F71Wd-->10　埋点与实验</h1>
+
+<h2 data-page-node-id="37qQJB7SiCIXnZ3sctwhOt"><!--pnid:5UooA8sLDJzUc5qAEDkMj1-->10.1　事件表</h2>
+
+<p data-page-node-id="CWhnEmrUWeE8HG6k5LOwkU"><!--pnid:N4hRnEzp104aA7Q0X8dPp3-->在 v1.0 的十一个事件基础上补充六个，重点补“前置漏斗”和“异常路径”，否则问题出现后无法定位是教学、难度还是广告。</p>
+
+<table data-page-node-id="hhJrVxdhkUaj4n1nXLMm4i">
+<caption data-page-node-id="YUSVAqpgxCDTwqpHK7r0LB"><!--pnid:VquPeELpmT0RRi6NAkZvHH-->表 10-1　新增埋点事件</caption>
+<thead data-page-node-id="CLSlRAdYrnnji4WFvqjPMH"><tr data-page-node-id="vngYsRvlDq9kxxt3VqOqtf"><th data-page-node-id="8IMAPe5zsxb5aYGwu8FzWl" style="width:3.0cm"><!--pnid:tp9KjR5jj0lRJCiIzp81xU-->事件</th><th data-page-node-id="35PBhLLuMOpbHBF4KVKuuj" style="width:5.0cm"><!--pnid:6RcHLS2MyzMqbOgBIZiiIr-->关键属性</th><th data-page-node-id="xPXBHOdTx5NogFVPZv7SKg"><!--pnid:w8zcg7cjo1IQAjjKjUrBpq-->用途</th></tr></thead>
+<tbody data-page-node-id="c178HjWfYcwHqirwUwZgyd">
+<tr data-page-node-id="PlC5SU4qjuypbv60hFmQVh"><td data-page-node-id="Wj2eXMsXVHWbh2Ifd9r1wf"><!--pnid:AQYLLY48nVOF7znXbHD4f8-->tutorial_step</td><td data-page-node-id="jGbGYKU2wKobrlixWiM1JC"><!--pnid:MBuTLb5Bal96EvjyHgPuLT-->step、levelId、result</td><td data-page-node-id="nadZgw3jWrEjPQ8kGoOWGM"><!--pnid:0Jvz3E0DuzfXbNeGKhx11H-->教学关每一步的完成与流失位置</td></tr>
+<tr data-page-node-id="GGgk7iRhFnDOblGyxVqK9D"><td data-page-node-id="Zea77V0SkXijJlZksapeyZ"><!--pnid:vB0OKIZUkuWCoXlCyCvvEI-->level_abandon</td><td data-page-node-id="EKJEhlFCfMIBZmwOnjRnXM"><!--pnid:98t1MHZTn7jIJTx4RYUiJj-->levelId、t、progress</td><td data-page-node-id="CtCE9Lx4heb2zfQYv4fBW0"><!--pnid:1YSaPK0NKKb9q7Mu8x2FMe-->未失败也未通关就退出的比例，识别“不好玩”而非“过不去”</td></tr>
+<tr data-page-node-id="to9IuRtUO6kMZO3LGusg8B"><td data-page-node-id="0YWZtHvHQH2ZZCbCrUrDft"><!--pnid:rOfGQEMiYgdb8YITH0Xnzz-->ad_request</td><td data-page-node-id="LIymvPs83k2xyN74SBgumu"><!--pnid:wFNx2SwSVZWZZ7vhw8SxTy-->pos、available</td><td data-page-node-id="GWFuEefRR78mZKU32qH0NR"><!--pnid:l87J53djJdePlOYJXl3ai5-->广告入口曝光但不可用的比例</td></tr>
+<tr data-page-node-id="X7j8X5mOm58k5BLBLvaGqE"><td data-page-node-id="WLx7WJtdqchiGltn4y3J5L"><!--pnid:Te79BOkKZbLW5DMQpDL9zB-->ad_fail</td><td data-page-node-id="hKOPjqfhk4z5gm2OceKarU"><!--pnid:Cdj5GFGzjX2lClbT92ltMy-->pos、reason</td><td data-page-node-id="yhpwFPy3hSbfJnBDapKjvh"><!--pnid:HKNOBfVhY5fgnVCocVXW4t-->拉取失败、中途关闭、回调异常三类区分</td></tr>
+<tr data-page-node-id="2jZMsgVDZcsnGDcZ7O2URU"><td data-page-node-id="ZWVlOF2h1Rq9q9WTdFoAs5"><!--pnid:1wCuzaCURI4ElikxpwA2nS-->powerup_use</td><td data-page-node-id="0fUj8y5dnwM5LGxzrSZxuY"><!--pnid:fEXsKPyVu6KYXPVEG7XDkb-->type、levelId、from（免费/广告/金币）</td><td data-page-node-id="LJTehVb8vj3ZSN1eZotRsk"><!--pnid:BBHnT5GfVmlBJISFbI8kjm-->道具的真实需求与来源结构</td></tr>
+<tr data-page-node-id="PMKZkVre7L63GxuS5WNo5D"><td data-page-node-id="BEoc7Qo6ur1Xrz9UmxF1jb"><!--pnid:gTblM6qj8K9LEhbIPuDF6s-->share_card</td><td data-page-node-id="mpllUkjuUk2qCuZB6Q9P6H"><!--pnid:9PmTKwNlD88CkriBc4sc3W-->type（成绩/对比/擂台）、result、from</td><td data-page-node-id="ReeNUBs32m26JXGvPVJzNs"><!--pnid:rhMY7yUZwxXlmxk4Yr7c1d-->三种分享卡的转化差异，替换掉笼统的 share_click</td></tr>
+<tr data-page-node-id="W95c2DUWXuZAxORQYlQjaj"><td data-page-node-id="XkDY6QHDXVn4432uejapVs"><!--pnid:Rk5lLOwxfn9BIged7mh3cc-->perf_sample</td><td data-page-node-id="lgpEDSdZyKUvE22swdNS1D"><!--pnid:kGBFJvIEfC1VbRKK8S0yJj-->fps、mem、scene</td><td data-page-node-id="tlEc69i3ckUGz9lWo7AskO"><!--pnid:P6XMZ8zU2Gh6fSGM26xEQi-->性能降级触发频次与机型分布</td></tr>
+</tbody>
+</table>
+
+<h2 data-page-node-id="4Eq5y3gUQLo6NjuPEJD2AL"><!--pnid:5rUIOsYfa8C1rjdowDWsWp-->10.2　核心漏斗</h2>
+
+<p data-page-node-id="MHOo6jkhkaIJsxcrUK0EIF"><!--pnid:USLXq62ah6WlQJiE3OwCPb-->每日看四段漏斗：启动到首次有效点击（目标 ≥ 95%）、首次有效点击到教学关通关（≥ 95%）、第 1 关到第 10 关（≥ 65%）、第 10 关到次日回访（≥ 35%）。每段漏斗同时看“失败退出”与“无操作退出”两个分支，前者是难度问题，后者是内容或引导问题。广告侧看“入口曝光—点击—拉取成功—完整播放—奖励发放”五段，任意一段低于 80% 都要查原因。</p>
+
+<h2 data-page-node-id="f02sCPmrQNO2kOvN7CDvCp"><!--pnid:otNxrS5vWljeXnmdXWmtVI-->10.3　A/B 实验</h2>
+
+<p data-page-node-id="r38kfjamzZYXSlmleo5Xwx"><!--pnid:aXZ7W1P744lMUIgOmCtZ53-->MVP 阶段只做四个实验，每个实验样本量按每组 2000 名新用户估计，实验周期 7 天：其一，遮挡表现方案 A（去色压暗）与方案 B（去色加描边），看教学关通过率与第 3 关到达率；其二，首关是否给 6 格槽，看首局完成率；其三，提示按钮“30 秒免费”与“20 秒免费”，看人均提示使用与续命广告完播率；其四，结算页“对比海报”与“成绩卡”两种默认卡，看分享率。实验期间不叠加其他版本改动，避免归因污染。</p>
+
+<h2 data-page-node-id="GENSOba3YUc7I1UFyys3Pr"><!--pnid:qwyBBT8l9DsJgAoFOa3Ahi-->10.4　验证节奏</h2>
+
+<p data-page-node-id="7ytHAdwlHhfloCzldaOvht"><!--pnid:yA847ItTQXq7ZQ41TF2oaS-->上线第 1 周只看玩法类指标：首局完成率、教学流失、单关通过率分布、失败原因分布，这一周不做任何变现调整。第 2 周看留存与广告效率：次日留存、7 日留存、人均展示、广告渗透、完播率。第 3 周看传播：分享率、三种卡的转化、省榜参与、好友榜打开率。第 4 周做一次扩包决策，对照 12.3 的阈值，达标扩到 100 关，不达标先改玩法而不是加内容。</p>
+</div>
+
+<div data-page-node-id="kNGK9vuid73vQTGi7AVx0H">
+<h1 data-page-node-id="NdNnodeOtQIcwnwQQ11tTj"><!--pnid:z1rNC8g4dA6i61hE7jPzDP-->11　合规与资质</h1>
+
+<h2 data-page-node-id="7X7mVA3h1INruQ42YYiOaR"><!--pnid:EzwISxuOi38X6WeWP8caeg-->11.1　资质路径与时间</h2>
+
+<table data-page-node-id="TAgpMYOKdhGA94tyMd0Izy">
+<caption data-page-node-id="WheHoNDMRmXJzWWwc0T0qM"><!--pnid:xmTQC9ME19zlWRQ8eladMD-->表 11-1　资质办理顺序（以 2027 年 1 月立项为起点）</caption>
+<thead data-page-node-id="7xoPNUnS2bdnNwuvU3aDj0"><tr data-page-node-id="h3EOMEuE1acsXNVq6Hj1nn"><th data-page-node-id="GDBRsTEQ3rNKGi1yoLQbCy" style="width:2.8cm"><!--pnid:H6svHTA7nu8dyuUHw4TNT8-->事项</th><th data-page-node-id="im6e33FdLBMjWPc2HYP3vL" style="width:3.0cm"><!--pnid:laYdiPbm1xciK606VoxBDA-->责任方</th><th data-page-node-id="j5SeNJhftSLr70d0k8f0RI" style="width:3.2cm"><!--pnid:IguljdR7pSeavkJlu3qQXC-->预计周期</th><th data-page-node-id="RU5AWDpt5yg9jnSJfW9JQl"><!--pnid:Ry9CSDxKfwnK4am61wkK1K-->说明</th></tr></thead>
+<tbody data-page-node-id="8BTEdmrEsROBePDGkiAhTM">
+<tr data-page-node-id="4VUbskXbgHboJElIq1c3wC"><td data-page-node-id="vxgBvh5jbeg8c1jbdMNkbS"><!--pnid:vEWw4iKThQ0mWYOo0QtXjb-->名称与商标检索</td><td data-page-node-id="gnUTZ0yo3DpQp5SHDY8gbb"><!--pnid:RWj2d08ulQC9lbo9Hg1jH0-->策划 / 法务</td><td data-page-node-id="MlXLUnxbzvOsZOL0t3lHY1"><!--pnid:FTXuSxQC9md8bQNCRCcYhJ-->2—3 个工作日</td><td data-page-node-id="wss3aKDLAEix53yH36K2xq"><!--pnid:L6mmxUzFStLp4jpKOgoOiK-->检索微信小游戏同名、商标近似名；准备 2 个备选名</td></tr>
+<tr data-page-node-id="euuqqxkpqH55KcZ72TMgb9"><td data-page-node-id="GW6xd0l7UnR4XKME2iXNPd"><!--pnid:rsMObXeOdwhjgeZWCbJ0xL-->软件著作权</td><td data-page-node-id="Vf4KIm8iLp40uBdoCvztFz"><!--pnid:q49x2OPcRzxQsv5MD6ikdU-->主体</td><td data-page-node-id="YPzf8eTQw6V4tUyD1w2GuX"><!--pnid:f6H5vj5meQXSmxiT3nO5dR-->常规 30 个工作日，可加急</td><td data-page-node-id="azToj2rmLsPqeV7iril29m"><!--pnid:2JMh5Gmw6kNPxZrdZ1VplH-->上架必备；代码与说明书在 W1 冻结后提交</td></tr>
+<tr data-page-node-id="kJLl6IMvMe1lwkkUxkntpv"><td data-page-node-id="PYel5vGzKuFErO7w8NvtK3"><!--pnid:m0gAyk2zQ2wIFcj28NHS9d-->游戏备案</td><td data-page-node-id="DuRvYi3G8oe1s4NtRANC4J"><!--pnid:8MQW3q9vogudVzVB4gayZn-->主体</td><td data-page-node-id="bGK8a1Wti0hd4zxJVHGPbr"><!--pnid:8AY5OE91AfRWy5WePGIp1q-->属地省局，约 2—6 周</td><td data-page-node-id="wlcFOUTNXKQCNBYJImbOt8"><!--pnid:QLBYx279yUfzmbxJjsHrzb-->纯 IAA 走备案，需说明无内购；上线后 10 个工作日内完成的要求按属地执行，建议提前报送</td></tr>
+<tr data-page-node-id="ua0Ariew7dU8sIX51VO3A3"><td data-page-node-id="W7EJKEuiNltrAac1IY9YE9"><!--pnid:oGgLVRlGW1G0Nrku41VxC9-->微信小游戏注册与审核</td><td data-page-node-id="Ior7D81WuaIHeQy3aknRvQ"><!--pnid:bIWUxJwsDDprMlbGtTNm68-->客户端</td><td data-page-node-id="DbKTfWdTWRMEdWyLswxpbj"><!--pnid:AWQ5VOiRcIUigNGm4hOJ3W-->审核 1—3 个工作日</td><td data-page-node-id="vdqfolPaAoix0mO0oGxOOD"><!--pnid:u8zXeVcAeqvbrInsumbMUI-->提交主体资质、软著、隐私保护指引、游戏类目</td></tr>
+<tr data-page-node-id="HOCyqKtPNHfO41pw81fwvq"><td data-page-node-id="3OsmDTVJy6npVd9scThdDB"><!--pnid:2iFzcPzp3CToTKncBvmg2F-->流量主开通</td><td data-page-node-id="bwTkVg19973GwZ6rUXVzO9"><!--pnid:vNKHAytnzUyw1B6iUckako-->运营</td><td data-page-node-id="Tu6caujQQt6sqIx3517jny"><!--pnid:dCMdzwoTscx4xfaHjeB6At-->上线后 1—2 周</td><td data-page-node-id="IsyjsQq25atjLmeD7H4fQp"><!--pnid:IvCBmzQqNNR6TA1sluvZaI-->累计 UV 超 500，或走游戏圈活跃路径</td></tr>
+</tbody>
+</table>
+
+<h2 data-page-node-id="sLaN7CbiiKSVIQhYLLbIZd"><!--pnid:hP2Part5n2gLwsigv88tQh-->11.2　防沉迷与实名</h2>
+
+<p data-page-node-id="aSPuyFNiFm7GNNbOvj7uKC"><!--pnid:DiK4IujEx80tT8ElMRPwEI-->启动即接入平台健康系统，未成年人账号仅在周五、周六、周日及法定节假日 20—21 时游玩。产品内不设任何绕过路径，不做“游客模式”，不做“未成年人专享礼包”。实名信息只用于平台侧校验，本地不落盘、不上传。</p>
+
+<h2 data-page-node-id="R6V5xSEYSTB8uXQZWLGGpe"><!--pnid:MIadpyQ3FxBJCBEc9olFg0-->11.3　隐私</h2>
+
+<p data-page-node-id="rrgrJnoiFHlhHsGuBhx4lL"><!--pnid:qmYC7mbv6DVtIx6j0NdFuq-->隐私保护指引逐项列明收集的信息：微信昵称与头像（用于榜单展示，可拒绝）、省份（用户手动选择，用于省榜）、游戏进度（本地存储）。不调用定位接口，不读取通讯录、剪贴板、相册（保存海报时按需申请相册写入权限），不采集设备唯一标识用于跨应用追踪。榜单昵称做脱敏处理（保留首字，其余星号），头像使用微信授权缩略图。</p>
+
+<h2 data-page-node-id="YMkTYicfmTKRLZF9t4LAC6"><!--pnid:99ukyVnsA8VOfnudp7ZieX-->11.4　广告合规</h2>
+
+<p data-page-node-id="rTyPdIxw51a2gUrGoGlz87"><!--pnid:YFJQumuSZbT4t8d9pNY5Iy-->四个激励视频点位均为用户主动触发，入口文案明示奖励内容；失败面板的主按钮始终是“再试一次”；不设自动播放、延迟播放、无预期拉取；单屏不出现两个广告位；不修改广告组件样式、不自定义关闭逻辑；广告加载失败不发奖、不降级、不静默。以上六条写进客户端广告模块的注释与测试用例，提审前逐条打勾。</p>
+
+<h2 data-page-node-id="UFukZNCBWotrGy1eNpDth1"><!--pnid:IibS1c1suWfToFox23w5Yh-->11.5　分享合规</h2>
+
+<p data-page-node-id="DXYvo66NGAQmrKnbuLYMTi"><!--pnid:UtReRFArE6HURtMYCWXlV9-->分享零奖励、零助力、零集卡；分享入口不与主流程按钮相邻；分享卡只呈现真实成绩与真实画面；不出现绝对化用语与诱导话术；不限制“分享后才能继续”。省榜与擂台不设“邀请好友加分”机制，只做展示与跳转。</p>
+
+<h2 data-page-node-id="KZOifNZjdnqLohUPeFQwdS"><!--pnid:NnjqtoeieEzA4QkWwX7p1T-->11.6　内容合规</h2>
+
+<p data-page-node-id="LysXvBS1Fu4BAbcr29KYIt"><!--pnid:YdOQZc2ktMaPujxc4dSMWI-->包 1 的“粮票、布票”更名为“老票据、老票证”，避免特定历史票证进入玩法道具；所有物件不出现真实品牌标识、不出现可识别的真实人物照片；方言旁白不涉及地域歧视；不出现“奶奶去世”等过度煽情叙事，每 10 关一句的“奶奶的话”只写生活经验，如“线头要留三指长”。名称确定前完成同品类检索，避免与已有小游戏混淆。</p>
+</div>
+
+<div data-page-node-id="QxbbadYMlXCXJwQnxlYZOs">
+<h1 data-page-node-id="44cyBPmNiq4q09MvFsOyQU"><!--pnid:IHiMdX3Z0tOIL6DAlAwq5t-->12　排期、人力与风险</h1>
+
+<h2 data-page-node-id="MU08WuHtSNztNH7SojFt5a"><!--pnid:8qRbGtjfxyQr9TZ38G98zq-->12.1　里程碑</h2>
+
+<p data-page-node-id="5WpeLET6GQ3QV1LE3YLYxu"><!--pnid:iaGPJ5suJkNELYHZUj1k7X-->v1.0 的 5 周计划把内容生产、技术攻坚、合规资质压在同一条线上，任何一环延误都会导致带病提审。v2.0 拆成三段：5 周做出可验证的 MVP，3 周灰度看数据，6 周按数据扩到 100 关。春节（2027 年 2 月 6 日）是全年最大流量窗口，但资质周期是硬约束——若软著加急与备案顺利，可争取节前灰度；若不能，按节后正常上线，不为赶档牺牲合规。</p>
+
+<table data-page-node-id="N4uMsQZt4ly8UIZrztQBZk">
+<caption data-page-node-id="Ai5CcXvEAfexql3PtoMgqp"><!--pnid:cNMHpnCQ0Dzf6Uxccgs2Gv-->表 12-1　14 周里程碑与交付物</caption>
+<thead data-page-node-id="z2ESfFjUht3L7WgfAXUhcA"><tr data-page-node-id="xy5ptGcI1dpxHppDwgXX6I"><th data-page-node-id="Wgoy6cpTmfcO9SXUugjA9I" style="width:1.6cm"><!--pnid:ato7tXPm8nOjo9YwyLqDZ5-->周次</th><th data-page-node-id="sOBjgL2lYBEhoxH8s8YQ1Y" style="width:4.6cm"><!--pnid:qgAHpCtDyi11KsYJvGET14-->客户端 / 技术</th><th data-page-node-id="m6P1n6WqSNk6rBRtWqbeld" style="width:4.0cm"><!--pnid:rbhnTUnAtTySyxL0JtaIPI-->美术 / 策划</th><th data-page-node-id="gMVLy9KrVSpuJX4K8AKx9A"><!--pnid:z5Wj5WvPk79uS0djeLk2dp-->交付与门禁</th></tr></thead>
+<tbody data-page-node-id="k1gChcubEbsAWIatnQOrT5">
+<tr data-page-node-id="ksOb84SfjB9p8mo4eq30mZ"><td data-page-node-id="0jYyr9PUsQhDTXRN50owLK"><!--pnid:2TzqUl5Ar5rXHBNQyNKVOF-->W0</td><td data-page-node-id="bxy1h0i3gmNnVmFtB72ybF"><!--pnid:F6auROih6judMxb0RTXC0A-->立项、技术验证门准备</td><td data-page-node-id="e6OtCjBb7XTnSPTuDYMzO8"><!--pnid:yV3RQKGNPXUrKmeeHU7reD-->名称检索、软著材料、包 1 风格稿 6 张</td><td data-page-node-id="QQOzo0V5TUxFiPTZohUR38"><!--pnid:E6MG23h47NIb3aOLcIqOuC-->名称定稿；软著提交；风格评审通过</td></tr>
+<tr data-page-node-id="nW7nUJkGtWheL1Ro2igBwo"><td data-page-node-id="dDJANuFkipxbqx9FkzaAwK"><!--pnid:bWQIqNv8z6RRAXHJdQ8YKv-->W1</td><td data-page-node-id="rJo0MoqrbXRwadrltx833i"><!--pnid:D0ziDYCCG8spR9Xq6WnU3H-->核心循环、遮挡判定、槽与箱、计分</td><td data-page-node-id="FqKyiVzU0PgeOcvxwh6llQ"><!--pnid:LzjQ0uqXN523EKamzvGSKT-->包 1 物件 20 件、教学关 3 关手工布局</td><td data-page-node-id="SXh1YOeDvPBTuSvruQSnpo"><!--pnid:Xibxhzlm3gbs3vXAbPdodi-->技术验证门：中端机 30 件稳 60 帧；5 人可读性测试</td></tr>
+<tr data-page-node-id="6pFyo7whFNuu4HZoHa2yro"><td data-page-node-id="Zbf0GCScEWwyZLM9m06QR7"><!--pnid:yz4DEcYZvCSgdXX4QglpSA-->W2</td><td data-page-node-id="tPLqsaLYsXlSpWERVqkWEX"><!--pnid:G7drPNKtEBzdRJB00ItziI-->失败与续命、三种道具、埋点、设置页</td><td data-page-node-id="a1pHUuczlH8Tz81ctlmoIT"><!--pnid:sGC6uUhwD9Hv42duuNKgzo-->包 1 物件补齐至 54 件、UI 切图</td><td data-page-node-id="AFiQ4L4Ur994nT1IdRHIfy"><!--pnid:MbOne8KUwU3LhKyETgzeIQ-->10 关可玩；通过率初步数据</td></tr>
+<tr data-page-node-id="VRpItdNXvQxyCRcTPN6DhJ"><td data-page-node-id="nvWhhwkoUIK5dXfK4M2hhS"><!--pnid:XnyouJLxVXivOBhs5Jpd18-->W3</td><td data-page-node-id="GHRMNJg6tVzOrlQodG9w9Y"><!--pnid:0WqcvjbhqTdnjywA7fa80e-->关卡装载、分包、好友榜（开放域）</td><td data-page-node-id="9pZ6IfNhHZwsnowxJCjZV1"><!--pnid:ng22LPR1AsD9g8L76jJe2l-->前 20 关生成与抽检</td><td data-page-node-id="AkPMGrkEd1ETXmAnPtFWLT"><!--pnid:6cXvKzPuoqqzbeH3uGtTwr-->MVP 功能冻结</td></tr>
+<tr data-page-node-id="rKIDIRlbtFXNxwDIl129Mw"><td data-page-node-id="m8XBiylh7yPhGupubZ7tdZ"><!--pnid:YdBxGwciBE70xKHjufu9fB-->W4</td><td data-page-node-id="69V0qgh5pjtrGO3BPquqtB"><!--pnid:JRD0I1jyz6c5YjGFo5PioB-->续命 / 双倍两广告点、分享海报、性能优化</td><td data-page-node-id="fMnpCpwQ9My8Mk1l61upOU"><!--pnid:L8cFgwz5rNPPymUS58ZXe0-->海报模板 3 套、音效 8 条</td><td data-page-node-id="WmHRzQLA7ihy8E7uINPaxS"><!--pnid:Q8R9DLidI3AxVfrPLs8DRW-->50 人封闭测试；崩溃率与首屏达标</td></tr>
+<tr data-page-node-id="crRpKi7kquwirQs7qxPEQp"><td data-page-node-id="QcN89OtG3uzgNVySWsbZm0"><!--pnid:6b7cwAAH3QQnMs4lk2PywN-->W5</td><td data-page-node-id="ZSyGNBdUafRjZe54TDUn8a"><!--pnid:22E8iF1bptOUtoUIpiBN4B-->提审、修 bug</td><td data-page-node-id="9wR9ekOgM4PnX4AUuahfVX"><!--pnid:sQ9ksdBLvsj8kOwIO7SdZ6-->提审素材、隐私指引文案</td><td data-page-node-id="Z4HPp1XDInWQ4x25uH7bBQ"><!--pnid:lm3S4ILVtrQjPVpywWwuSq-->提审提交</td></tr>
+<tr data-page-node-id="SE347bedKLrK5zVHxpuv3U"><td data-page-node-id="F3HlxINVY9ziIRJ4IQ4bxr"><!--pnid:IhvsrC9pX1POd6mR1mGNGM-->W6—8</td><td data-page-node-id="bXsk3sZh0Rk1RAfh0rYAHO"><!--pnid:WYvSuGRzKIp6OA9HsETS5R-->线上监控、热修、A/B 实验</td><td data-page-node-id="xS9L0pp9wNiekitBU4fn3M"><!--pnid:h2yKORyopxCxYcryTiL6Pi-->每日同关与省榜内容准备</td><td data-page-node-id="dh5N2AC0aXetQIu4CJzHyj"><!--pnid:aQfVO8UL25rNeu9sL9aATW-->首次数据复盘；扩包决策门</td></tr>
+<tr data-page-node-id="56FNonQeLphzDFcALiKdTJ"><td data-page-node-id="TBDFCJdZgIF0dcxOjKAjK6"><!--pnid:kRuJcKTtPXL3cvboquV9Lb-->W9—12</td><td data-page-node-id="7FH1CSZUcFknQtmIioK5b9"><!--pnid:WaJuuj0TjUW4iNOGdesthy-->每日同关、省榜、擂台 PK、云容量升级</td><td data-page-node-id="O92PMYHNxa5fzF2UTwhkvF"><!--pnid:8eYiWbbpQJtjSjwEfFgSAE-->包 2、包 3 物件与关卡 21—60</td><td data-page-node-id="ON8wOkOjDx4MkpisYrvAfL"><!--pnid:GV3gsy52PiJFs5viatoOos-->80 关上线；省榜开榜</td></tr>
+<tr data-page-node-id="HtINIRI96loXg7kcKE9KeP"><td data-page-node-id="C3M6js9NQ0B9LIm27ZoYnF"><!--pnid:xROIjlkxCE4eyaD0Wvmqht-->W13—14</td><td data-page-node-id="0xwejRVdd4vuPZWYNJnJ0C"><!--pnid:YbsYagXfyJCYe0HctyqUCQ-->第 5 包、图鉴、PC 端适配</td><td data-page-node-id="XevGXXsbGAGPK5YI9Xhy6E"><!--pnid:TWHY5UXecgF3PbKI98q7lI-->包 4、包 5 与关卡 61—100</td><td data-page-node-id="5lNAjng6YegRgcc38KBXln"><!--pnid:COLQNLEO84QJNXY85csR3j-->100 关全量；春节或节点活动</td></tr>
+</tbody>
+</table>
+
+<h2 data-page-node-id="QfvNBPaLNKYGZ2Gau4hBOi"><!--pnid:Kh9hOj59q8vWvAqGyC7iLG-->12.2　人力配置</h2>
+
+<table data-page-node-id="3w4J5WYzEzUKEZXY82Bxb6">
+<caption data-page-node-id="0RNftFcDcFrA7vQjYfq9sZ"><!--pnid:DwAoMoYJ3IGs8o7Ad5VJLU-->表 12-2　最小团队配置（可并行外包）</caption>
+<thead data-page-node-id="idymMMvnbYOUJWFT7efoVJ"><tr data-page-node-id="2h49DplpXiOu6M2CDoBqCi"><th data-page-node-id="MmRnTfppJyD3X2bPQCvuU6" style="width:2.4cm"><!--pnid:mx0Ik4c6sFRE1Edmumz1NM-->角色</th><th data-page-node-id="t7qVREhK4aeMdBrRNQ1LxQ" style="width:1.6cm"><!--pnid:4lbpf2DAnmde0rBBu9kAxU-->人数</th><th data-page-node-id="55CmLYAVHsK4Am52uyV6VY"><!--pnid:Xzbmv7k6VQZQEksyZsu6EN-->职责与外包边界</th></tr></thead>
+<tbody data-page-node-id="ZkAXq0IKXoqpAT1vmxRHdl">
+<tr data-page-node-id="6sOzDmB0mlakFLYsAy8koL"><td data-page-node-id="4h9L3esjHDyvEVshDUnUCi"><!--pnid:VuqTjUHstziZZpZQltzoF7-->客户端</td><td data-page-node-id="HnhjeQcIkY5LUAanejDYuZ"><!--pnid:f6RvN0ELHeMEGbrejFSW3t-->2</td><td data-page-node-id="37OQmdQ9xUKsXqdNuEUbd9"><!--pnid:uTqF9x4gRPTg1XHBqVSIdb-->核心玩法、渲染性能、社交与广告接入；不外包</td></tr>
+<tr data-page-node-id="S1djiTuAuM70hZPNL9EaMM"><td data-page-node-id="jnftVF2RJt7Xku7eU2MTgf"><!--pnid:Pwn7ofbROvAk2DBk5TzwXF-->美术</td><td data-page-node-id="aWRNtZz6k3k3kBEv0r2NuI"><!--pnid:FpQ0PvZ7s9BVh4RyvEJsn7-->1 + 外包</td><td data-page-node-id="52oXTs2cw4HenmWgGVlX5J"><!--pnid:nv6DBfykyFUjKwnP6sjsmf-->内部负责风格、UI、海报模板；物件与底图外包，按件计价</td></tr>
+<tr data-page-node-id="H7pbKIgdWeU9l76pSRnaxQ"><td data-page-node-id="eMZQUc1dChwetNEHQwXTHl"><!--pnid:ujczutETgPphhRCCH187Y9-->策划</td><td data-page-node-id="WWKOdD0S3i9SoCKyaiTDA2"><!--pnid:GFlhxevoHugGtP3elNdagd-->1</td><td data-page-node-id="l0mM0PV5bvWWaVEkzYO88a"><!--pnid:cWFTCJ7RlQtGgLVVoNlm5K-->关卡参数、生成器抽检、数值与文案；兼运营</td></tr>
+<tr data-page-node-id="vLf8sLmoXJ9sYrGr8Rfw6S"><td data-page-node-id="9GetUdvSIYBFM8Jf6gCaKS"><!--pnid:yKxaLwzc7rLPWxAEHBjcrH-->后端</td><td data-page-node-id="Z1wKDbwWfI1H85ToQWgUHc"><!--pnid:Gw94wo2TBDnfh87KBhXI7g-->1</td><td data-page-node-id="3cMMVYjkBm6j5OdbJCJeGH"><!--pnid:NRKeRI3EPxwk6Voa83AcWk-->云函数、榜单聚合、防作弊</td></tr>
+<tr data-page-node-id="KIZs8pgRxJcPEA4vSE0Rtq"><td data-page-node-id="uVQ5GECab2UZkxu6opSfWm"><!--pnid:h9GlMHqaA1isxfc4A0AMnO-->测试</td><td data-page-node-id="ih8vAlowzdzPbWGPrbi0Ol"><!--pnid:IQVbvu97DREDNCltqEdSzQ-->0.5</td><td data-page-node-id="pnsxdEQ6dmmrrXxiSZeHLb"><!--pnid:EQvkAXEGGcceBdmi8Tu2s7-->机型矩阵、弱网、广告异常路径</td></tr>
+</tbody>
+</table>
+
+<h2 data-page-node-id="8JB5b2i8WnfXBxFgI7T3wB"><!--pnid:BO53wtHUyYz8AK2ylrUV94-->12.3　扩包决策门</h2>
+
+<p data-page-node-id="pUMzSRVdOLgTyl7RFQcneC" class="tip"><strong data-page-node-id="EuDi0FwOQx0CAWEXb9IREl"><!--pnid:6C0jMQYQsQA44ANEHQu4RF-->决策门（W8）：</strong><!--pnid:GRwhhvv57JxUqi2VBHs6Uy-->同时满足次日留存 ≥ 30%、第 10 关到达率 ≥ 60%、人均日广告展示 ≥ 5 次、分享率 ≥ 3%，四项全过才扩到 100 关；有三项达标则先改短板再扩；四项中两项不达标，停止扩包，回到玩法与关卡重做，不把 100 关当成必须交付的指标。</p>
+
+<h2 data-page-node-id="yMFqo0Jii5qvLktWMoUE6b"><!--pnid:AX0edbqlTOh0Mt2gozqtX8-->12.4　预算粗估</h2>
+
+<p data-page-node-id="yCgL4wqDEYAL4ieeakvYrf"><!--pnid:34UlxIDAWAOtd52C6uTQkJ-->不含人力，MVP 阶段现金支出约 4—6 万元：物件外包按 180 件、均价 80—150 元计约 1.5—2.7 万元，UI 与海报 0.5 万元，音效 0.3 万元，软著与备案代办 0.2—0.5 万元，云开发首年 0.5—1 万元，封闭测试小额激励 0.3 万元。买量测试预算 2—5 万元作为可选项，仅在自然量数据跑通后投入；按 8.5 的 LTV 测算，这笔钱用于素材测点击率与转化率，不用于冲 DAU。</p>
+
+<h2 data-page-node-id="RMatbrbl5Uc5Lpnepb5diS"><!--pnid:VjE0uvMC8s0YfJZypCtm1E-->12.5　风险登记</h2>
+
+<table data-page-node-id="Znq6u1QlYET9Q5DfpnPadu">
+<caption data-page-node-id="9zceLrTPfBI7BItzK4wDsA"><!--pnid:fPqXDsHi5EzcBxvgZiSlGQ-->表 12-3　主要风险与应对</caption>
+<thead data-page-node-id="XmviyTLWTuyL65GoELKnxE"><tr data-page-node-id="HVNdaDlP4CXE8oKN1FHGav"><th data-page-node-id="Jx5OmTPzKyCw9FNELbqdf0" style="width:3.0cm"><!--pnid:QfhmtPl5u87mnBuv1g7EP9-->风险</th><th data-page-node-id="8FYQTpBShj1Otb4lJYnow9" style="width:1.4cm"><!--pnid:yZGBhPS7TvtbpU3f4SELFI-->概率</th><th data-page-node-id="an6DxSpr1HRwq1C8OsbJ3k" style="width:1.4cm"><!--pnid:62e9ESMRSoVIfhfxxzamHC-->影响</th><th data-page-node-id="YV9LpMXddZ0dbeDOG8RNZI"><!--pnid:li87aeZSpQ20nZtzzuMdAR-->应对</th></tr></thead>
+<tbody data-page-node-id="zAd6MdJ68FugZ5ptKUAuQ3">
+<tr data-page-node-id="L7ZyiZ31MDt1uHa25O4HM6"><td data-page-node-id="xVHRjr4uALDxMrp3Shpiqh"><!--pnid:hsJ0D9tXna6s4sK8vtXkMi-->品类同质化，用户一眼划过</td><td data-page-node-id="snX5PixMvB5gl9eGaL6Ydx"><!--pnid:gav2ozhL27tLgQXTwGkk7T-->高</td><td data-page-node-id="NxtJvlWslirnlLCIWXC2GK"><!--pnid:9LW70lvNSoRPCNnHZGBE45-->高</td><td data-page-node-id="8cmQssuU9NDYKEYaUfrnmQ"><!--pnid:vUBlEgerbDcIUaxP4Su09i-->首屏与分享卡突出“整理前后对比”，用题材与视觉建立差异，不用玩法名词做宣传</td></tr>
+<tr data-page-node-id="yb2CCD6vpoBhrVOvSSc4uR"><td data-page-node-id="DdU5qRNYFUO8WbMCfbL4ri"><!--pnid:Q2s6yiHCPiFDFnhvHWE8Js-->留存不达标</td><td data-page-node-id="uITncd37lk0gmitJSf9e2L"><!--pnid:u1I0aqxbnIqgaNZ0mSmjHL-->中</td><td data-page-node-id="9C4l553b62JHrnKe0OrLoI"><!--pnid:u90CYvwZreynfQdfwx6kyM-->高</td><td data-page-node-id="TdfVruVMu1jGlfTME5uNYH"><!--pnid:awX7a2aFAEEPJu6UNIXo82-->W8 决策门；不达标先改前 10 关与教学，不扩包</td></tr>
+<tr data-page-node-id="zt80f2yUJGuBcPEgQGzDoG"><td data-page-node-id="OQwtxMldDMaTg83lN9DWav"><!--pnid:pE3CLUpbeSaeRnnQY5msb3-->广告密度与留存互相拉扯</td><td data-page-node-id="kcTdFOIoCgPIdPEFYqgY46"><!--pnid:XTRCdjvbcs0nRMP4yGyRs8-->中</td><td data-page-node-id="L5qsBYQKCojizuFVWqnCdb"><!--pnid:3Hb7v3XZyEkChx0jWP6imt-->中</td><td data-page-node-id="tnarQEYG9lQLjKPzdXdSja"><!--pnid:11YWDEbepBgjt1ScAnOT2T-->频控 45 秒、单局 3 次、每日 12 次上限；以 ARPDAU 与次留双指标调参</td></tr>
+<tr data-page-node-id="tIVDZ5csFg4K7V2knho0U1"><td data-page-node-id="JWpdR1Fwtw73rS01bf8Dzk"><!--pnid:x3Nrzkw9dspUEzgPNogTJl-->资质周期延误</td><td data-page-node-id="qEs7Rp1Cz89aPwYKrdrNkm"><!--pnid:cgChmSsKSnJHDTG0MwqEqH-->中</td><td data-page-node-id="YMWSzIQTqkKtCdpdO8YImC"><!--pnid:CbTYNyOJT9vKjsmryGxeIX-->高</td><td data-page-node-id="bjtDy2Y08Y7QndhwME5Utv"><!--pnid:RwfiRCmit3tJcEsxoIS8qc-->W0 即提交软著；备案提前报送；准备备选名；不为赶档提审不完整版本</td></tr>
+<tr data-page-node-id="ChL9YjEFANEGr78E4b2WU8"><td data-page-node-id="l6J6tmxJT6lN3djiNoQb4p"><!--pnid:mK12gLudc4DycpIh1vrWqg-->自研引擎性能或进度不达标</td><td data-page-node-id="VlEkppWtLzH87o9vKp6yIq"><!--pnid:pj4bX7YpShfrhc4n6mhxuv-->中</td><td data-page-node-id="zmKNZVexPf67XOXonR5Zxu"><!--pnid:ZzGSt04NNV8xkqa5wN9rIH-->中</td><td data-page-node-id="YNIhWuCyxjHeTCKEpJ7Ig2"><!--pnid:RW95RbTr8XwuPbvlhKcskb-->W1 技术验证门，不达标切 Cocos 裁剪构建，接口不变</td></tr>
+<tr data-page-node-id="Rv3DhdkZrOvGmZsz1RhJ8d"><td data-page-node-id="6zWlj78nq3nwnkY4Fdo01n"><!--pnid:8jOvegMpXOOFKl7hyyDKN9-->云开发配额或冷启动不足</td><td data-page-node-id="SjUbvclqQY3QRc9LO1VxIG"><!--pnid:m6L4Dd6VwbQrmfKWVEZnyr-->低</td><td data-page-node-id="YKPU5bdeLU12TOlOWp55xq"><!--pnid:Q1eqnZJxx2J2cZG3DyiGY0-->中</td><td data-page-node-id="IgfrGomNHMO98vKf4goFgo"><!--pnid:Y2cCLX1LKXDxajHnFr2GmN-->榜单走缓存、超时降级；10 万 DAU 前完成迁移预案</td></tr>
+<tr data-page-node-id="ue78VSssQFphV2TCnJ6IDi"><td data-page-node-id="KaDMbNeabq43sHOJK6AgvM"><!--pnid:ZnfZ5egZvQ0x8ePlXw6wnV-->平台规则变化（分享、广告、分成）</td><td data-page-node-id="UxCbdGpMgOLgqg1e52TREQ"><!--pnid:RqrCObkJfR4ekPqZId0fZz-->中</td><td data-page-node-id="vueQXQC0N2U6CewCqCwrX4"><!--pnid:W43xTaIhzlyLOIlJdXx5Bu-->中</td><td data-page-node-id="X7cP5yfGEW1cW3z7pRljoY"><!--pnid:duF7WmwOScsDVg7UotqqiR-->社交与广告模块化，入口可一键关闭；每双周复核开放文档</td></tr>
+<tr data-page-node-id="K5DYMCRo35yqHr5FMwoc6N"><td data-page-node-id="6XL8kZ4tfWolUHgcyxZ99I"><!--pnid:28QOAbw0Ppcn9BvSjL0ud9-->省榜冷启动不足 30 人</td><td data-page-node-id="KZvflS9eTlwT9cJMaexHq6"><!--pnid:AptwedlRYisM4idcy12vvR-->中</td><td data-page-node-id="d5O8nF7QspeQrgGRQsIXmy"><!--pnid:etOjz7hXnMlfFhhRWiY8L0-->低</td><td data-page-node-id="bCVeb2NXv5oE3RTzQO50gl"><!--pnid:eIihW7FkVi1quQgcngFdCn-->按参与进度提示，不伪造数据；用擂台 PK 补充社交入口</td></tr>
+</tbody>
+</table>
+</div>
+
+<div data-page-node-id="M5tUhcriRpe1vjtqlXOny9">
+<h1 data-page-node-id="UYRvkq9cWUxAio2TQI7JoF"><!--pnid:mjmDidfCPaJa6yYNA9xYDh-->附录 A　关键参数速查</h1>
+
+<table data-page-node-id="R7hsQgkRZvihf3GG2aYlOP">
+<caption data-page-node-id="PbJUt65t6ocvXqojhYmwAo"><!--pnid:J1uhSAUnYbJVaRFQFAciiY-->表 A-1　v2.0 关键参数</caption>
+<thead data-page-node-id="G6D2wzBpwwZWw0QGgKnhOY"><tr data-page-node-id="8xY23mMhFAO20UDNXyusbz"><th data-page-node-id="3TfCFUekEKJfPq5iX2wcuy" style="width:4.6cm"><!--pnid:s7JvUozvBI8nefLzIWlMo2-->参数</th><th data-page-node-id="Sp55Gz0ZhX76W0WyZBrXEL" style="width:5.0cm"><!--pnid:4lzu6fQDp2aYs8OuvkGZnL-->取值</th><th data-page-node-id="lq3ha5Wq2aLbmAOs8cBlbB"><!--pnid:w35R6ipcwwGjU8I7QwbYIp-->备注</th></tr></thead>
+<tbody data-page-node-id="WUGO8T7hKAsM3HaxqKMyPe">
+<tr data-page-node-id="rObNw1eQ9kKfu3ZfCDJvdW"><td data-page-node-id="YlGHx5ufaAqHL8BP2uOq9W"><!--pnid:kV5gESbIXzxYMNCKcJ1Vj6-->设计分辨率</td><td data-page-node-id="QMSw0Y7p4U3Pohkk0BV6t3"><!--pnid:IkgKD9IXUCVKQkLtv4uuJj-->750 × 1334</td><td data-page-node-id="v7oNBGCyYge7XJj0FuIOC2"><!--pnid:2E4KidtubvpgcpHvU6NiAL-->等比缩放，顶部与底部留安全区</td></tr>
+<tr data-page-node-id="VZAByDxAHLBy0JnVszgYlp"><td data-page-node-id="eRXvlwfRNBPCpM3xthBRf3"><!--pnid:yiJVxxWvbA4NAnncjUroQG-->物件显示尺寸 / 画布</td><td data-page-node-id="H3ZiHndL9omOqYbS9LwBph"><!--pnid:HdvRx7GCWNFpJPFKvUW9Hz-->64—112 像素 / 256 × 256</td><td data-page-node-id="8MqReIqVATShWcx9xSG5wH"><!--pnid:qxsGkoZzGMV5hd5l57CwvS-->四档固定，不随机抖动</td></tr>
+<tr data-page-node-id="v8joetn7OA0fl7NIkzYbBf"><td data-page-node-id="WKC5oprg9E2Bj3gtTyXdn7"><!--pnid:S4ELGRE2UDSZx5vy7IhdrU-->单关物件上限</td><td data-page-node-id="RG28RxvxVeZN1wg5YHRMtR"><!--pnid:qjnxahTYCwR00p7p5DW7BD-->30 件</td><td data-page-node-id="XpT1bupTBqf8gUIv1I6wYi"><!--pnid:LjazWZQ5uSj3eChm9NM58M-->物件数 = 所有箱子 need 之和</td></tr>
+<tr data-page-node-id="jjIvwt2U4NAwqGuxaI0QIh"><td data-page-node-id="LqpmzgmxIiOp3Nf7M288fQ"><!--pnid:kzysIHuo1riI5ZMAcCE48A-->单关类别 / 箱数上限</td><td data-page-node-id="OXpRSdHuTnbJYZOM74cnBG"><!--pnid:uigWxHqWUsiHk41NDZnvaI-->6 类 / 6 箱</td><td data-page-node-id="i4GaUvnPK3cihsQewt7sfg"><!--pnid:9GwLMmEdLQuWDIjbRMUgAm-->一类一箱</td></tr>
+<tr data-page-node-id="FD14j8mz9IJO64oIOJRf2R"><td data-page-node-id="j48s5aMsnTCFwN5NsSNyuF"><!--pnid:xRwmCX7jV6noKyu11C2tKO-->槽位容量</td><td data-page-node-id="KdtiRq4AqxuQKGW9OSCYdP"><!--pnid:qXio1wSypm1kxHCQTe2otj-->5 格（教学 6 格，续命至 6 格，前 3 关兜底上限 7 格）</td><td data-page-node-id="NpfzkYUqT1ujVSlfPommYE"><!--pnid:rwzMIiZzNVhLili5sLWBZN-->固定值，不随阶段收窄</td></tr>
+<tr data-page-node-id="J15UJVG4XyYledZ7tvJoAB"><td data-page-node-id="ZVCMuIZe3wjp2gTHsXR6Ru"><!--pnid:wulNhBfsM8r0xEfiXDiNl0-->单箱 need</td><td data-page-node-id="hbdD5w0x85mvPWWcsnHAe7"><!--pnid:yRgOveGSJz2OIb4ifwAVah-->3—5 件</td><td data-page-node-id="7qQ5PPrBPo9IzZYFpyHc9w"><!--pnid:exhpphAvhfO0naqUVdG0Bk-->困难关固定 5 件</td></tr>
+<tr data-page-node-id="inoalOpNapUoRWSOT6hm0M"><td data-page-node-id="d2DaRlVlOovijY3ku5y11n"><!--pnid:JgHS7Uh9r3t5sG5Ngpci09-->续命</td><td data-page-node-id="DRqXN48y1U54euDsbw88li"><!--pnid:x0IZRDJ04NmL802A1f64Ui-->每关 1 次，槽位 +1</td><td data-page-node-id="U6ZayBxMYiLNx7MrWYBKie"><!--pnid:IDCc0LlawoaVm4Ip7OmMGB-->主按钮为“再试一次”</td></tr>
+<tr data-page-node-id="7SczWjuvgoLfbWzo6jVb8T"><td data-page-node-id="6DiLImaKp6u5xFv1gVhiT3"><!--pnid:9yg7QpBViv6NJi8qSAvCDk-->道具</td><td data-page-node-id="QnfFxLnxd5ZjadoSRirKZC"><!--pnid:OO6oT5f17UBczRpiWyfIwB-->抖一抖 / 顺手收 / 换一箱，各 1 次/关</td><td data-page-node-id="NCEo4eDLeqzEtNStDgGFbm"><!--pnid:WYjGECNeDyfuW327KlPGzo-->每日 0 点库存补到 2 个</td></tr>
+<tr data-page-node-id="8q9ESfHsp0imlZzIDBAMVb"><td data-page-node-id="JArmXbuSYgX6k7QpVgD3Pq"><!--pnid:JOUTAQcJvZ9VqsqTDeGJ3G-->广告间隔 / 单局 / 每日上限</td><td data-page-node-id="jT3YMKF6OkqHY36iZHXlGt"><!--pnid:OQuLiu5258LPSIza1p35ZF-->45 秒 / 3 次 / 12 次</td><td data-page-node-id="YwoPgDwNpRCs8xvggeql2e"><!--pnid:Qk3fi0NdYFZZaeVu87vrvm-->前 5 分钟、前 3 关无广告</td></tr>
+<tr data-page-node-id="f8hfSrtIKDdtKtsbcS6Ljc"><td data-page-node-id="uE8cPxMA4y1izfFbCggh6d"><!--pnid:rfss1AxKeYVOk2bt7mhIIl-->点击响应 / 热区</td><td data-page-node-id="QyYAYExsEZCudLrw8lsKSR"><!--pnid:1gSh8PLyu29xtYaNyB1c9V-->≤ 50 毫秒 / 外扩 15%，最小 96 × 96</td><td data-page-node-id="ui6j2CSgw2xfcFLp9JL4p0"><!--pnid:F2N9ViOhG8GSSenZ8HpMAE-->长按 400 毫秒显示名称</td></tr>
+<tr data-page-node-id="tgMW6hvHisnyxPtBZDV0Gf"><td data-page-node-id="6WirTL2lpjADbmvPuyMRpd"><!--pnid:KcKYGkpwY8NrwQcbshi9pF-->主包 / 总包</td><td data-page-node-id="UA52dUgSeEDnqlcinzjsQn"><!--pnid:2v1d3pVvtwt2erKac2NQuG-->≤ 4MB / ≤ 30MB</td><td data-page-node-id="5fgBEIKHgTj7ZjGiqrlyBx"><!--pnid:BpnHE4KpuYQ22iTDi0nCJN-->单个独立分包 ≤ 4MB</td></tr>
+<tr data-page-node-id="J10zT2Ml18tyuvkG1nSAP4"><td data-page-node-id="ASgYhpemB6DTaawKh8hIO1"><!--pnid:eYzbpkJf4m2S5y0cfjXs7K-->目标时长</td><td data-page-node-id="5Tm4eJZeT1tuyubLEBzdn3"><!--pnid:nx8CroJWHNVE9ydA7KQu7K-->30—100 秒，实际 45—90 秒</td><td data-page-node-id="ArBUAEXGPyuWBmeB3u9G5E"><!--pnid:cUxCVcM0y5xbMHZ33UpcPy-->见 4.1 节</td></tr>
+</tbody>
+</table>
+
+<h1 data-page-node-id="Odo1F9ZOqkjOr8kTloFWN7"><!--pnid:wyZ4DCljCmIbc9d8AbyFWe-->附录 B　关卡自动校验要点</h1>
+
+<p data-page-node-id="b4YXk394NgPoTtlviTaLmR"><!--pnid:w6DgBzEGCOPF24hSVXJapm-->校验脚本在离线生成后运行，输出 JSON 报告，任一条失败则关卡不得入库。以下为判定逻辑的伪代码描述，供客户端与策划对齐实现：</p>
+
+<p data-page-node-id="PnNLY2yHoiVLzWkANPweJA" class="mono"><!--pnid:hUmUS4WvrpLDFd73Ro6vlK-->for level in all_levels:<br data-page-node-id="2EMZ2EL9ddCNee8A3YsK1N"><!--pnid:AAxwwC7hZarLvfaKjJNQ5X-->　assert len(items) == sum(b.need for b in boxes)　　　　　　# 恒等式<br data-page-node-id="Db36lwNNepoNeXpFLQdPFC"><!--pnid:TpQY8zqHTETuVpB9w9XTcg-->　assert {i.cat for i in items} == {b.cat for b in boxes}　　# 类别一致<br data-page-node-id="bEtxgC49PAr9kLz5Cv5zDG"><!--pnid:NG7sWnf1rxXaF8ojO3HTYw-->　for b in boxes: assert count(items, b.cat) == b.need　　　　# 分类计数<br data-page-node-id="9Xvk98iMmQJf6xUy45VBAF"><!--pnid:2c5atV1ktuHuaJYWFDLZEM-->　assert layers(items) == list(range(0, max_layer + 1))　　　# 层连续<br data-page-node-id="mD5MHqRAxICkb4GhFkrvuW"><!--pnid:cHQ3ogeLoU5VvZjtO0SSRp-->　assert pickable_count(items) &gt;= 3　　　　　　　　　　　　　# 最高层可点<br data-page-node-id="VJv6IbRtQ3D6S2ojt1OOZM"><!--pnid:EVMMfBFuxqxBRdH8E9zdGq-->　assert solvable(items, boxes, slot_cap = level.slot - 1)　　# 留 1 格余量<br data-page-node-id="0KmL3EeZDcbbIlEXVKFk3I"><!--pnid:rGdbvLivzvpZOkTjmAzhEp-->　assert level.difficulty in target_range(level.stage)　　　　# 难度落区<br data-page-node-id="IdDY8vISP5uH1XprAijSgl"><!--pnid:YMp8YMF9YkkUoY2QP6Vp2Y-->　assert level.id % 5 != 0 or level.is_easy　　　　　　　　　# 爽关标记</p>
+
+<h1 data-page-node-id="l2zH1fNGnpR5aN61zlKzTs"><!--pnid:kdtt7vFoat2dXN9ef2yu27-->附录 C　变更记录</h1>
+
+<table data-page-node-id="fOGUubLd12WoSSaq6cm3t9">
+<caption data-page-node-id="WL7MGvqyNE1CIMhMMdqji7"><!--pnid:hjU1SSDuUJHCvfSBDkdYMq-->表 C-1　v1.0 至 v2.0 逐条变更</caption>
+<thead data-page-node-id="WKxHrBY5M3R7Na8KfkTSMV"><tr data-page-node-id="jgV1E3c6XZB7fNxluuJ3zX"><th data-page-node-id="gCK0NvYfIOifQkDit8asHf" style="width:1.2cm"><!--pnid:fLR6VvzsUzqtM8ySBuVQYM-->编号</th><th data-page-node-id="RzvlkGJ8aM4UCBHcuefX8W" style="width:2.4cm"><!--pnid:r3riZ58DFCNn3z7xyr7Xl7-->位置</th><th data-page-node-id="BoZ8CAcJeVCoNJJP6eW2ig" style="width:5.0cm"><!--pnid:Rn0NpCMyAfsAlb72dYhPjC-->v1.0</th><th data-page-node-id="F4NdcmOH9Au9NvoHhAu87f"><!--pnid:ijkaSMYpj0QlhDd7eZTll5-->v2.0 与原因</th></tr></thead>
+<tbody data-page-node-id="p2EW3zOAR7C8kYqBR3AaSG">
+<tr data-page-node-id="7asSjtsSHEupet1YYkw2Jc"><td data-page-node-id="tHChXM6mZOHRBBm6cK0i9y"><!--pnid:8ffFbrKGfVbdwGdu7tiV4C-->C-01</td><td data-page-node-id="paNfafOXR5EUZtfX1KDplX"><!--pnid:JO0m2uLbzrOGDGZMre7Niy-->1.2 硬约束</td><td data-page-node-id="Fqi9ExT7r9TM1IpGGksdXo"><!--pnid:AW07qa2G6XYrmmBzQyvJtO-->纯 IAA 无内购即无需版号</td><td data-page-node-id="IbK64HcjsPUdO2ag40tqq3"><!--pnid:J3QroF7R6G7kFJooJYO4Sx-->改为需软著 + 游戏备案；内购必须版号</td></tr>
+<tr data-page-node-id="anLlEsOHCxiSh2BE5GXiZ4"><td data-page-node-id="UtbGXAyUevtKgTpKIS4Teh"><!--pnid:zUk2Af0UsawXG1pLuWdRSR-->C-02</td><td data-page-node-id="xaXFag0ewKe0nKgNMPwCd4"><!--pnid:CZpqYqE7URiUqsNckqTm2p-->1.2 硬约束</td><td data-page-node-id="V7QQ4XmAcY8bIlKV4h26cy"><!--pnid:9L5AoIlmpW4O0Bm6OKDpSj-->总包 ≤ 20MB</td><td data-page-node-id="fkr7DjSLq1C5X8QWGGPAOO"><!--pnid:khOkCA7jparurlEYKLmI7X-->按平台现行 30MB 规划</td></tr>
+<tr data-page-node-id="Hu8CaC2AZzTAJYDhZGQyTp"><td data-page-node-id="6QzIqOyeoSgmMUwEyDDifD"><!--pnid:nMPWHZaeoHRiQWFK64Mo7u-->C-03</td><td data-page-node-id="40SELkcsSR5vvPQ2vR8Ijy"><!--pnid:lhlhE6T6TjLrxVYPK4Gu9a-->1.3 指标</td><td data-page-node-id="vTi8Sjaef4KIj1lw0k5614"><!--pnid:lVLHKP5FHGK1sMGHz3mlpA-->次留 ≥ 30%，人均展示 8—12 次</td><td data-page-node-id="Dz5dzZkrx2k9NofVPAle3R"><!--pnid:t2uBB6TdPNGQdmivmEpvpA-->次留 ≥ 35%，人均 6—9 次、上限 12 次；补首局完成率与广告渗透率</td></tr>
+<tr data-page-node-id="2U0RadqLXYnxUC4Wuw0Hqc"><td data-page-node-id="k3WyVhmloUOKPPi7oWhwk9"><!--pnid:5fzeMo4YV0NcEknAaPiAZj-->C-04</td><td data-page-node-id="yQBsYdd7LPMW6PsY1UEMze"><!--pnid:ilXF8J5n1D6JT2ESkJ9bVm-->2.1 核心循环</td><td data-page-node-id="KUapcLUPyPJA1sPD3UTYbk"><!--pnid:m6hniPauFeRcWjlrFyToEy-->与 2.6 的“可进箱”判定矛盾</td><td data-page-node-id="VM7YRJnpfr0af1Vuz8Ec2s"><!--pnid:qjlbGED2AR2xQOLMG3EYxh-->统一为 R1—R4 四条优先规则</td></tr>
+<tr data-page-node-id="ZyzXCRsBWzDRm2RLIKOtrM"><td data-page-node-id="XnEMaJV4p8YHCjqVYNvf2v"><!--pnid:82u1nvZ1XNEQy5WVncXLU8-->C-05</td><td data-page-node-id="kmWoTY2RWCtVDELaBd2XJR"><!--pnid:4kvEXVtUV9dCskKdLOesgc-->2.2 遮挡判定</td><td data-page-node-id="JzGidFi8HfVNVEE94gQbB8"><!--pnid:KHgaRIRttVf1TOkHl6Bcr8-->按旋转后包围盒判定，四叉树最多比较 6 次</td><td data-page-node-id="hjWI43lhMz4HnguQF8WSnj"><!--pnid:UDYIhKCQt3mHWQvd5ugkRm-->改逻辑矩形，旋转仅视觉（±8°）；30 件直接 O(n²)</td></tr>
+<tr data-page-node-id="Ho5C1SY0zi8AU4SHXWawwx"><td data-page-node-id="7gVUCsfqOSLNNsYvgg4RAA"><!--pnid:rcBppr6VG0YhfsIRrqsUPz-->C-06</td><td data-page-node-id="HKa6Fj4fMgLPhpkjJUtBP7"><!--pnid:j37pyhPf9MYWdHIunJ9ZYc-->2.3 手牌槽</td><td data-page-node-id="8TEcZwyLaRSL15BQ6anLg0"><!--pnid:cPsYJL5iDgekrXCi6U87V4-->容量 4—6</td><td data-page-node-id="gWo5pC1DUBfTPJ08K31LkR"><!--pnid:JeOnEI3z7k8OjRTepFHJ4E-->固定 5 格（教学 6），不再随阶段收窄</td></tr>
+<tr data-page-node-id="9qeiYynSGznYd2IY8C7hgP"><td data-page-node-id="u90kNLtXK5tyOHXZHNGpUT"><!--pnid:iB4tkaRtKPTAiaoC4xhCqB-->C-07</td><td data-page-node-id="akK37Hbe6Zuc9haLh8NKDI"><!--pnid:EacdqqcBSDs94wXZ7Usk8b-->2.4 收纳箱</td><td data-page-node-id="14eFMAfOVIX951GUfNR6EF"><!--pnid:38ZgBJ5mgEk1tWoqY9xZ5E-->灰占位“标出还差几关”</td><td data-page-node-id="dEtCw9KoUw1qFVNBWzmLcP"><!--pnid:SoRKNdL3cxNX9btsnVOSp4-->更正为“还差 N 件”并显示类别图标；一类一箱</td></tr>
+<tr data-page-node-id="Xz5L7VsSQL2weN3ZUlh5md"><td data-page-node-id="kX7gplg0DPlQ87JypAjUPf"><!--pnid:j6GUQ1IfZWVEnB53OXq2Uf-->C-08</td><td data-page-node-id="yDQdV8kOzzTjWmhVwdglBi"><!--pnid:kaqO1ocpoaWCrmbPmbrr2h-->2.5 失败与续命</td><td data-page-node-id="Wo1oUSGtaTwPPKD9TX44oN"><!--pnid:Fu3E11JcJuh2N4pIzs6EFW-->三条件同时满足；每关续命 2 次、每次 +2 格</td><td data-page-node-id="1O3rZPjSM9majktff0OQuy"><!--pnid:jVlIX8uDbR1sUld5zhSh6A-->条件互斥化；每关 1 次、+1 格至 6 格</td></tr>
+<tr data-page-node-id="a2RbMOHgfaa0h4Fe6FRnl0"><td data-page-node-id="Ksq595qfXNIj118xJYeQ6B"><!--pnid:5hssZyuLrRghrTBiD4NJqE-->C-09</td><td data-page-node-id="c6IM8T2LTgtNzXHTHEZihz"><!--pnid:eJfbjXOdKRRzjwpYkrSxpJ-->2.7 计分</td><td data-page-node-id="7ONUzWbnhvHHN28FoCXm6M"><!--pnid:7l3XzsMAioKjEvGn35ed2f-->固定 1000 底分，连击定义含糊</td><td data-page-node-id="SBt2R3tLWh9lgjIehvlS9I"><!--pnid:ILERVzyegZMCtH306Jj6DC-->四段式计分，连击定义为“连续直飞”，与自动归箱解耦</td></tr>
+<tr data-page-node-id="oUvHdpG0WNGwKHi87cqxBw"><td data-page-node-id="ubOgjhnejZl2fgBrLs0Kf8"><!--pnid:QSj5JpdydwjHRuP5CiprvX-->C-10</td><td data-page-node-id="UzLdssRZRoSySh36iwMCNx"><!--pnid:gbQfwH22ZwHSx9tlDbpS9D-->3.1 难度参数</td><td data-page-node-id="1utCEbJwhfoEjaX5a5yNaC"><!--pnid:wDCYjMc71qbkGGwKhijZj0-->物件数与需求之和不相等，64 件 8 类</td><td data-page-node-id="2dZoLPqCpG52Ksk1pCTGjz"><!--pnid:BMZWzqSaoX1zWZPBzgxiis-->强制恒等式，上限 30 件 6 类，表 4-1</td></tr>
+<tr data-page-node-id="8ax7SRBakGggTsL7kCJYgD"><td data-page-node-id="dwr2E6VfbFP0I8vAspRqd6"><!--pnid:TUHTZiCPEoJTHubhckBY9u-->C-11</td><td data-page-node-id="pCYOrr4veCwI1yuQlCGr3w"><!--pnid:b27ZVfBLD8U5d7n85upyKJ-->3.1 爽关</td><td data-page-node-id="kajbaHDASaTqyzOyg9sfw4"><!--pnid:D2CCGO0EPjVJGYTGk8vcUZ-->物件取上限、类别取下限</td><td data-page-node-id="88FuTXHWWFrZxfbN2Y6Qoj"><!--pnid:omAdxaaI0raQHhGLWWndWG-->物件不变，箱数取上限、need 取下限、层数 −1、槽 6 格</td></tr>
+<tr data-page-node-id="ImSoRCeVWTceIPKoAXu4fi"><td data-page-node-id="k9JptL4acA58NoolVk0vBm"><!--pnid:lPOYLUymaWLtXmzQ0hotPA-->C-12</td><td data-page-node-id="Qmg1BeRBj77mZcrrovvAGw"><!--pnid:TzuQjpjtJMDMYnzqyoWnQn-->3.3 生成算法</td><td data-page-node-id="OlgWyXEEpP2tLBKREA0aff"><!--pnid:n2fHWBkBVvudqZTSjZZ38m-->从空场景按层放置并校验可解</td><td data-page-node-id="F9axhTxGOQJB8WDwn4PfVa"><!--pnid:2gbbFWxJjLR2ZjhmKT81Sl-->解序列驱动逆序落位 + 求解器复核 + 重掷与降档</td></tr>
+<tr data-page-node-id="l91pmIc0rNsMAp4Uwva9Ft"><td data-page-node-id="dThydDiPDUmAh1r0uwB3AP"><!--pnid:3agUWGZFGwFZLQLmWJEFiS-->C-13</td><td data-page-node-id="ya7EJZLdUiRGkFA8VlKSZT"><!--pnid:9Hjs6SMFnsbYfFXCmnirCP-->3.5 难度评分</td><td data-page-node-id="emvpFtiT7YM9CsR1xbZpQI"><!--pnid:mV9YWhvFwUz7lBd6bxEYPr-->最长分支数 × 0.6，方向相反</td><td data-page-node-id="2Krk3NCUVpPS8UH068hF44"><!--pnid:9fAzqcHerDDdJbwBGFbbPs-->槽压力 0.5 + 选择稀缺 0.3 + 混淆度 0.2</td></tr>
+<tr data-page-node-id="ay9F0ALpxJTIMgqfSGQ71W"><td data-page-node-id="yspfrOSZ0CPZs4a9Gkjxxq"><!--pnid:koi1onszvHdLQUSsrh9vJ8-->C-14</td><td data-page-node-id="rzjEf2sxraL6yiDhwu0M2H"><!--pnid:dVX1tncEwQnVJQ6Wt94v9q-->3.4 数据结构</td><td data-page-node-id="Ex4l6tvPp584D9bcDmR38b"><!--pnid:OJS2jS4MzqnIwjaHCZxg08-->示例关卡号 1007 与包、区间不符；缺版本与种子</td><td data-page-node-id="x38XbhC3T3dVcUU3JHNYdn"><!--pnid:dIBwJT4zIj0QztloqZKjRv-->示例改第 7 关；加 ver、seed、targetTime、fullScore</td></tr>
+<tr data-page-node-id="HKYMryF60pETOV9lqp6TmF"><td data-page-node-id="TExdwz2Di4g6avqbHnGI24"><!--pnid:yOXxrLzir0QSrhfd4D2IDE-->C-15</td><td data-page-node-id="t8tqsvn0jD9HBgJGS9WPec"><!--pnid:ITDEVjiT3fLrXS14jMOQVs-->4.1 美术规格</td><td data-page-node-id="kuffyEsHe2fe4RYx9ZZACn"><!--pnid:oQJxAbLy1ybsxYj0n3S5p0-->512 画布、随机 ±8%、每包 1 张图集</td><td data-page-node-id="ireS26LUWnaBnBHFTV3f8y"><!--pnid:aXWP0REk7KiDHLqyOoRcPK-->256 画布、四档固定尺寸、8 × 8 网格容纳 40—54 件</td></tr>
+<tr data-page-node-id="z5SgfFWMCtAOUdxZhkO6vw"><td data-page-node-id="ZPW0KsiToL98vXGU8OnRE0"><!--pnid:U52yqOnprplTMLix7klQhJ-->C-16</td><td data-page-node-id="v2d4QRbQSP6BWYsJMy6n5E"><!--pnid:TCP0lTh8IRRZwGQNFIK8M8-->4.2—4.3 场景包</td><td data-page-node-id="GaEV70eSW0OMXpnBL1pWR7"><!--pnid:YWTc3tVo0nHk0XjlIfnC0C-->每包 5 类、包 1 仅 54 件、困难关需 56—64 件</td><td data-page-node-id="Wvqa5nW0GLnkA0P87LHeAi"><!--pnid:chJV1AEhfa8zdvL8qig6Ki-->每包 6 类、≥ 40 件，新增 5 个类别，包 1 保留</td></tr>
+<tr data-page-node-id="5s0IXeBoGiCQln7ySgt3Fx"><td data-page-node-id="UbxRbdPFGDt9RSQowt4V3C"><!--pnid:vUPqfl8DCogKk1fno7Fahv-->C-17</td><td data-page-node-id="CtRQjrOFkeuypd2nHIJgjf"><!--pnid:2PxqiT3DmyK0OPi3t3RmBG-->5.2 动画</td><td data-page-node-id="axgQPwzMFM3e4Z9q34w2Mz"><!--pnid:KwsGii4GN2LfR3rB8ETHIu-->串行累加，清屏尾部拖数秒</td><td data-page-node-id="x0oFmumNLo9NuVjV7sjP89"><!--pnid:J7jl1W1kkvFSjtFY3xO8c1-->压缩时长，同次点击的多个动画 40 毫秒阶梯并行</td></tr>
+<tr data-page-node-id="mOvqzMODnLfN3SRnN5wVVX"><td data-page-node-id="q7H9W12T4iZ1pf9cCYWtqv"><!--pnid:ddyO7ayjydJ9jPW5XZDUtS-->C-18</td><td data-page-node-id="My1jjNeuGyj4kBQ2FsPr2n"><!--pnid:NNNFczoc8dovopb02CMyaP-->5.1 触控</td><td data-page-node-id="8C6JU3oaObs4uh23TVaafu"><!--pnid:OqvaOFaeGYiPyVitbZShFK-->热区外扩 12%，最小 88 × 88</td><td data-page-node-id="qEfnXssKNOgyuOxOG0tJV6"><!--pnid:sSxfcilEqTUoAbvANDjlfO-->外扩 15%，最小 96 × 96，全局 80 毫秒去抖</td></tr>
+<tr data-page-node-id="KmmSxTMh3G0WgNpNW423e4"><td data-page-node-id="5IzhT6GYbJLoDKwxtFxnfJ"><!--pnid:Fm1BJ9F3pFdt1pyYu9dRWU-->C-19</td><td data-page-node-id="IhweHj7qolSR3GzgQbUFCi"><!--pnid:VBf2LB0DbsvQjgdJHn1PFu-->6 竞技榜</td><td data-page-node-id="BwuFWiSpeXUc9LIOlHxLbn"><!--pnid:iVxQcyWJyvUUEFTUrKdww8-->4 张榜含地区榜，依赖定位，按通关数排序</td><td data-page-node-id="eB2mJBn8I479qCOs9T35ma"><!--pnid:SE8Jq0BpBOVim0HnV877dh-->3 张榜 + 擂台；手动选省；省榜按人均分；好友榜走开放数据域</td></tr>
+<tr data-page-node-id="3jCBcG9VrX8rx7q49r6pnD"><td data-page-node-id="gwAwIGDp6517PirKekkxaK"><!--pnid:Dy1XoqZZ53vzJQVtUHBXNa-->C-20</td><td data-page-node-id="El4LgeStYtNlx9WT5X0CYo"><!--pnid:jBWgtV9e8kORGyI3Qolmse-->6.3 防作弊</td><td data-page-node-id="ZtFA1slIbIyr3G3j0tvc7N"><!--pnid:fHLBlha3M5uu1vskdSOEj2-->用时下限 0.8 秒/件，点击间隔 120 毫秒 3 次</td><td data-page-node-id="aVHF93nYFjgMPu9K1DLBT1"><!--pnid:Pg7w3DuuvcwWITVKHcVfxl-->0.6 秒/件，100 毫秒连续 5 次，仅对榜单头部抽样重放</td></tr>
+<tr data-page-node-id="zg2e0JzLFQGqmQbeIaRP3e"><td data-page-node-id="Q5YXcf0c7jmmGVO9Icdt1o"><!--pnid:cWEjlK5SJZ9UEl7LeQQVyQ-->C-21</td><td data-page-node-id="RuIofoLFDS9BSBRnL1rMjV"><!--pnid:pT1kmrd0OloKHhBNBZBRza-->7.1 广告点位</td><td data-page-node-id="LS3zWrcF7dYxFfmv792SdN"><!--pnid:rBPwRQGTAmoGD4V1QcDziO-->5 点位，含跳关、每日榜加次数</td><td data-page-node-id="whWuXCGYPzXKsScgsFAYDo"><!--pnid:vq3RJdjFHGDqoUMtvyMFkB-->4 点位，删除跳关与加次数，新增补道具</td></tr>
+<tr data-page-node-id="NfKeMrONIBhzOkQRch2eMz"><td data-page-node-id="oGtpxLpbxFObEK6KEhjKm7"><!--pnid:UnPYFHgVLZVdqO0Fw3WzVy-->C-22</td><td data-page-node-id="xQ9TzpRkG4gAv3ZezOY218"><!--pnid:NGVhkV6lWJnWbClZ0Np1Hh-->7.2 广告频控</td><td data-page-node-id="o7Ljj1a77A1fsk4xJlTOdu"><!--pnid:KZr5PNIjKHMJkTaRs7lPN4-->加载失败静默降级发奖，间隔 30 秒</td><td data-page-node-id="yhcL8RfJh9OxALUepDH8xg"><!--pnid:1QndLP3VYR8hgeeniWUIVw-->失败提示重试不发奖；间隔 45 秒；单局 3 次、每日 12 次</td></tr>
+<tr data-page-node-id="V2HkXWGHjodiwgk4kot5ry"><td data-page-node-id="mFhpDmzxcw06GRk9oMZfPI"><!--pnid:i8ZsW8NgEhpp5NgbF4eEdg-->C-23</td><td data-page-node-id="DgKIVGpUuUzOV4wBWHZ0JM"><!--pnid:hdkFfti3dhSuyG29a0mTef-->7.3 收益模型</td><td data-page-node-id="N6MZM2KV9wbNKePUKDoUj7"><!--pnid:snJqVKsC6PwlerxvrbhA4H-->eCPM 40、人均 10 次、按流水计 0.4 元/DAU</td><td data-page-node-id="LIOWw8lILHFirGKteNaLAL"><!--pnid:8h3kPh59S9J7eweOew1BTb-->三档敏感性，到手口径 0.075/0.16/0.30 元，补 LTV 与增长推论</td></tr>
+<tr data-page-node-id="JEciQNt2zB1C9JC5er2RCn"><td data-page-node-id="ikLFOE7btdvYDIdWESpfz0"><!--pnid:zWDpAfQylcMuHauCiazIUK-->C-24</td><td data-page-node-id="SFJBeuXm4kGSWZiOAy5c5q"><!--pnid:l2IHnRdvNxMLA5Cls7KOP8-->8.6 云接口</td><td data-page-node-id="6JuEFLUiSzFTzZsM6nrX7g"><!--pnid:1e64B6d3Il5lsGxIg5DVPO-->6 个接口，含 rank_region</td><td data-page-node-id="nxhwCcLEEZzFFnt0k9T4Yy"><!--pnid:suV2HaPRkgnsh2lIyXl8SY-->4 个接口，删 rank_region 与 getFriendRank，加容量估算</td></tr>
+<tr data-page-node-id="XvdRIQLMVwx4CFln9rkbqo"><td data-page-node-id="5OAKvOmDqv6lXmAoxFgfEA"><!--pnid:4VGds1FexR7aY6vFZKlb99-->C-25</td><td data-page-node-id="DTF0uZy3Fd0YXSwM76fyoe"><!--pnid:mvcFlD3Mpm8pj4I6fo7eLX-->11 排期</td><td data-page-node-id="yjY0n1JG0jezjdAfo1BNcA"><!--pnid:DZxtYnNvA2f3QSRsFdlwp1-->5 周完成 5 包 100 关并提审</td><td data-page-node-id="WWSaKqcCwXzmEF0jDUq8nT"><!--pnid:A1Bw3xvY0umPvQPLeieIrU-->14 周三段，MVP 5 周、灰度 3 周、放量 6 周；补资质与决策门</td></tr>
+<tr data-page-node-id="8uonH1RCHz5sE9DAbz7orE"><td data-page-node-id="hCCwIGQoshIcLs17MtRaVh"><!--pnid:5K6QVQoyeP7lVjnFHCx6Nm-->C-26</td><td data-page-node-id="NaNcKL51y1SC3vkUyZaACN"><!--pnid:nsx5onfBHjkSnkLLQMPbbY-->文末</td><td data-page-node-id="B2FtRQ49bnpuQWh2OmgQao"><!--pnid:uVVozOvZ3On0PpVOiUQ111-->“部分内容由豆包工作 AI 生成”</td><td data-page-node-id="xTSgG1WBOlpo0I2B372ZIi"><!--pnid:4J2pJC7yO8PxBqMBumWcWD-->删除，对外交付版本不保留生成工具注释</td></tr>
+</tbody>
+</table>
+
+<h1 data-page-node-id="FVrgDVEWCY6WLV4fOLipXO"><!--pnid:gqwAPOcrfmuT3GhHj2Isq7-->附录 D　上线检查清单</h1>
+
+<table data-page-node-id="5Bxql4HFxLHoksf9AEZBBO">
+<caption data-page-node-id="YxbadG02ve4Tc5RCfYfkCY"><!--pnid:Brw2UkwdsEjAVOc3RMQ4Dr-->表 D-1　提审前逐项核对</caption>
+<thead data-page-node-id="wDM2ymiyjaaPgjYFA9oxuv"><tr data-page-node-id="IMl3ELN6QLJfFsvDKKCgzI"><th data-page-node-id="ODlnHzLXVWIpIs8ujRwpTX" style="width:1.2cm"><!--pnid:nrlr2iGSj26jtYoIgq2thj-->序号</th><th data-page-node-id="dJLx8NE98RPW2k1vQF3Gyx"><!--pnid:WUpJaSAPM8nnX43VADjbx9-->检查项</th><th data-page-node-id="5VJToEOIiMmYr5lvJk6Zxj" style="width:2.6cm"><!--pnid:9vSAKIIBqiKuhoa1ZleQaZ-->责任方</th></tr></thead>
+<tbody data-page-node-id="Z82jPu4zF3crDi2Cu42meS">
+<tr data-page-node-id="rYtiErEk1BoYdOVQGrEXW5"><td data-page-node-id="2YtbIoi7eDsGWcFdiAZGmm"><!--pnid:VCihIe9T21SUVey6dcEENQ-->D-01</td><td data-page-node-id="afExhB24HZm04eeEZYT49c"><!--pnid:4HZyz7AqGxPr5h3gfGsOfi-->100 关（MVP 为 20 关）全部通过附录 B 的七项校验，抽检记录留档</td><td data-page-node-id="4DPUNF1WT5LKLnETd13U5b"><!--pnid:ipQvz8Pmvpvc1MKtwPirYj-->策划</td></tr>
+<tr data-page-node-id="W9c9SaAcJZiujpGW4cCw4r"><td data-page-node-id="weP1GQzFyWOJ5sQKQsw2SN"><!--pnid:UapGDekaRp10PXPBJqaa3R-->D-02</td><td data-page-node-id="pYlC1g6PJ5ZIlalpD1ArBG"><!--pnid:G90ijLFQ4v47mcpl7AC89n-->每关物件数等于所有箱子 need 之和；一类一箱；箱数等于类别数</td><td data-page-node-id="44K3GPRxjEnaP57E4qj5Lw"><!--pnid:psSHNrK311Ad7ujF0NSp4P-->策划 / 客户端</td></tr>
+<tr data-page-node-id="3YX6gVrbJrkYEKyiyXVYa4"><td data-page-node-id="BnSRfhYw3kwRuuT0It6VR1"><!--pnid:EsBcjSyTVV6KuVM4R6Hh8q-->D-03</td><td data-page-node-id="awKAMMxPxPBVSZ22iq1y3b"><!--pnid:lAGoRcJQGpPoAZ8GtrXPKw-->失败判定、续命、三种道具、换一箱后的槽扫描逐条跑通</td><td data-page-node-id="qIdphUSOrKxIvKTg1TxKUX"><!--pnid:MgAmy6t7BwffdrJ5wjmgmv-->测试</td></tr>
+<tr data-page-node-id="LJtp4aCddNOimjUtHaeVJf"><td data-page-node-id="JRF533yRvK9Cgeu34ufyNa"><!--pnid:dHJSYlhkhXLEObloJyYiHw-->D-04</td><td data-page-node-id="Mes3QwUqQzuWGmxFkjl8Iu"><!--pnid:nDNDYat5cUoU0vFPhp9Kdy-->四个广告点位的三条异常路径（拉取失败、中途关闭、回调异常）各测一轮，确认不发奖或补发</td><td data-page-node-id="TEQ3odjCgVlsRNkpms138t"><!--pnid:fqeHrQlMxx1KA4mki7Vz9n-->测试</td></tr>
+<tr data-page-node-id="BB6qr5gjnyW5OzBjbq80kr"><td data-page-node-id="nhJ1A5tUdSjnrbgFgVSd46"><!--pnid:S27je2JC8VjpZyPjggpTpZ-->D-05</td><td data-page-node-id="VePXY6EZjGUC44PMEB50RM"><!--pnid:sxHyiWw6xvy3ou6YHyhr3F-->失败面板主按钮为“再试一次”，广告入口非唯一出口；前 5 分钟与前 3 关无广告入口</td><td data-page-node-id="UVNBOGldNUqZ3MMqQC0VNu"><!--pnid:wW9F2EaxNFWC91TWwghzDQ-->客户端</td></tr>
+<tr data-page-node-id="u0Quv3VlioyGclGiuieNF7"><td data-page-node-id="PgDbgJHU7F4vDfKAzhUrDU"><!--pnid:D6aSer0Tcp6XOSU8Fa2k9F-->D-06</td><td data-page-node-id="cksnn0WXrXWEyv1zqRtREv"><!--pnid:BgGmxWUcj9Ja7YW0SfsBHJ-->三张分享卡无奖励、无诱导话术、无绝对化用语；分享按钮与主按钮间距 ≥ 48 像素</td><td data-page-node-id="6Xio4cSuB1GIkhtzkG9CbT"><!--pnid:f16pqa46z5FM7Dv9s5bQxK-->策划 / 客户端</td></tr>
+<tr data-page-node-id="sw9SM4RB440T9OhX0eoY2v"><td data-page-node-id="3oSSmxLs2oXvEIe20Ac1n4"><!--pnid:n7Zs0uZ57Q228mmG8V5JCH-->D-07</td><td data-page-node-id="CYpvmLrfIZFso8bBaJPY9f"><!--pnid:GkkNqy1GOG5DFAYMJ5Fd9E-->未调用定位接口；省份为手动选择；隐私保护指引与实际采集项一致</td><td data-page-node-id="3sKqMnuGMUPOg448MvSn3C"><!--pnid:HGVu970nMBF0sVq3uydQWt-->客户端 / 运营</td></tr>
+<tr data-page-node-id="dEOSekbEyAgaUxsQVx87Pj"><td data-page-node-id="axQefi5xvLghKhFR55VKxb"><!--pnid:AMjOuJ1VUTI7dXFDzgAskZ-->D-08</td><td data-page-node-id="oJH7jTGyOFfHCaCbXchCNi"><!--pnid:x00srDjXCTLSj7u3DxM6Uk-->实名与防沉迷接入正常；未成年人时段外不可进入</td><td data-page-node-id="qiYlRvDMlxeEvUynpTwKbQ"><!--pnid:8zl4EGPWGN4KshOLfCthBp-->客户端</td></tr>
+<tr data-page-node-id="fdu9YAkv7m0eXzUPkUrT7T"><td data-page-node-id="1jt9GCnmwHec4UzEHUhHui"><!--pnid:VVuTV924jhSNnDRKiv0XYH-->D-09</td><td data-page-node-id="WGT2FG5dqUCEpZpRZStG9w"><!--pnid:lT4pU2vcFRrXMuQTDFCaAD-->断网、弱网、切后台 5 分钟恢复三种场景各测一轮，主线不丢进度</td><td data-page-node-id="KuMKxeZtuuHPuRNLYrfJi5"><!--pnid:1QCapgsV3rC1RGoj7UsNyv-->测试</td></tr>
+<tr data-page-node-id="9QabRAnHmtS9EerZGbnWF1"><td data-page-node-id="zFFJ3jOhVDsrgKYQ5vhOCE"><!--pnid:bmKn5rMLpuhIh0C0qMm94h-->D-10</td><td data-page-node-id="niRcpkwAVjjssUzU3WG4ud"><!--pnid:NWSnaVuizPNzg9w0NNsZaZ-->低端机连续游玩 10 分钟帧率不低于 30 帧；首屏可交互 ≤ 2 秒；崩溃率 &lt; 0.5%</td><td data-page-node-id="Lzwsbl8dVxN9bODD8XyMcc"><!--pnid:YERbU3e4gFVtDJ5jjBhF6W-->客户端</td></tr>
+<tr data-page-node-id="c9gcwVh3xTrKoGZnZtsBT2"><td data-page-node-id="hRr5FRaKX104w7PnMYG2IW"><!--pnid:Hmf2VkfMlp8K4qvVsqY9ju-->D-11</td><td data-page-node-id="CCbzL0jkQPRnAtFydq0Qyb"><!--pnid:Di1mpO2vwPvtfBXAbJRt83-->主包 ≤ 4MB、总包 ≤ 30MB；分包预下载失败有重试；等待超 3 秒有“继续等待 / 返回”</td><td data-page-node-id="eDUxQ8UPWmWYemvtRQJWy7"><!--pnid:d8IiFw7YzNFTXLiMDCST5c-->客户端</td></tr>
+<tr data-page-node-id="qFwqevdlWTnSA7g7u5w79n"><td data-page-node-id="5UOwDqgDNqzMBRl3YlrddK"><!--pnid:dwbalgC6pdilxB1fxE7e0s-->D-12</td><td data-page-node-id="yxzeKpDZZASW1yI9NFfuxr"><!--pnid:MiFhRBEOHOFut4OdOGBK7k-->省榜参与不足 30 人不出现空榜；榜单不出现虚构玩家与机器人成绩</td><td data-page-node-id="d6gv02CzcNAedvDey4fMlc"><!--pnid:O65WzQaX8AD30VlUwQVlJx-->后端</td></tr>
+<tr data-page-node-id="eIA1kL2RJuu0A6TBN7rDaY"><td data-page-node-id="8tQLmxXofFovQFNZKNaq1P"><!--pnid:kDvwLvBQtENRtYeFJZdoVW-->D-13</td><td data-page-node-id="cFD8kvDly8NIlZsKR8p01j"><!--pnid:yim56bFo4Ro0Swik2I5hC1-->软著证书、备案编号、隐私指引、健康游戏忠告在启动页按平台要求展示</td><td data-page-node-id="JG3L3AKwMpvwIi0ipCHk2u"><!--pnid:OFCMIfd6eCZmaKELOdCPYp-->运营</td></tr>
+<tr data-page-node-id="oBq3EKFnxeC7KKzOuLiojx"><td data-page-node-id="str7rPce7rk9m4G9vEiHRP"><!--pnid:iN5zVvbkogY608ZAFi1jHM-->D-14</td><td data-page-node-id="rwrPzxLjOHvzwhdKaNusG2"><!--pnid:DyWP4xAaScbaSaEpH1gdPM-->55 岁以上用户 3 人实机试玩，大字模式、按钮热区、静音可玩三项通过</td><td data-page-node-id="bNaoUPqZgvtOWOryilDedV"><!--pnid:fN8H7SUE2vyZa652OjfX2p-->策划</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="3fUmXWtw32bdx6ax0vwJWw"><!--pnid:N1lRrQaNQt3hjApnGiyp6O-->（全文完。本方案为 v2.0，替代 v1.0 作为唯一执行版本；v1.0 中与本文冲突的条款一律作废。）</p>
+</div>
+
+
+
+

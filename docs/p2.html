@@ -1,0 +1,296 @@
+<script data-page-node-id="f6JEgLtJZFXmFcVrYc8exC" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="FGzITGzOP3lZD36Miacnyf" charset="UTF-8"><div data-page-node-id="wYmlLvua9PVJ15UMCyXU78">
+<h1 data-page-node-id="PPng2fL4QtXrITozKXisXO"><!--pnid:flFH1lAJnbAlYNMWEkTSt5-->3　玩法规则（修订版）</h1>
+
+<p data-page-node-id="uQEKdtzDkm4vhXNcpYMgGI"><!--pnid:MOf1Xe5qQrGXNRboyA52YT-->本章是对 v1.0 第 2 章的重写。原则是：规则数量不增加，但每条规则必须有唯一解释、可判定、可测试。凡 v1.0 中未定义或冲突之处，以本章为准。</p>
+
+<h2 data-page-node-id="EZ7DTY3FcWdeYyH2hqsqb5"><!--pnid:vbpaHlPW1j9dl7aS2JtQXW-->3.1　核心循环</h2>
+
+<p data-page-node-id="N5PGLBWctzbsgsJEK9cvXX"><!--pnid:L8CYyaNhAhihs4U7XAleBa-->一局游戏的完整循环固定为七步：场景中物品按层堆叠，高层遮挡低层，只有最上层且未被任何更高层物品压住的物品可被拾取；玩家点击可拾取物品；若该物品类别等于当前箱类别且箱未满，直接飞入箱中；否则进入手牌槽；槽内每次变动后触发一次自动归箱扫描，能进当前箱的按槽内顺序依次飞入；箱子计数达到 need 即消除并解锁队列中的下一只箱子；场景清空且队列清空即过关，无路可走即失败。</p>
+
+<h2 data-page-node-id="H7b3PZTiYsQFNGNrwo0VfW"><!--pnid:h3PMFEQxH4loNj9FciCNi7-->3.2　场景模型与可拾取判定</h2>
+
+<table data-page-node-id="XJNPC9JktonQUMickNQAy2">
+<caption data-page-node-id="L92dBMbpHl6hpf7n1tvzsp"><!--pnid:EX48MeJ2kfhx7JqOuGeSxc-->表 3-1　竖屏分区（设计分辨率 750 × 1334）</caption>
+<thead data-page-node-id="3n2VwwrsENFxLy381Fgfdj"><tr data-page-node-id="NelUWi6OKt2EqxExOcJ5q2"><th data-page-node-id="43OI4ZEMLj3bUf5ACoErYW" style="width:2.8cm"><!--pnid:8CkYmSk7uI3RvPPv0VrQhs-->区域</th><th data-page-node-id="6fOXqQgs3vYc0JqdqJfeng" style="width:3.0cm"><!--pnid:AvZoWCjs12Z5zQpQTLa8kr-->纵向范围</th><th data-page-node-id="j45gMPeRS55mmAococ48gY" style="width:3.4cm"><!--pnid:TKSkupduomGr1BpbSQqVmc-->内容</th><th data-page-node-id="N1loJbylWfO50T9KkEQJca"><!--pnid:lZaKNkrasaG86TDRDZ6d4A-->修订说明</th></tr></thead>
+<tbody data-page-node-id="ADQBtjQHJwuINHLqeD2Kgp">
+<tr data-page-node-id="ECizAJOt7M9qNhaoUIkfjd"><td data-page-node-id="KirQfHSvIfrgKS3oYjlmfQ"><!--pnid:nahi1W9Gne5EEjoIT6TOau-->顶部状态区</td><td data-page-node-id="9HHc7q4QseE5gQBobLw0St"><!--pnid:xdMRE1ghySnogpkBY5EBUx-->0—120</td><td data-page-node-id="P9NRDiaNhpgjiRIUlr1YIf"><!--pnid:AfOihoz1xlCCj6RYCAcruy-->返回、关卡号、金币、设置</td><td data-page-node-id="Ulu2daiFNQIw3HGjdBywhD"><!--pnid:Ww5iqOWvQtHtL1pd8rc0iO-->新增，原 v1.0 无此区，需与刘海安全区合并处理</td></tr>
+<tr data-page-node-id="dc741LXprhlwLFp3VGY4dF"><td data-page-node-id="BxZX6KVpvtugPIlQQCexWl"><!--pnid:3dULoDGCtkVhkg6KXaxuj1-->收纳箱区</td><td data-page-node-id="F43chaCQeIwynQOEHfNMED"><!--pnid:TG9isF5csGVHvTxLNJF2Ic-->120—320</td><td data-page-node-id="ZxUBm4pIEJb7AAf7RvZ3mY"><!--pnid:ADM5rVis7jaCO9CdgQt4z7-->当前箱 + 后续 2 只预览</td><td data-page-node-id="OPmBcMXWg6EVMehPQofY4n"><!--pnid:bRXnHSB1Frmf8Ao4SvMbPO-->v1.0 为 2—5 个箱子横排，改为固定 3 只位，其余入队隐藏</td></tr>
+<tr data-page-node-id="8O78pBx73CP8Q6YWS3KNZc"><td data-page-node-id="Jj7WUvbDZxXC9H4QRG4Z2s"><!--pnid:tzuKIp4Rf1nnWXvYPCzwc1-->场景区</td><td data-page-node-id="1fA6X01XxG31h8XmZA8rRR"><!--pnid:p112wqfaQ3EgldLq2q1qAX-->320—1040</td><td data-page-node-id="FvcybEAf40b6hKc81UqQ4x"><!--pnid:xbYW7Zspyyi9I7VELe08B9-->物品堆叠摆放</td><td data-page-node-id="wRjL36ujySfpKFtysyrX1D"><!--pnid:vXZWUIWxP5ON1hvjyQ8BaA-->高度由 934 压到 720，单物件显示尺寸相应下调</td></tr>
+<tr data-page-node-id="SQExaC0xZWXCCjdDv2lxn5"><td data-page-node-id="yCrmxJ4TszfLhltIz2C7bw"><!--pnid:9iodkD1SjTgSR0a0h2lrrW-->手牌槽区</td><td data-page-node-id="YFRVhsICcaCgBxDnUgkzi0"><!--pnid:rNe4Mi9bDctXkDVyOjodii-->1040—1220</td><td data-page-node-id="TmMyVKKIKr8QjhUqqkibRt"><!--pnid:DMIrpL1MQ3ckCZqdmcliQM-->5 格横排，格宽 132</td><td data-page-node-id="v4gRJ26GuzYEkqZ7KnIV3l"><!--pnid:JzxPP47grXD4HJhlEo8hXr-->固定 5 格，教学关 6 格</td></tr>
+<tr data-page-node-id="1QMZQmu468lvCUQRx9Qu34"><td data-page-node-id="XoI0EHtAQJcHAzeezKFBua"><!--pnid:bFbi5kUDrEhTwuGONKYX6E-->道具与提示区</td><td data-page-node-id="DbPIln8TDIlFB4v8sUbTby"><!--pnid:zNS9G90huNrf4oGLApdjEJ-->1220—1334</td><td data-page-node-id="C6l5S6yBYApU2dtIduhvVZ"><!--pnid:ZeDmKmSfQc8q9vjvdJgHxy-->三个道具入口、提示按钮</td><td data-page-node-id="zNVp8AhpsOLanG19orOowZ"><!--pnid:CLAxGBjGmJMNvfZgUM75fk-->新增，落在拇指热区，避让底部手势条</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="IZjydnNunVYUkp10YJGFnq"><!--pnid:ot5mXhJEVUVMM9t6DhVDS3-->物品的逻辑判定矩形等于其显示矩形（以左上角坐标与宽高表示），不随视觉旋转变化；<code data-page-node-id="XyGybJ2484Rp6ipL9OeDzp" data-pnid-children="JVFmCo9rDPWVW3AA6MQVbr">rot</code><!--pnid:rAXJoGOWFaeGDOdXvcADgp--> 仅作用于贴图绘制，取值收窄到 −8°至 +8°。这样处理的原因是：若用旋转后的外接框做判定，玩家会看到“明明压住了却点得动”或“明明空着却点不了”。生成器按未旋转的逻辑矩形计算遮挡，美术绘制时主体不得超出该矩形，避免视觉与判定错位。</p>
+
+<p data-page-node-id="MWqKxDD81O01twJOL0gtgY"><!--pnid:FHTR1lse2vVZg0qUEQVEpy-->可拾取判定：物品 A 可拾取，当且仅当不存在物品 B，满足 B 的层号大于 A 的层号，且 A 与 B 的逻辑矩形相交面积大于 0。旋转后仍然相交的判定一律按逻辑矩形，旋转角只作观感差异。</p>
+
+<p data-page-node-id="twAcaJzlEGR6Emyc47j6R4"><!--pnid:2tOURiZmLa5KGvsRwoBGHd-->单关最多 30 件，遮挡判定在每次拾取、每次抖一抖之后整体重算，代价是 435 对矩形比较，在现代机上不足 0.1 毫秒。v1.0 提出的“按层倒序建四叉树、最多比较 6 次”属于过度设计，删除；仅在物品数超过 80 的超大关出现时才考虑空间索引，本方案不会出现这种关卡。</p>
+
+<p data-page-node-id="DeiFY9VHhdOQilqP83M4QB"><!--pnid:jaYlgvcvqQj764KbyS9H4J-->视觉区分上，不可拾取物品去饱和 50%、亮度压到 88%，并加 1 像素深褐描边（不透明度 30%）；可拾取物品保持原色并给 2 像素向下投影。v1.0 的“饱和度 −45%、亮度 82%”在米黄底上会把深色物件压成一团，需按此调整并做 5 人可读性测试。</p>
+
+<h2 data-page-node-id="XGQ0RrGkOPtB8owqumeFON"><!--pnid:odOoH8s7H6iWDaEhhEM12z-->3.3　手牌槽与自动归箱</h2>
+
+<p data-page-node-id="HuyuLV9c0P5NHfABXqhkKm"><!--pnid:iwQOhveCyEkPmKfRodZgHh-->槽容量 S 由关卡参数决定，常规 5 格、教学关 6 格、续命后临时 +1 且不超过 6 格。进入顺序即点击顺序，从左到右追加，腾位后左对齐补位。v2.0 用四条优先规则消除 v1.0 的歧义：</p>
+
+<table data-page-node-id="bQMze3F96ZxUlYLpkELBXk">
+<caption data-page-node-id="leY4xZQj8hfK7LpeDFWbEx"><!--pnid:prI5yUwczEIJhLdKcpVAAW-->表 3-2　点击结算的四条优先规则（按顺序命中即止）</caption>
+<thead data-page-node-id="nIC2qBj9uCAwJXhnr5wJk3"><tr data-page-node-id="Xa4ROPGjDFdhQ4HnPJbHV3"><th data-page-node-id="XuFNC4RfiqbmkwEU2nQclH" style="width:1.4cm"><!--pnid:4yqmbHpV1VbT7Cgx9fQ6Ag-->序号</th><th data-page-node-id="cu5yv0yyOMUCVY8Jk0DeEE" style="width:5.6cm"><!--pnid:FzhmiyrWTomuPZbjyXJjPv-->条件</th><th data-page-node-id="A5AFspWJWCn8cqQ5lZFoM6"><!--pnid:GbKS3C3eBIDwahw6sv4p2a-->结果</th></tr></thead>
+<tbody data-page-node-id="dG430sRklHp7EW09VqxhTf">
+<tr data-page-node-id="BQ0jjjGygisHEUlcwV2L9T"><td data-page-node-id="POqjePUGvziQDdoDXNxZ7F"><!--pnid:lafJchN7xzny2wuZnOFhLK-->R1</td><td data-page-node-id="AikvlrowlNbPykaJ6fobVt"><!--pnid:W37byZdWgltV8colWwJLhw-->物品可拾取，且类别等于当前箱类别，且当前箱未满</td><td data-page-node-id="lH7yRPsrafxdA8byYuhBLq"><!--pnid:I0Ox4aoZREGwdOEIYCzJGx-->直接飞入当前箱，箱计数 +1，连击 +1，不占槽</td></tr>
+<tr data-page-node-id="i361Rt6JMSXL3Y0kTefrnE"><td data-page-node-id="mKy6SGdbndJXtXr3MDYRZR"><!--pnid:m3cRnfCjYZKbtwrkHdPxJs-->R2</td><td data-page-node-id="Lx2AabqnLZLyuCugaooYm7"><!--pnid:fbrWGF91egT1ChThuw6BZ9-->物品可拾取，但不满足 R1，且槽未满</td><td data-page-node-id="OHMqtNxDNzedA4sat1m4h9"><!--pnid:A7dqgeScJ11u2KyrtyCVnY-->入槽，连击清零，立即执行自动归箱扫描</td></tr>
+<tr data-page-node-id="8X011NUkHVh73fstqkRAy4"><td data-page-node-id="ypd3Duqmif6EfMn6aoWWvX"><!--pnid:LivH31u7XI0AQoIa4zNVFL-->R3</td><td data-page-node-id="ImLH3aYDDoanoxGu54T7ju"><!--pnid:7R6Vh26dgCxmeAP0gyNfrH-->物品可拾取，但不满足 R1，且槽已满</td><td data-page-node-id="MYwrqSUpSSxTtEag19Ziya"><!--pnid:SmR9CLz2X2BZE7nSTQuorX-->槽区抖动并提示“槽满了”，不改变任何状态，不消耗点击</td></tr>
+<tr data-page-node-id="GVwQV5GHdSUAXjSvUFBDaY"><td data-page-node-id="X6jMe03jZZkj7FHINbFiJa"><!--pnid:1sxHtYfJxN2ZPGVy2P658y-->R4</td><td data-page-node-id="v1et2XF322xnDjjI7IoMXq"><!--pnid:796m0WViDV0PzeRUCM6EI7-->物品不可拾取</td><td data-page-node-id="4cquiDzyAkwZDaQdKgIb7J"><!--pnid:4ukowJKKBUuCER0Z9sSJEU-->物品抖动 + 低音提示，不改变任何状态</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="qXtLTnNfmTNbeAFr90bVbh"><!--pnid:ai0ZTbVhvlfo2Q31xCwJzp-->自动归箱扫描只在 R2 入槽、箱消除、使用“顺手收”道具三种时机触发。扫描规则：从槽最左向右遍历，能进当前箱的依次飞入，每飞入一件即重新从最左扫描一次，直到没有可归箱物品。扫描不改变连击。这条规则保证“直接进箱”与“入槽后被扫描进箱”的最终结果一致，玩家不需要理解两套逻辑，只是动画路径不同。</p>
+
+<h2 data-page-node-id="qA1CscK79D58IthMcfh6jl"><!--pnid:i8GxpR4lOoRC65fG4kWxuI-->3.4　收纳箱</h2>
+
+<p data-page-node-id="fvrbMZ6NcAdjzO0R6N7tYJ"><!--pnid:MhhoRU5EQoyHhEqn25C98e-->每只箱子绑定唯一类别，need 取 3—5。每关箱数等于类别数，即一类一箱，不允许同类多箱；这条约束是 v2.0 简化认知负荷的关键，也让“物件数 = 需求之和”的校验变得简单。箱子按队列解锁，界面固定显示三只位：当前箱居中放大，后两只缩小预览；未解锁的位为灰色占位，标注“还差 N 件”并显示类别图标（v1.0 写“标出还差几关”，属笔误）。当前箱达成 need 后播放消除动画并解锁下一只，新箱从右侧 40 像素外滑入。</p>
+
+<h2 data-page-node-id="ye6CDjGEsvtQJWmWwvjXld"><!--pnid:PLIECgkLQaDWjctg8g4ViR-->3.5　失败判定与续命</h2>
+
+<p data-page-node-id="rqGuBn4wLfmDXAa3jnOwJQ"><!--pnid:vPqc196yHGIxonDbYvqnSn-->v1.0 的三条失败条件中，“手牌槽已满”与“槽内没有任何物品能进入对应箱子”在自动扫描执行完毕后必然同时成立，第三条“场景中没有任何可拾取物品能直接进箱”又与“槽满时仍可点击可进箱物品”的流程互相牵扯。v2.0 改为一条判定，三个子条件同时成立即失败：槽已满；槽内无可归箱物品；场景中不存在“可拾取且类别等于当前箱且箱未满”的物品。此时即使有可用道具也不自动判负，玩家可主动使用“顺手收”或“换一箱”脱困，直到道具耗尽或玩家点击重玩。实现上，在道具面板关闭后再判定一次，避免“还剩一个道具却被弹失败面板”。</p>
+
+<p data-page-node-id="GuadMcOYn7xvfNcY7ZW2M2"><!--pnid:MYWHzJFKeewIyTtghLWAkE-->失败面板提供两个出口，主按钮为“再试一次”（重玩本关，主视觉、最大热区），次按钮为“看视频 +1 格继续”。每关仅 1 次续命，续命后槽容量临时变为 6 格；再次卡死则直接失败，不再提供第二次续命。v1.0 的“每关 2 次、每次 +2 格”会把槽推到 8 格，与槽位上限冲突，也让后段关卡失去压力，必须取消。</p>
+
+<h2 data-page-node-id="ACQ2JIWITOXypzsp5nw0Ko"><!--pnid:NWjz8rlYFUr4QyWiK3v2YG-->3.6　道具系统（新增）</h2>
+
+<p data-page-node-id="n6Ev5c6HwiybNkK952M2sA"><!--pnid:i9lLw2WDUJlxwPGqTcuWJX-->道具的作用是给“差一点”的玩家一个不靠运气的出口，同时把广告从“被逼着看”改成“主动想用”。三种道具各限每关使用 1 次，使用后本关成绩标记“已用道具”，并计入每日同关榜的纯净模式限制（见 7.3）。</p>
+
+<table data-page-node-id="r6JgXr2eJxgTQVaVN5A4to">
+<caption data-page-node-id="Jam52SaINXAzZmX7AHx1VU"><!--pnid:UriTJnwwhBZ8N5bVuvU2LP-->表 3-3　三种道具的效果与边界</caption>
+<thead data-page-node-id="QuyikEyuH59IRw066nm8F0"><tr data-page-node-id="mnXNSlQVc7HHgK14mrCE3h"><th data-page-node-id="P9qZ7xLIWEp3kHXgrcd2SN" style="width:2.4cm"><!--pnid:KHoxt9EDqtvniCElZdPgvH-->道具</th><th data-page-node-id="UgCv4hBgqurQv3g4Jo4Mgt" style="width:5.4cm"><!--pnid:0NR6UI0i3IILMOfprTWL6d-->效果</th><th data-page-node-id="XbtojgxdPYNF5qeOmhRrtQ" style="width:3.4cm"><!--pnid:gkrZ5BkCc8Ab7XsiYArnJg-->限制</th><th data-page-node-id="otj8PoRgEaRU8NFyqbE1Gs"><!--pnid:nVXy2GOpcNyh4ggU3Ri0aZ-->实现要点</th></tr></thead>
+<tbody data-page-node-id="MUStkPiMdZv5QcZGInQVIP">
+<tr data-page-node-id="vZOB6QJNWeCjDIKRZqT0hx"><td data-page-node-id="eL6N0BqbL94H0BJcVs8K9o"><!--pnid:2zM6wkkgnIxyFFz3XxYHwm-->抖一抖</td><td data-page-node-id="LKO5fUrbfvNfMmjJefFjt2"><!--pnid:a1pfbvaqqIiGtd86JFGz0h-->场景内所有物品在各自层内随机位移不超过 16 像素，层号不变，重新计算遮挡关系</td><td data-page-node-id="AoMCDe7YCELtijX3elDCkf"><!--pnid:VFQ3Hd21Hox6u4MYsiHMh0-->每关 1 次；位移后若可拾取数变为 0 则回滚</td><td data-page-node-id="qoYN0mqBCaPz0M0uQXYONd"><!--pnid:bBYrNCz2yjfWJpqKS08Uvh-->位移只改变相交关系，不改变解的存在性；回滚判定以“可拾取数 ≥ 1”为准</td></tr>
+<tr data-page-node-id="pLZHcWsy6CjpbPA7xeBude"><td data-page-node-id="30apBwMzT033igvIsFUIH9"><!--pnid:flKI8nPM4KBpT56H8Hynk0-->顺手收</td><td data-page-node-id="MIAZPTvpdWHM10B6cyjR8Z"><!--pnid:oDhvboQv4NESwrrLoKski0-->从槽内最左选 1 件，直接飞入其对应类别箱（仅当该箱为当前箱且未满时可用）</td><td data-page-node-id="1BIEiLrPGaK4mozAfBoiHo"><!--pnid:OhBMpupvMzsrhyDnpgoXHg-->每关 1 次；无可归箱物品时置灰</td><td data-page-node-id="JbX7bFK6ImIvVq26zEHYxh"><!--pnid:SCeIHhOrkig37bQSN70SiZ-->等价于一次免费归箱，不改变层与场景</td></tr>
+<tr data-page-node-id="kY2203GIWq0uH6SXa6feK4"><td data-page-node-id="zhPiy6HyJ1EeLwhuLpZJGy"><!--pnid:3r2ZcHhyGGIhk4PJWEZGO7-->换一箱</td><td data-page-node-id="Mh05iFjmMXw3jBNIwzVIIb"><!--pnid:mXvMiWorLIA6S21gLXtTJV-->把当前箱移至队列末尾，下一只箱子立即顶上成为当前箱</td><td data-page-node-id="VScsWoamgWiSy5JarZ1uTi"><!--pnid:TqmRzPLaasVNEcT8uH9xwv-->每关 1 次；队列仅剩 1 只时置灰</td><td data-page-node-id="mNVl6bLetxKsy4LAQJ0PNz"><!--pnid:bdcmgraUoENQdVDINGXNt5-->仅改变队列顺序，不改变任何箱的 need</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="zCMgmW2X5iWIUTQe5v9SID"><!--pnid:mq29U2kIsuerJBx6MAYS5W-->库存规则：三种道具每日 0 点各补到 2 个，不累积；看一次激励视频可各补 1 个，每日 2 次；金币可单买，单价 60。道具栏在关卡内常驻于底部，不弹窗、不遮挡场景。</p>
+
+<h2 data-page-node-id="1RcCzdj4x9ebgbWQSn1dPj"><!--pnid:7fkh9CIG7tPhIHn9Qpq8cx-->3.7　计分与星级</h2>
+
+<p data-page-node-id="z8xG6NfODPkT8y0qpHRb4k"><!--pnid:8xpBVoodFxbbCipRsxm0yb-->v1.0 的公式以 1000 为固定底分，10 件的小关与 64 件的大关同分，且“连击系数”与“剩余槽位”权重不透明。v2.0 改为与关卡规模挂钩的四段式：</p>
+
+<p data-page-node-id="NC54YHRAjwdE7ICk0Em8Uh" class="mono"><!--pnid:oejaKtg7hJLyj2soT3qG2c-->基础分 = 20 × 物件数 N<br data-page-node-id="qY08Kn5uTIsusE4WRoDMEg"><!--pnid:8NeFuHeglNdYS8s4UsBUlM-->效率分 = min(200, max(0, (目标时长 − 实际用时) × 4))<br data-page-node-id="wY36g7mY78YrWWBFZt7ule"><!--pnid:lAK9oW46ARLAarFuy2rG3l-->连击分 = 30 × floor(最长连续直飞进箱次数 ÷ 5)，上限 150<br data-page-node-id="5Elbl164yGMvmJWR0sL0pI"><!--pnid:RVh6Cpnrc1xmB2ylbvtvw8-->完美分 = 通关时槽内剩余 0 件，+200<br data-page-node-id="PALccOzu4Uvr73II6BYf2m"><!--pnid:0GWEUQgcvBwAu5fQDejdQX-->最终分 = floor((基础分 + 效率分 + 连击分 + 完美分) × 0.9 <sup data-page-node-id="alXjkArcHERutr3AyHLomm"><!--pnid:TvdfGeB4eJgnuzDXfwVhZg-->道具使用次数</sup><!--pnid:Hcgvn2BD4D46oHcPA4dZcU-->)</p>
+
+<p data-page-node-id="Y0SZlJfbpsM2MkmNMFanfQ"><!--pnid:akZIwxV3ZoMr75w45LUU0u-->连击只统计“点击后未经槽、直接进箱”的连续次数，任何一次入槽即清零，自动归箱扫描不清零。以 N=30、用时 62 秒、目标 100 秒、连续直飞 14 次、槽余 1 件、未用道具计算：基础 600、效率 152、连击 60、完美 0，合计 812。星级只看通关时槽内剩余件数：≥2 件三星、1 件二星、0 件一星；星级只影响金币奖励与展示，不影响通关与榜单排序。每日同关榜按最终分降序、同分按用时升序。</p>
+
+<h2 data-page-node-id="VpUD9xv4ulxhOPhj73sJnC"><!--pnid:VbgM2XXrpRhX8yWruPIWFY-->3.8　单次点击的完整流程</h2>
+
+<p data-page-node-id="NFAg8XcDgCFNZyPDyNAtw8"><!--pnid:6xfpOsxbzLx8lnKG2l4aO1-->触点归一化到 750×1334 设计坐标，超出场景区与槽区以外的点击直接忽略。命中测试从最高层向最低层遍历，取第一个逻辑矩形命中的物品，不取面积最大者，避免压在上层的小物件被下层大物件抢走点击。命中后按 3.3 的 R1—R4 结算，再进入统一的后置检查，固定顺序为：箱满消除 → 解锁下一箱 → 槽内扫描（新箱类别）→ 场景空且队列空判过关 → 失败判定。</p>
+
+<p data-page-node-id="5lc5wPo8yQu3sdj2mem3kf"><!--pnid:1WYYRayOYAQzri58F1yPHj-->每次状态变更向内存环形缓冲写入一条操作摘要：步序号、物品 id、结果类型（直飞、入槽、扫描归箱、道具）、时间戳。通关时对摘要计算哈希随成绩一并上报，供服务端抽样重放。缓冲区上限 64 条，单局最多 30 次拾取，不会溢出。</p>
+
+<h2 data-page-node-id="9ANbVrxPjap8QXswt6O8an"><!--pnid:XR124rtvreVeZFECwxelHK-->3.9　边界情况清单</h2>
+
+<table data-page-node-id="cQ3XbSShfMF5uBwx86AkLY">
+<caption data-page-node-id="qTL3qw8RAIoyfJ4Pw4jERA"><!--pnid:mhvsB5TPzAFCCZB0ymNcnL-->表 3-4　必须覆盖的边界与对应行为</caption>
+<thead data-page-node-id="i51PkxKwAUC6n1RQX0hpY0"><tr data-page-node-id="Vfrf28V5ju5WKWgBKvRhG1"><th data-page-node-id="WtzlqOridilYAbrijyA0l1" style="width:4.6cm"><!--pnid:WwZS8cZ6EgmWeRtOvaLvjY-->情形</th><th data-page-node-id="T4SqIRtQZDca81YRu51Dfk"><!--pnid:qQKom00ZAWUZF9wMmniPSq-->期望行为</th></tr></thead>
+<tbody data-page-node-id="mvjNuZaXxUuBeC1u5YHfRV">
+<tr data-page-node-id="0CXetDbYRoBfZkRSaREBY1"><td data-page-node-id="o5eJDuGlEZuc9nhdDMSlmR"><!--pnid:D8htlXTrlDXpAbYYY0gPNa-->槽已满时点击可直飞进箱的物品</td><td data-page-node-id="HE24K8OQfsfS3ImcM2lw2y"><!--pnid:5HRCqCoaqm60aJKqfMAEAo-->允许，按 R1 直飞，不提示槽满</td></tr>
+<tr data-page-node-id="l7vHI8DxeyMQRf15jlJ6xt"><td data-page-node-id="A9ANHyt10crxtWnQ9fAxdn"><!--pnid:Xx9JiM3z2UOsz3fNLlSngk-->同一次点击先后触发箱消除与槽扫描</td><td data-page-node-id="PIlWLKWtQXvsF5J2HN8JIc"><!--pnid:cfvfzThCKlzrcqF9ZaFAQ1-->按后置检查顺序串行执行，动画用阶梯延迟 40 毫秒并行播放，不阻塞输入</td></tr>
+<tr data-page-node-id="UN44p9yyjRfjUwkCVwOBBz"><td data-page-node-id="O56xtgcdQBzHFxTqcSKBG6"><!--pnid:8XRr8r6MV2EHgRJAK3Mue8-->300 毫秒内重复点击同一物品</td><td data-page-node-id="VRdDUd2RSsBOaZa1vVy8R0"><!--pnid:eKIiBMNuINZxhDQCaKJZ2M-->只处理一次，第二次丢弃</td></tr>
+<tr data-page-node-id="crZZwHa7PWzMzfnABzfR1e"><td data-page-node-id="eEsORhWnVKmGFxD1VfVN8Q"><!--pnid:1pszRIMlfzWGc7loXTK0tr-->双指同时点击两个物品</td><td data-page-node-id="T5ifHPXfRaNPQNLOp9qVh1"><!--pnid:NtVEi8GXauGx2dtBJSsGnQ-->只取第一个触点，第二个在首个结算完成前丢弃</td></tr>
+<tr data-page-node-id="BhBCHytV4RNHfjHYBhE0uO"><td data-page-node-id="9CCjh1iC24dVp7I3kiHbw6"><!--pnid:5NVskHnoTh2fapwnl5yjPK-->飞行动画中途切后台</td><td data-page-node-id="4jS3Zmd8CzdiZ8iH5qYrM4"><!--pnid:WIeKAy5okBKRpGCApMbxIb-->暂停主循环，恢复后直接从结算后状态继续，不补播动画</td></tr>
+<tr data-page-node-id="F1z8WKmch2qKWPeAl2wcNq"><td data-page-node-id="MobejxNrqPvUP3ZFlM8s4u"><!--pnid:zMXyTjkUkzuGAhlyZAXc11-->续命后剩余槽位为 0 且再次卡死</td><td data-page-node-id="7si4fWzhGpqSX2eUMigfAw"><!--pnid:QfaI12XJ8kJIJndTa8lv5h-->直接弹失败面板，仅保留“再试一次”</td></tr>
+<tr data-page-node-id="6NfwvewgQFUclkGcRuU4D0"><td data-page-node-id="SOh3JqmxXXToyvBw4eg8zp"><!--pnid:KwPY0LZ3oVob1mJIRW7CVh-->换一箱后新的当前箱已在槽内有可归箱物品</td><td data-page-node-id="WZQyuVrdj5aj50ByMmIRNI"><!--pnid:eqJ9NfGoFaLLPbbkKRmLea-->立即触发一次槽扫描</td></tr>
+<tr data-page-node-id="fHsuPbVDP1RGCZTehOMoU5"><td data-page-node-id="0ADhLA86z9cABoyOt4sv3k"><!--pnid:giS4s8LHSDZP25ziJ29Fzz-->抖一抖位移后两件物品完全重合</td><td data-page-node-id="EmXzqIggPtRIfmRnrvDS7s"><!--pnid:aaOCdx9DkFHl33JgL8jtlK-->允许，层高者覆盖层低者，判定仍按层号，生成时限制同层不相交</td></tr>
+<tr data-page-node-id="pgfUeF3R5kJWVQbGt9WNOl"><td data-page-node-id="0PzT35oZ82pR3JfpNbPV35"><!--pnid:5GpTx136X4VJIqh94B8FT3-->结算时排行榜接口超时</td><td data-page-node-id="PcLFPCSj0oXnrXDi1a7qIl"><!--pnid:ZSrrgq5IfVg34JaEQ9Tv2p-->先展示本地成绩与星级，排名位显示“结算中”，3 秒后静默重试，不阻断过关</td></tr>
+</tbody>
+</table>
+</div>
+
+<div data-page-node-id="rDR0y4AW3yefBSQzj7Kwnu">
+<h1 data-page-node-id="SkHhSR8BzfBl60dylOQTRm"><!--pnid:nuAwZpSb6hh5kMIyNXkS72-->4　关卡与难度</h1>
+
+<h2 data-page-node-id="vvDVQGeEIXy0xAENf7xYBM"><!--pnid:LGybNy0bSFPNRWuevY6KhK-->4.1　难度参数</h2>
+
+<p data-page-node-id="5GSX8odt1FBstVWI8kS8Ie"><!--pnid:ios5bwpdppfXuCyBUumPQg-->v2.0 把物件规模整体压到 30 件以内、类别压到 6 类以内，槽位不再随阶段收窄，难度只由物件数、层数、箱数与视觉混淆度决定。每阶段都满足“物件数 = 所有箱子 need 之和”的硬约束，表内区间为可取范围，生成时按整数分配。</p>
+
+<table data-page-node-id="1h6T40FnQSiaAlvZmM72oK">
+<caption data-page-node-id="iYEuwR8jrNI4uezrW6xfEh"><!--pnid:fYAXufpsxNdps54mwcvHjT-->表 4-1　六个阶段的难度参数（B 为箱数，等于类别数 C）</caption>
+<thead data-page-node-id="TZAoAZOSdqfms54uNsAcSD"><tr data-page-node-id="6zQsUdKwZqG6FPazMlSxVi"><th data-page-node-id="CKC85PIOMNg5LGGjDAyt4u"><!--pnid:04wjf5UT04HXj9Fd361Yoh-->阶段</th><th data-page-node-id="OBKOaOXZLmO842Qy0L66mV"><!--pnid:4y8Xa78PC6vIzsb6b7MvPp-->关卡</th><th data-page-node-id="wXwkYxHKfCeuKi3IxzCPvw"><!--pnid:moqhk4ANeW7TWZPZbZAd7f-->物件数 N</th><th data-page-node-id="0SmsBbIQWBRbpfsGblQkpG"><!--pnid:AhtIk9phVULdifRAEMSVII-->箱数 B</th><th data-page-node-id="J3mVhoDZD3nRPrs0TiPQC3"><!--pnid:yameckTiWK5pvfC3n3upKl-->类别 C</th><th data-page-node-id="2oEDiI0GyuIwDkKcR9Dy9d"><!--pnid:6h0BTbJRmXZGMoQSzbBJXy-->层数 L</th><th data-page-node-id="sWhnkHARC05nYSi7WPuW8F"><!--pnid:3xBoSb9FycgIaF3LKHdgrg-->槽位 S</th><th data-page-node-id="3PAgKgb2IUpoI3ni8LgpeE"><!--pnid:G9sNqQFTscYqENr6CtGv94-->单箱 need</th><th data-page-node-id="LHJonD1kxz5Fs6CUc1STPm"><!--pnid:poNV3LSUaGZEXeLff9julZ-->目标时长</th></tr></thead>
+<tbody data-page-node-id="xMP43x0X217H1KDIXspAjH">
+<tr data-page-node-id="fL2457NqxFVpIVDBNwshuT"><td data-page-node-id="N5wdERgUw2eoxluRKOB0ru"><!--pnid:0CBefbJ0zFJmkeF0pJEERa-->教学</td><td data-page-node-id="LeWqBV2avifIHBXyk1f4KP"><!--pnid:rauN5EfqY7ygkp7oaMzre4-->1—3</td><td data-page-node-id="qJxCmF1yG8SRTNF9f6j7va"><!--pnid:bcjnIY17klXqlP0HlSXaFX-->9—12</td><td data-page-node-id="hcL6zWLgP1A3WK2js387RR"><!--pnid:dwfoaWhAKrrVIQMcTS7zrw-->3</td><td data-page-node-id="US0Pm1vakwQPhFA3lv0rCv"><!--pnid:VEuwQpXfmyVqswr88RIiLT-->3</td><td data-page-node-id="ncPBFGU4eC6agysHhRAyIj"><!--pnid:1g3BY4nqMRP2HUL5Med3UW-->1—2</td><td data-page-node-id="mzs3YmmFKUEvkmwwbIbbxL"><!--pnid:WHLIz1acPjn2k6wrffxRKB-->6</td><td data-page-node-id="vJteXNTo6GBKGUpzWdPVcn"><!--pnid:RJMYgTaqo01vhO9ljMY7sh-->3—4</td><td data-page-node-id="WQK4vaYFLywdFdtHFVoQo8"><!--pnid:26CqK869a5l5mhq05OykL2-->30 秒</td></tr>
+<tr data-page-node-id="8JfjfcAK4Uy5pl7PXUn3w2"><td data-page-node-id="o19pbn49N4UwbrvnCr8BXD"><!--pnid:dJWICAO9ZUG3s5JG6ihNq9-->入门</td><td data-page-node-id="xnGNrcpoXZrPPKmuJH65nn"><!--pnid:beJNxyq7gg489O2TmRo0WJ-->4—20</td><td data-page-node-id="SANSANKR7gmapRBhSnu5Rb"><!--pnid:N7PobFbD2lVZWAUEm3fAvS-->12—20</td><td data-page-node-id="qLSIstlTqye0mlmjfqzWpm"><!--pnid:0tRTXOlYFl1efjhj83O5qm-->4</td><td data-page-node-id="j47CjVApDmZW1DRcnqaFzX"><!--pnid:syCW2Hx6PyDTDGycR8ElOD-->4</td><td data-page-node-id="jkGi50ZHNMn2Hpv5ibCELO"><!--pnid:pmay33bDcqXglGqXrNWSLJ-->2—3</td><td data-page-node-id="Ri9wx50Xgo8RcCTlABKAHv"><!--pnid:82iERwfnjdyZsEqUbwjFD6-->5</td><td data-page-node-id="BcqX5rf33Z5pq5Q9vAV4Fn"><!--pnid:D9CdNREDnipudGucJbcUVT-->3—5</td><td data-page-node-id="LwaTa5TL69kZ7mSySHkude"><!--pnid:YnA6dD62RCFqiGIyEoBbir-->45 秒</td></tr>
+<tr data-page-node-id="QmC5z4Hf8tqVBbAGiidwth"><td data-page-node-id="qQC2nPovLq5Yxe2ZnOhYkF"><!--pnid:mogHYdglwX7XP3tgT3j8oq-->进阶</td><td data-page-node-id="zCVtPH9JXgeHv4Si2WA9ZA"><!--pnid:4LMtxnYCzDb7deNf9Hyvqd-->21—45</td><td data-page-node-id="NVm17ulAHmwcwZBGvtbeiO"><!--pnid:hdOhbbsfbyHuYwxVSKWISe-->16—25</td><td data-page-node-id="5PD7Cf1S7xk4a7Fc215fCH"><!--pnid:5gg6x6ACXh3nakJg1tEoud-->4—5</td><td data-page-node-id="rCYQmiLo7ffTe0XYnv73HM"><!--pnid:xUW0Ic8GcE4CBDvotdRyGk-->4—5</td><td data-page-node-id="TnDgP5T7r8TLaGO2Wmhe6x"><!--pnid:OUrEYysH98nHPoyCeMG8Km-->3</td><td data-page-node-id="ahgWT9XQNq6S3ekuu3hhS0"><!--pnid:lBgo6fbXv96BiPvc49z6FR-->5</td><td data-page-node-id="qRqRLb48Jl2tifyXr3X5Xn"><!--pnid:81RegMMjOs1mKHD1Sxv5yv-->4—5</td><td data-page-node-id="hRxSWGebFRuk5ty2Lh2sRe"><!--pnid:QXRcV9YXwNLPn5XBhyBbFi-->60 秒</td></tr>
+<tr data-page-node-id="cT27D6MyDPw3EHVGqacruZ"><td data-page-node-id="PInPeNKwiS0aFMqBtPs98Y"><!--pnid:01SGWxanYjIWQ6Hmkgv4Ks-->熟练</td><td data-page-node-id="crV0ngeNaNUqeyjsC58XAW"><!--pnid:obWds1RKGMJk3KRyDa4Ari-->46—70</td><td data-page-node-id="RWHCmyp9qFeBsoX7cL8Fpa"><!--pnid:oqZtXAk5LvUnoorL2buXjj-->20—25</td><td data-page-node-id="K9iWORl9tyGKhqcBC1jO4v"><!--pnid:3Os6BWRV6ZwshGOLhuLLHX-->5</td><td data-page-node-id="DWkcJ4zbkk1rgBLb73GkYc"><!--pnid:ZqFoDfPf4nuG0PWILzjNpG-->5</td><td data-page-node-id="QAL1HoDsspqU0jSDccZblq"><!--pnid:WMIquaPXbejtTem2T08J0x-->4</td><td data-page-node-id="283b1VSYchbBsvapHLDc9x"><!--pnid:bEG42cv453OuMTPxEs4qHd-->5</td><td data-page-node-id="mUPPB8tTAT6XLVMz3nk0Ky"><!--pnid:KPGaLsMVTd3wo3HjUOu2Kf-->4—5</td><td data-page-node-id="EnWmIRhRRW2j870Hxy1TLF"><!--pnid:KtOpjtQ0Iq9VaKZBzSvwxA-->75 秒</td></tr>
+<tr data-page-node-id="VvLy0leROVbW3nRL3iaoqi"><td data-page-node-id="dTlWWPis9azkCbumhsDZRR"><!--pnid:DPkkmhYU2FMq7R5yluqgu1-->挑战</td><td data-page-node-id="dYEZMbt8gaq1chhwcXRj3q"><!--pnid:kHKzS8G7pBR1DkPbjALKEB-->71—90</td><td data-page-node-id="LSCJU10ESzmIfKYgZihrhR"><!--pnid:AWQ81EfnJoBs1jjtngimpa-->24—30</td><td data-page-node-id="TNt6KpY3FMCrJDneKLbz98"><!--pnid:di6smJSN2CBFvVM8ZdKTNh-->5—6</td><td data-page-node-id="OwDrMw9RwCE87akFux7ORE"><!--pnid:7lJZjyEZSmji80mkOvblrO-->5—6</td><td data-page-node-id="rHNbVoe3QU1HyUGRUTeCke"><!--pnid:GUeolzzEAA3fjfdplgNmZH-->4—5</td><td data-page-node-id="aeeQgXMqtwLjbECEqgxTBk"><!--pnid:4SoUugoZLF3B3pwVuW3xee-->5</td><td data-page-node-id="zqJO0oqZtJiqE36UJw0MsV"><!--pnid:Q6ybVIpCZ9Wxe3nigwZLOS-->4—5</td><td data-page-node-id="BCyOjh0BptDWjbM9hgIIK4"><!--pnid:rIMmKsjkzVbfHEv1qVI9bp-->90 秒</td></tr>
+<tr data-page-node-id="Lt5qqfD1KGrxOS2f4urMHa"><td data-page-node-id="x1nHwsHIoTRWT23G4GM9Yr"><!--pnid:zQJws8fGjbVV8ZFfKZoRJz-->困难</td><td data-page-node-id="b8We6d1yssspoFRA9sOHih"><!--pnid:HhumU1P3yFg0gYQoz1yvh8-->91—100</td><td data-page-node-id="5MZnttseIdsH3vabCWd6QQ"><!--pnid:mmarduK5NM4nlZmwUE8pjG-->30</td><td data-page-node-id="rKZYR4Wfiny3T4n4Ug7AH4"><!--pnid:QgENd52COds1oH0xWBwUlQ-->6</td><td data-page-node-id="gKkgT1Mx2ICJIajitHadar"><!--pnid:d4qhOGFYYoKkU5deH0q1I0-->6</td><td data-page-node-id="fWsmwlJYXaJMfbcPi5g5Kv"><!--pnid:vbTk8jz5JUfBZbFBqRvyUd-->5</td><td data-page-node-id="0ZSUVONFXEvZK1uBaY5kwK"><!--pnid:U5jb6DcnEPGhHdSCHr56ZM-->5</td><td data-page-node-id="GvdaJP0pIuhLKE4HHOwzZL"><!--pnid:b9R6cg2LJczkObycB3Xu9V-->5</td><td data-page-node-id="MnciKKgXJIs1nzRx7UCOkN"><!--pnid:L0J7bfcfOndcu3JpSsl1mg-->100 秒</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="gfdHeHZPZXmULJSjdjPlQO"><!--pnid:6J985lqdAuXcQuqxSlUdpq-->关于“每 5 关一个爽关”：v1.0 写成“物件数取上限、类别数取下限”，这两个动作在“物件数 = 需求之和”的约束下无法同时成立——类别减少必然带来箱数减少，总需求随之下降。v2.0 改为：爽关保持同阶段物件数不变，箱数取上限、单箱 need 取相应下限（例如 24 件从 5 箱×5 件改为 6 箱×4 件），层数比同阶段低 1，槽位放宽到 6 格。这样每箱更容易凑齐，清屏节奏更快，但不破坏数值恒等式。</p>
+
+<h2 data-page-node-id="TZwICDWMiEjmtebG2DSMke"><!--pnid:oov7nRhO9fCbOTgTIC0lcc-->4.2　硬约束清单</h2>
+
+<p data-page-node-id="xRi3KOhNCrKTG9OlF4fOvH"><!--pnid:OHDImB8PEQRaSkz10l9rHv-->生成器与自动校验脚本共同强制以下五条，任一条不满足即判该关不合格：物件总数等于所有箱子 need 之和；每件物品的类别必须属于本关箱子的类别集合；每个类别的物品数量等于该类对应箱子的 need；层号从 0 开始连续无空层，且最高层至少 3 件可拾取；在 S−1 格槽的假设下存在一条完整解（即留 1 格安全余量，保证真实玩家用 S 格一定可解）。</p>
+
+<h2 data-page-node-id="vbZp6gk7T3y8m9ND1DKXpA"><!--pnid:egTOS2cxWcCgkxXbX2ILS1-->4.3　关卡生成算法（修正）</h2>
+
+<p data-page-node-id="fi7d3HB58KqbCih4eHYq6b"><!--pnid:GwQAM46nSabQIVXUT2mh3f-->v1.0 的“从空场景开始，按层由低到高放置，每放一件校验至少存在一条合法拾取路径”在逻辑上不成立：从空场景开始放置根本无法判断“最终是否有解”，且它同时又说“用求解器正序验证”，两步互相重复。v2.0 改为“解序列驱动逆向落位”，先生成一条解，再让布局保证这条解可走。</p>
+
+<table data-page-node-id="k68adT5kEsUHC5V88nzHk5">
+<caption data-page-node-id="IyAd66O2KVoui7NtHfXaTK"><!--pnid:bfMw1NFjLTTqvHA9msuMoz-->表 4-2　关卡生成六步</caption>
+<thead data-page-node-id="Waezhy4nKZ1CzgfKSp9rDY"><tr data-page-node-id="zUj9UfM84F6VpOTlh904pd"><th data-page-node-id="GkPxxs5wlO9ahypVeQquJV" style="width:1.2cm"><!--pnid:gjEGnOT1vNWTmc0pcFC287-->步骤</th><th data-page-node-id="JK0fOfVnFDIwpPApFflyTs" style="width:4.6cm"><!--pnid:w4hOEfRzwaeEMVQ8YmNqiF-->动作</th><th data-page-node-id="dOsX3usE85nBu9FsZzHw7d"><!--pnid:7usiIKshjjXcE0yMlBX5dT-->说明</th></tr></thead>
+<tbody data-page-node-id="or01JdRQ8cfBSedgV00P02">
+<tr data-page-node-id="iB2RB3WIbTIHh3LpHTHlbe"><td data-page-node-id="yUxLL3CTw8oZOBbJrO0SDX"><!--pnid:in5nUll6ewjtl0S93OLcZo-->1</td><td data-page-node-id="ipMKq3P4ABT0JJSKTuoKVj"><!--pnid:ujulgfNlJoj7JdVATmINKe-->确定参数</td><td data-page-node-id="qxLpFE0n5LACd4P1PBUV4S"><!--pnid:ApoeIz5bAKKDa4kffD3qPu-->由关卡号查表 4-1 得到 N、B、C、L、S，按类别分配 need 使总和恰为 N</td></tr>
+<tr data-page-node-id="69iVBJ6f9HwosQKAFPWqwM"><td data-page-node-id="UEsKElIK0uomhwG86fYt7I"><!--pnid:QMy0czD3uGGKZxaTRfiwZr-->2</td><td data-page-node-id="RuXeilYpE3zw5uhFWo6Pcv"><!--pnid:qv6nv8V1xaYmYjOY0E6gAC-->生成拾取序列</td><td data-page-node-id="9DmTUkatAzAPo5p0gxFG9r"><!--pnid:R1FXrjAJ4qXzwj2D22V2i3-->随机排列 N 件物品得到序列 π；约束任意前缀中“入槽”件数不超过 S−1，直到某箱达到 need 后清空其入槽件</td></tr>
+<tr data-page-node-id="7wE65WQ1catn7FWRbKRONA"><td data-page-node-id="RxhffrDYHPkS5OGhbq5yKS"><!--pnid:F6ELaKXQICjchEpQbTTUCN-->3</td><td data-page-node-id="UUcaRZ1KEbgySEozslOTZz"><!--pnid:XE8B1JafT92URql7Z4U5ZK-->逆向落位</td><td data-page-node-id="7XNamy9R2bNXgjpLBAESTd"><!--pnid:6Skbme4CwT22u6sLlCmmps-->按 π 的逆序逐件放置：越晚被拾取越早放、层号越低；每件可放入当前最高层（与其不相交）或其上一层，同时允许与更低层相交以形成遮挡</td></tr>
+<tr data-page-node-id="5XKYGsWRFEYKN9DgJCONXc"><td data-page-node-id="wT9qVkJ9vCkcOJAEZ88vw1"><!--pnid:yFjRcHZC1gHUpJXsazm0Qu-->4</td><td data-page-node-id="tbSyoyooRg1NRBw7MnfufP"><!--pnid:3I7xeddqlUc74OYudniiiD-->求解器复核</td><td data-page-node-id="FrKhaJbQDDsbtHDJLqWv6X"><!--pnid:W2dZUi01WrmUEAOS4UEPij-->深度优先 + 启发式剪枝（先选能直飞的，再选能把某箱凑到 need 的），验证存在完整解并记录解路径的槽峰值、分支数与连锁次数</td></tr>
+<tr data-page-node-id="ZZMj5UsiJBiCAp7MzUIakI"><td data-page-node-id="oL53oLaQoODrawvURIH23J"><!--pnid:8l6NBjLEDUnE5yxbIrWD7g-->5</td><td data-page-node-id="1UEliBDCseeIs5hNq3FeEs"><!--pnid:2HybYyqPsW5b01Hj08mBvd-->难度评分</td><td data-page-node-id="xri7KMeAx765y8ngI53bd7"><!--pnid:rsP8MKGAU7hFH6nsxxPJtK-->按 4.4 公式打分，落在本阶段目标区间内则入库，否则重掷种子</td></tr>
+<tr data-page-node-id="oxk6GLXokeXSzzM6vgONg3"><td data-page-node-id="irbK29pw5kcd8i4ix98XFD"><!--pnid:IOAB0nqO9Ff2S5plYU07tq-->6</td><td data-page-node-id="PAH2JNpTDGTy0cnq6QUhF2"><!--pnid:HEoZSKkXu0uCsblJpxkHCZ-->重掷与降档</td><td data-page-node-id="skoMZkNDhBhDXiWTKXs8MM"><!--pnid:4430X7UDiT2NbQncp1tgKU-->单关最多重掷 50 次；仍不达标则把层数减 1 或箱数减 1 后重试，并记录降档原因</td></tr>
+</tbody>
+</table>
+
+<h2 data-page-node-id="2htzLjJ1HQU0u7nGAAxnVi"><!--pnid:TObLEMGg8XNzZZDNTPzGhe-->4.4　难度评分与曲线</h2>
+
+<p data-page-node-id="PkcjI3dbfgCjhCBYKra148"><!--pnid:EjkVBwbZEvoRkttq8fxRcA-->v1.0 的“最长决策分支数 × 0.6”方向是反的：可选项越多，玩家越容易找到出路，难度应当更低。v2.0 用三个因子刻画难度：槽压力、选择稀缺度、视觉混淆度。槽压力指沿解路径平均每一步“可拾取但不能直飞的物品占可拾取物品的比例”，越高越难；选择稀缺度指平均可拾取物品数的归一化补值；混淆度由美术标注表预先给出，按同类内视觉近似程度与跨类轮廓近似对占比计算，不在运行时计算。</p>
+
+<p data-page-node-id="yBtIPrWw5Zfobvc6s26pj9" class="mono"><!--pnid:gvFwltNfb3Gv153GHM19cx-->难度分 D = 0.50 × 槽压力 + 0.30 × 选择稀缺度 + 0.20 × 混淆度　（D ∈ [0, 1]）</p>
+
+<table data-page-node-id="HfmX1RXVxNqH2Ej5YCQcff">
+<caption data-page-node-id="m8XS5AVHNw2uOz2Tgfy3Iq"><!--pnid:pZDTtOpZhT1FGpnwWDq61f-->表 4-3　各阶段目标难度区间</caption>
+<thead data-page-node-id="UrJCHyRfzbTr2kHdRjI0fB"><tr data-page-node-id="g4HQLM365zkfE5umdCLtpI"><th data-page-node-id="8qZKApe27hv7xZPXBwmJYx"><!--pnid:nDQZ5MFC9pTddVFpHYhvub-->阶段</th><th data-page-node-id="3bZxFPxhgU4s5qrkEIs8jY"><!--pnid:zIlGgKAto0HpqcT8pBD0VE-->目标 D</th><th data-page-node-id="wgymFo4uJStahMb5eLBmuA"><!--pnid:qp05XlkBYQ4lwgv8ZbPwzx-->设计意图</th></tr></thead>
+<tbody data-page-node-id="939i8SBXa6hQzxhSSPW1xG">
+<tr data-page-node-id="Zspgs9VcQZ4H1Z61gFNtqf"><td data-page-node-id="gMhtvdyG644z0tIihS8KDI"><!--pnid:O3czxHNx3wdlgdhTFHiCkL-->教学（1—3）</td><td data-page-node-id="59bkXV8QOaPRbjoMrKpWXl"><!--pnid:FXd8lRiGKh45zD89nEQNFY-->0.05—0.15</td><td data-page-node-id="ubLngpTBhHCDdUC0Kumt4S"><!--pnid:sE4HR1HRdXwtCVWvc2lgx3-->几乎不会失败，只教规则</td></tr>
+<tr data-page-node-id="IAD3iTNIIw4d2kcTy1Rt42"><td data-page-node-id="PgUVKMEZK239QOLwoK6XLw"><!--pnid:c9nbzfRHF0pOeZ4KFPOx5i-->入门（4—20）</td><td data-page-node-id="r0P4g6W6YJxkIeK1WdOUW8"><!--pnid:FrnTeWWsZdwvlLJ6Tvx1Wk-->0.15—0.30</td><td data-page-node-id="cTIBSS1GM3G4XXYA4EXMp3"><!--pnid:1wN53FIT8acNgDAZR91O1l-->允许失败一次，但重玩即可过</td></tr>
+<tr data-page-node-id="Yz3MOZRvnMcSa7D6NaoYRO"><td data-page-node-id="Btzov5D9Bqv9p1jUEDov7P"><!--pnid:YzCKC4ognmvzVA29n0M9Z6-->进阶（21—45）</td><td data-page-node-id="YBPjpQYppyA8BFxvE3Hvd0"><!--pnid:S5kwuRHZg3MSiJNPm7C3El-->0.30—0.45</td><td data-page-node-id="ryx3hLcCFhUdpC3Bw7TqoU"><!--pnid:ESgGYqQHDqn46LJspJWSzr-->需要想一步，道具开始有意义</td></tr>
+<tr data-page-node-id="HPXKoEaG7ekKYc5nw7EZr2"><td data-page-node-id="mj0dAY9xNS0PgdDQirpulO"><!--pnid:hPzzs3x6mUUO6zPPs8XO74-->熟练（46—70）</td><td data-page-node-id="z6gsQBsNgObz8PEu3Zgnqt"><!--pnid:DFze48F7Wih2NAD3EkRqD4-->0.45—0.60</td><td data-page-node-id="WHstmpnmT3nv1sqcMrC8W9"><!--pnid:HdqXvDosB3Wv3y8e1Mxjg2-->需要规划箱的顺序</td></tr>
+<tr data-page-node-id="uAwStTFgaD730FKW0NIlrN"><td data-page-node-id="IzGK7pRqXnQg4hydvUryXY"><!--pnid:bZgsCdewWFDUwSNhshGlrF-->挑战（71—90）</td><td data-page-node-id="ZA6sN2rmowWqEJ5Wnk8uSB"><!--pnid:tbIaMcPnJOIljFRBhpvk1k-->0.60—0.72</td><td data-page-node-id="oGT29ePfdjEv2RIQItnbL6"><!--pnid:UrA2Q38yfTvRIcxYuCrSmk-->槽压力明显，常见一次失败</td></tr>
+<tr data-page-node-id="puOifrK0aFsOeHsUGGOGTF"><td data-page-node-id="dZlwj43wEunKwDiB6ITa4j"><!--pnid:TTSESFQaaEdJmKiSJYrNqn-->困难（91—100）</td><td data-page-node-id="PGzNugDZK9KgNLDg2HWRUU"><!--pnid:lfuRcMFnCocTgaoqiH3PyV-->0.72—0.85</td><td data-page-node-id="RQVHc9AX6PayTvh50wD1N1"><!--pnid:irHbo04jOt0kPImr6wxuac-->上限 0.85，不出现“无解感”关卡</td></tr>
+<tr data-page-node-id="jyEvmXVnr7Q5cqvKLSrmTd"><td data-page-node-id="BCT8SqGCRicdcOCoxQH8rb"><!--pnid:a4r1WSGyC8MrSAot6M5csF-->爽关（5 的倍数）</td><td data-page-node-id="0q70fdsTEetjLPGFfS0rOJ"><!--pnid:ZWi35DFJnPWo6ZMEoQQTng-->同阶段 −0.10</td><td data-page-node-id="sqhDqzmdw9amFt2gWjE2tx"><!--pnid:1RhAdotKsZrkxLAKkH2xk8-->比相邻关明显轻，用来回血</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="ki5uftIybboJCK8AGlzuh9"><!--pnid:z1WWSPnGTJjdnyX5V9EA6N-->曲线形态采用“锯齿缓升”而非“第二关撞墙”：每 5 关一个爽关把难度拉回，每 10 关出现一次接近本阶段上限的关卡，整体通过率控制在 65%—80%。连续失败 3 次的关卡，下次进入时槽位临时 +1（至 6 格），通关后恢复原参数；这条兜底替代了 v1.0 的“自动减 1 个类别”，后者会破坏物件数与需求的恒等关系。</p>
+
+<h2 data-page-node-id="JmLC44qRS3PSok4cIQ9JHC"><!--pnid:aj3fmxDzDmhYtm4kqRaUfS-->4.5　关卡数据结构</h2>
+
+<p data-page-node-id="tc2ls3egYRwoNYTwJK9jug" class="mono"><!--pnid:o4Dnz8v5hrXmrctBtl2XbK-->{ "id": 1007, "ver": 2, "pack": "sewing", "seed": 20261230, "slot": 5, "level": 7,<br data-page-node-id="uH4QjCYxgx7HOv3RloNawq"><!--pnid:Sz9fWuD5vJx8I1eWOE6POI-->"targetTime": 45, "difficulty": 0.22, "fullScore": 986,<br data-page-node-id="eOtvMwTvgZxCZD8cHC1quH"><!--pnid:ay2B7IpdKnck95ioloqvtl-->"boxes": [ { "cat": "thread", "need": 4 }, { "cat": "button", "need": 5 },<br data-page-node-id="trDeLRG2xzJisW3GdG3E61"><!--pnid:rRzQi3101nuOsqoehmeIus-->　　　　　　 { "cat": "needle", "need": 3 }, { "cat": "cloth", "need": 4 } ],<br data-page-node-id="TrXcrK9POPoQ6v0rOJoqWy"><!--pnid:7L0Du678wW3KbuukkqGmQo-->"items": [ { "id": "i01", "cat": "thread", "art": "thread_red", "x": 96, "y": 380,<br data-page-node-id="ozmposSAQuWhAwiCheSHVD"><!--pnid:D9Hb6spmk9bsIOAccdQaSx-->　　　　　　"w": 96, "h": 96, "layer": 0, "rot": 4 }, … ] }</p>
+
+<p data-page-node-id="cA67wQEe2pPSReKax5DgcP"><!--pnid:CLymLukotGGvMcUCyX24d3-->相比 v1.0 增加四个字段：<code data-page-node-id="wOD72wZn8zZPjFKkLpOpbP" data-pnid-children="tKIn8GVQzC4pTXGnU3RjI4">ver</code><!--pnid:01MO5LggoXIOXU3YJq5VfQ--> 生成器版本，用于每日同关的跨版本兼容；<code data-page-node-id="QXTpphogpRETjhV6IgweZn" data-pnid-children="8M1cDGkttxcl1sJY8kk5vm">seed</code><!--pnid:YIw1D4RkkFfBkF0CUVtapy--> 随机种子，便于复现与防作弊重放；<code data-page-node-id="aV4m7abdDH21Xw3BVHQ0L2" data-pnid-children="KI7uzNp4RdS9NEMfxjfO1t">targetTime</code><!--pnid:VGHhTogWvTgs2BjnwO7EF6--> 目标时长，参与效率分计算；<code data-page-node-id="HW5m8ej5CKIblTXP9kI9oK" data-pnid-children="CugpE7rpI0kLW0HQZMB8HQ">fullScore</code><!--pnid:TQMpGBFufriykvWyCZ8pBB--> 该关理论满分，用于三星标注与难度抽检。同时修正 v1.0 示例中关卡号 1007 与场景包 sewing、关卡区间 1—20 不匹配的问题，示例统一为第 7 关。</p>
+
+<h2 data-page-node-id="LnwcdokMZxi80DPE7ZI8cS"><!--pnid:5Cba4d8P6DCkwnN2PIjFAM-->4.6　生产流水与质检</h2>
+
+<p data-page-node-id="07x19AeRNJlV7fXzvL6g2L"><!--pnid:bwwrd2jGCb72r4cqciecrd-->生成器离线跑批，输出 100 关 JSON 与一份抽检报告。自动校验覆盖 4.2 的五条硬约束，外加三条一致性检查：每关的箱队列顺序与 need 写在同一个数组中，避免人工改表错位；同一物品在相邻关不连续出现三次以上，降低重复感；爽关标记与关卡号满足“关卡号能被 5 整除”。人工抽检比例从 v1.0 的“每 10 关 1 关”提高到“每 10 关 2 关”，并在每包首关与末关各加抽 1 关，记录实际通关时长与失败次数，与目标时长偏差超过 30% 即回炉。</p>
+
+<h2 data-page-node-id="pNYjPGxRf4PfKbEnHkBoXC"><!--pnid:dBaacPLQnyGsD6SR9TacXH-->4.7　场景包与类别映射</h2>
+
+<p data-page-node-id="PC9QeJf3LNb6RW1GeeR1Du"><!--pnid:ehRglDAa6WczrzZFdfJ2Tz-->v1.0 的场景包只有 5 个类别，而关卡参数要求最多 8 个类别；包 1 仅有 54 件物件，困难关却要 56—64 件，两者对不上。v2.0 统一为“每包 6 个类别、每类不少于 6 件、合计不少于 40 件”，单关从本包 6 类中取 3—6 类，第 5 包作为综合包可跨包抽取前 4 包类别（此时前 4 个分包均已加载）。</p>
+
+<table data-page-node-id="gAKRsD9QBXuDGQE0YK0FnA">
+<caption data-page-node-id="NxjZYfhzWiXpSFM5ogCjGE"><!--pnid:jzFqyGPRqlklBLC5DyPLfF-->表 4-4　五个场景包的类别构成（加粗为 v2.0 新增类别）</caption>
+<thead data-page-node-id="SU4gh4ZUzKzcXjY6bKt9mZ"><tr data-page-node-id="pptYPE1rRIprqW83sixaDs"><th data-page-node-id="n8jINpsdpcPZb2jHayTHKQ" style="width:1.4cm"><!--pnid:1PrItDNFF8WxN6eK3uz745-->关卡</th><th data-page-node-id="xQanJdujeG6aYwYhdw2x1C" style="width:3.2cm"><!--pnid:fYBo9TsQr8femVZU8hw3PV-->场景包</th><th data-page-node-id="Akru6xeIby5haF5E8FJOPS" style="width:5.4cm"><!--pnid:R1YUvxcyTvxRrZPJKGp254-->六个类别</th><th data-page-node-id="VBa6jFSmfyipRbi7FPwX1F"><!--pnid:kaVKPRYlUZJWeR4vyPi4t8-->物件数</th></tr></thead>
+<tbody data-page-node-id="oUSRy2xcO8bA1g8vG8zJfg">
+<tr data-page-node-id="kEn8xhcuNrKgvLt2x6j2Ch"><td data-page-node-id="ayRWnPjYr0yHtZuyeLORr8"><!--pnid:zmjYTLPDgeKcFXfFJSSzmB-->1—20</td><td data-page-node-id="wR7eaEm3bzYxfnwW5Sjpkx"><!--pnid:6iMvZnLHCpxTKoptEbTd0E-->奶奶的针线盒</td><td data-page-node-id="JxnocnhLGPhMIppzJqYeOC"><!--pnid:0CtPAu5rLfzpjrQ0LWSXvq-->线轴、纽扣、针具、剪刀顶针、布料花边、<strong data-page-node-id="cAWMrvSaUADg6VqUz7f8O8"><!--pnid:iPbgYoZCyBvtBmg7Gr3b5p-->纸样票据</strong></td><td data-page-node-id="QsXGuTVH4v2d5u6RIYJABF"><!--pnid:unGEwiF5I5FiEQvBsBZtpt-->54（保留）</td></tr>
+<tr data-page-node-id="W8L2ftDmaKVqnSWb3xrodl"><td data-page-node-id="Whx2Fzawb5Gw5qI5XHo2TP"><!--pnid:NqhdqQndQbx7MFtBCE8zvt-->21—40</td><td data-page-node-id="IB59B8771F8m3z1jTpdfd3"><!--pnid:wnP5A0qN73bprVFPMnf3i3-->老家杂物间</td><td data-page-node-id="r1Su1lGsaCR4QBqMbs0fik"><!--pnid:rtbEWw7CybdqTVoP4yXfuP-->旧电器、瓶罐、竹木器、纸箱杂物、玩具、<strong data-page-node-id="Jdk4hBfbBz9tBiw1UxYR18"><!--pnid:N91oanPZp97wOQQ71DtDiq-->老照片与证书</strong></td><td data-page-node-id="vA3Zdz5B2V9DG3GUuA0G0k"><!--pnid:mg2Sx8itDvANo4vn6G66tU-->46</td></tr>
+<tr data-page-node-id="Dmdit3A6v1u47fSO2sV99t"><td data-page-node-id="Kf5irUgV382EoI9hAxpr6m"><!--pnid:elD8apMmRc0bu6FyhMCUtd-->41—60</td><td data-page-node-id="phujfH8xn6EtDloTBFsHIX"><!--pnid:gSG9p9OXOlv0w8CUx3uqvM-->老式厨房</td><td data-page-node-id="0OAkBKAWfgrzqDUNgRUB6f"><!--pnid:huwYxrqdm8ta8ObUpuWMl5-->碗碟、瓶罐调味、锅具、餐具、干货、<strong data-page-node-id="QLiBMz5tWOJS5slSejK4Is"><!--pnid:b5e8kmONGavw4CMMIHkos1-->厨房杂物</strong></td><td data-page-node-id="7agqnOAs4LzCUaDbRSWEb1"><!--pnid:2fzrnoGdh1qmehVuMMHWu2-->46</td></tr>
+<tr data-page-node-id="X9cLpd29IUZbBoanOhoCS5"><td data-page-node-id="LyNdBCPoeheYn7QDczCc0N"><!--pnid:8e7j4c5tXF6WQ8yl7zvr8h-->61—80</td><td data-page-node-id="SfkFwxi8a5Yh0Dp6t4tUbt"><!--pnid:YPFvcBP3OlB0VeKm98uSbX-->五金工具箱</td><td data-page-node-id="righJ7mpEB8jHZGlml2fYH"><!--pnid:AS4uF0zpP0YS3TUndOKX1F-->紧固件、手工具、量具、耗材、配件、<strong data-page-node-id="i5hBKwC18R79RWBHvXwyHR"><!--pnid:4YOk7DvujnKnbuySfHtXOf-->劳保防护</strong></td><td data-page-node-id="JcUtI1M3bWHCKDsHjRKCdQ"><!--pnid:Ax2qIKyBvlCaVa8GzxcdtS-->45</td></tr>
+<tr data-page-node-id="dOqJQLx1Mntvvev6nQ9VDT"><td data-page-node-id="0cAQRO0FMX7SXVIEop03w4"><!--pnid:Zuvl2UA6lhBj9zThfnKPiR-->81—100</td><td data-page-node-id="GuLS6JeHcV6MkXj0zolaVI"><!--pnid:MKyFlXlqqNHe3kpce5E3iF-->搬家纸箱</td><td data-page-node-id="7xX8jMOyJY6PYGbQWPaAzo"><!--pnid:86qDdgCU8WVqBpgt9rcaay-->衣物、旧书文具、电子配件、杯具、药品日用、<strong data-page-node-id="Ls4q54rRnW12BuHLWYkAKc"><!--pnid:ji3fS7rmJDXh99mTUjUvBS-->装饰摆件</strong></td><td data-page-node-id="S6XEp41iDzOoGsftZzkDNT"><!--pnid:DyjcYCCEXSnlZAC59wj1cA-->44（另可跨包调用前四包类别）</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="pW7ESraZskTTEA5WIjJDpp"><!--pnid:mDzGsfvJ3NOKVMi9xI8UQv-->新增类别的物件清单：老照片与证书（老照片、相框、奖状、日记本、明信片、贺卡）；厨房杂物（抹布、围裙、隔热垫、淘米篮、蒸布、油纸）；劳保防护（棉纱手套、护目镜、耳塞、口罩、袖套、安全带）；装饰摆件（相框、风铃、存钱罐、台历、香薰瓶、小摆件）。包 1 中“粮票、布票”更名为“老票据、老票证”，物件外观保留纸质感，不做具体票面文字。</p>
+
+<h2 data-page-node-id="kviwVGrme1JzHrPWHCUeFF"><!--pnid:VrIbIvDhHtlp8dt5iljaMg-->4.8　教学关设计</h2>
+
+<p data-page-node-id="uG1c7CLaiRXUONk7n8x0as"><!--pnid:426rUbdj5aZi0wPY1jxaK2-->前三关为手工固定布局，不走生成器，每关只引入一个新概念，且引入方式全部是“让玩家自己点出来”，不出现说明弹窗。第 1 关 9 件、3 类、每箱 3 件、单层不遮挡，只教“点一下，凑齐三个就收走”；第 2 关 9 件、2 层，只教“上层的会挡住下层的”，在被挡物件上留一处明显阴影；第 3 关 12 件、2 层、槽位 6 格，只教“箱子不对就先放槽里”，并故意设计成必然要放 1 件进槽。三关通过率目标 100%，任一关失败即视为设计缺陷而不是玩家问题。</p>
+</div>
+
+<div data-page-node-id="vCNENXdx0AS5RlS70l2yyD">
+<h1 data-page-node-id="4GKqGPfwrOTbSdiBaCtm75"><!--pnid:nPobT6du6qadMdcqjwppgM-->5　场景与美术</h1>
+
+<h2 data-page-node-id="72YjlE7JVJpxMGCXbvYjJz"><!--pnid:QKdGpojEf7C5gBqlBpJxcO-->5.1　风格与可读性</h2>
+
+<p data-page-node-id="udvkb49xfSU3dg5FLyOauW"><!--pnid:pruWFMtdwD0byZJmuc5GNZ-->保留 v1.0 的“2D 手绘扁平、暖色复古、轻微水彩”，主色仍为米黄底 #E8DCC8、木褐边 #8B6B4A、朱红点缀 #C8503C、藏青辅助 #3A4A63。需要改的是可读性优先级：在“暖底 + 去饱和压暗”的组合下，深色物件容易糊成一片，因此把“不可拾取”的表现从单纯压暗改为“去色 + 轻压暗 + 细描边”，并把“可拾取”的投影加深，让两种状态在 3 米外也能分辨。上线前做一轮 5 人对比测试，以“3 秒内指出可点物件”的正确率作为验收标准，低于 90% 则调整方案。</p>
+
+<h2 data-page-node-id="fgA3mTrqsyjfBAGayP5xYM"><!--pnid:625gzUOZeslzTsIhVuyCLP-->5.2　美术规格</h2>
+
+<table data-page-node-id="jzL7LYu88nipqF6rBgRaRl">
+<caption data-page-node-id="Yg1uiMxtYTKtNcGF1B2onk"><!--pnid:CUKPT3jz73eys0oEINULfs-->表 5-1　美术资源规格（v2.0 调整项）</caption>
+<thead data-page-node-id="ktQBmhpm3PfogErcTQy8Vc"><tr data-page-node-id="pDaeC9rE559PdPOySopzgl"><th data-page-node-id="tDizBH8lDe9ap0IZLcxdbc" style="width:3.4cm"><!--pnid:VX3ajV0R5q5kxMz2rxkCrE-->项</th><th data-page-node-id="oOyQfvIi5JnooZDxFT7tlB" style="width:6.4cm"><!--pnid:0vbiDKqGs2Q6qET2D4JUlh-->v1.0</th><th data-page-node-id="RMKhChsQOce4zqpYXYslq4"><!--pnid:jMMusGmmTX9XA6joScFq4y-->v2.0</th></tr></thead>
+<tbody data-page-node-id="0f1x9ZQFb79F4MnOK9Glto">
+<tr data-page-node-id="SAe8tkVatVVdB7vtcCdIlE"><td data-page-node-id="uvZ1rqO2fARCXJF9qSUvjT"><!--pnid:9eHBNYtxRkhTqCXlKbDeEh-->单物件画布</td><td data-page-node-id="yNMGcRQQ2t4VisppOayNkd"><!--pnid:Y65Y4Llsk8XIZ9PpiHRNde-->512 × 512，主体占 70%—85%</td><td data-page-node-id="Nze70Ec1AfLZdfliVcpJLs"><!--pnid:fAOPpJGzIrhl4zVz3ae56y-->256 × 256，主体占 78%—88%；仅封面、图鉴、海报用 512</td></tr>
+<tr data-page-node-id="WBKWgCIuu5HXza7SBDXzaC"><td data-page-node-id="FetmVTSJ5wmLbrhJRKw913"><!--pnid:P53r0izuUPUmHn1poVIjKV-->显示尺寸</td><td data-page-node-id="IOezsud4COlTQMrSvp7gqP"><!--pnid:wlRjOzKTifGF7cAYJmcydt-->64—128 像素，随机 ±8%</td><td data-page-node-id="8IBu7I5QXCLA58ZBG2BNPX"><!--pnid:qTIJrZmmJzUh7g1EEpqhDr-->64—112 像素，取 64 / 80 / 96 / 112 四档，不随机抖动</td></tr>
+<tr data-page-node-id="JAzoVrxtcTIODQW3GobFqj"><td data-page-node-id="JZ3raZPPSlueOpr2O33cjj"><!--pnid:9ZBXZ3oactVqYj9QjTuk50-->导出</td><td data-page-node-id="utqKGpBEy0Wx1YpNcdUxti"><!--pnid:VtT9LWWj2Wtb7KNWHuRSkt-->WebP 质量 85，无透明外扩</td><td data-page-node-id="DQOzk7jNHQkE8TkjQRgRxT"><!--pnid:oqE3USVOFoVvgNvb90Insx-->不变；另需导出 64 × 64 缩略图供图鉴与海报复用</td></tr>
+<tr data-page-node-id="sugKfQddwup7nVu4O0UfgE"><td data-page-node-id="eFETf0KJPnSIvVd5jbvfFc"><!--pnid:rTFlhHKPAQcyxZ1kx0vXQf-->图集</td><td data-page-node-id="NTbyp75HAHcSgWZcxrf7Ez"><!--pnid:sK6nh6MxH1EtTdBGEokM9B-->每包 1 张，≤2048 × 2048</td><td data-page-node-id="q4eTHivnEVNmPzZteHZAXe"><!--pnid:iMj3gOWIbPSpGt0JyEZ0Nx-->每包 1 张 2048 × 2048，按 8 × 8 网格可容纳 64 件，满足每包 40—54 件</td></tr>
+<tr data-page-node-id="PMbjs7l1EAz81yXKIg1kK6"><td data-page-node-id="XUvEzgazo1h3Pg8mAaQBWd"><!--pnid:NgUz6VB5GsvoFHWFp3gime-->底图</td><td data-page-node-id="tri8pA7pbT3BX6L56PPGIB"><!--pnid:uKBRzCSBp1AHYEtwVxVpmA-->每包 1 张 1500 × 2268</td><td data-page-node-id="zJSM5hjGDtUp4Ls8N5QoT2"><!--pnid:Kx5IojPWG58yCGKZueWQhB-->不变；另出 750 × 1334 的压缩版供弱机降级</td></tr>
+<tr data-page-node-id="1tbOTpTjIoZ5Tyrw1G4nQ2"><td data-page-node-id="eDiUtP2qP9wqHJ14ZOvbLi"><!--pnid:z4plikyD68pPOVwI2WdceR-->光效</td><td data-page-node-id="A4XOR4L7xoI7TNfBwJgCiO"><!--pnid:Kuzw4eQD8IpSgMpXYa1iTI-->统一左上 45 度柔光，阴影不透明度 0.18</td><td data-page-node-id="WarNkuRvZDWp0RIMCvg9LZ"><!--pnid:wOiXrMS0nxgaBW7qnJsnw5-->不变；可拾取态投影加深至 0.26</td></tr>
+<tr data-page-node-id="nmwbqvSolg6c6rdx5RBsNi"><td data-page-node-id="Zz0kaBBtlbCalsNZiiHHTj"><!--pnid:uL2QBqD4UOyxUluZ1ZYbJv-->动效</td><td data-page-node-id="7FX8UYKawwH3SrrqEjIYUN"><!--pnid:w4yzGBZCx5tqoZ138Pldpb-->消除粒子 1 套、箱子开启 1 套</td><td data-page-node-id="FEqPlY50Es6aaGnQxxJJMt"><!--pnid:UVP3uZvx4Rnp3qJXOBfRFA-->保留；新增“箱满连锁”闪光 1 套、“抖一抖”尘点 1 套</td></tr>
+</tbody>
+</table>
+
+<h2 data-page-node-id="oJpp7Nk7Y4FTPjBJfepyZF"><!--pnid:rAFwuzdRZitzUk5zzMuwuZ-->5.3　包体与分包</h2>
+
+<p data-page-node-id="j60zbW9WYjUdEyFIxGwayy"><!--pnid:gw0McafTgYs5ve6QPqnkfc-->按 256 像素画布与 WebP 85 估算，单件物件约 18—30KB，每包 40—54 件约 1.0—1.5MB，加底图、UI 与动效后单包约 2.2—3.0MB。主包含引擎代码、UI、场景包 1 资源与声效，约 2.8—3.4MB，留出 0.6MB 余量应对合包波动。</p>
+
+<table data-page-node-id="9UiexfjyfDrRIdnBC9FXph">
+<caption data-page-node-id="TnirwdOKvEJMiIIQPCnfpA"><!--pnid:TrZWWFc1v7Lg477m1qIqvT-->表 5-2　分包规划（总包上限 30MB，主包上限 4MB）</caption>
+<thead data-page-node-id="cn0z442eih7MWEFkd8XJFR"><tr data-page-node-id="pXwuYzGlhpaTdCLP0gfr3K"><th data-page-node-id="nVFeQQ4kyf0Hz5KJUy1BKj" style="width:2.4cm"><!--pnid:SoqRpjRJtzKBIhp88LnLSl-->包</th><th data-page-node-id="twQWSzQTbbjhPsCbHfjvEQ" style="width:5.6cm"><!--pnid:opt3MJxJuNJfirwsbgH3AB-->内容</th><th data-page-node-id="EQ7lKXhx1LJxPaYhbZdmqn" style="width:2.6cm"><!--pnid:JLm9jGWFlKmGNrUUPnVsOs-->体积预估</th><th data-page-node-id="mzKvFIkqa0MCGzYpC3CwdR"><!--pnid:J8Ahso2DSpOaJLU0aMjw1c-->加载时机</th></tr></thead>
+<tbody data-page-node-id="tN0Y4mDwwcYjJYgjQNrToc">
+<tr data-page-node-id="WGKZlI5pRooLknC7bKsuTV"><td data-page-node-id="pLfri5EUd2AZfysaJtpwkZ"><!--pnid:7nZ0IwKJVPEU7RJNY7FTDh-->主包</td><td data-page-node-id="HiNNVxHW3AHzO38b3rbAsl"><!--pnid:G7GibTxzyC5okbkqdlif2e-->引擎、UI、场景包 1、关卡 1—20、音效</td><td data-page-node-id="cHXyzKzyVixFVv9F7H3dpY"><!--pnid:92Ka9YiDI1eg8TWLD0bDUJ-->2.8—3.4MB</td><td data-page-node-id="lBzTXMWaIqdweu1zwc9FPR"><!--pnid:1IQuOpkPePbUXk00KEpS1F-->启动即加载</td></tr>
+<tr data-page-node-id="EVSROVDKgH55sYMkOFlDzc"><td data-page-node-id="pz6PTxvAvoNALX0hmXPARx"><!--pnid:Axc8OOyobelchT1loQbTkS-->分包 A</td><td data-page-node-id="aiaylP3sqxLr19wI1FvEhJ"><!--pnid:sZvIzdUNTqd8rOsxsI8hqk-->场景包 2（老杂物间）、关卡 21—40</td><td data-page-node-id="ud9ieUd1y1f64NTUpR7U3N"><!--pnid:s9vkY8TjzA6xBzliBxpRGP-->约 2.6MB</td><td data-page-node-id="w14lo2Bv0soGvie0vqkKuu"><!--pnid:31O8m2dG2WT5keLgqcwe4L-->通关第 15 关后空闲预下载</td></tr>
+<tr data-page-node-id="iPFYYljCClzCOCsF2aNx1N"><td data-page-node-id="5RxHrn6tlG14t9NzYI6e2F"><!--pnid:pOso8dlxVqzFUvL2Vo0031-->分包 B</td><td data-page-node-id="jbDxAmPe0k29XwUVTEUkRn"><!--pnid:cCyleDx35y90wuucVGH2XV-->场景包 3（老式厨房）、关卡 41—60</td><td data-page-node-id="UvmPVvC9Vz96F3wvlRUJdl"><!--pnid:IGm3xoeAnhMfyz8SHK30pu-->约 2.6MB</td><td data-page-node-id="2LWUl3VViafvpsr7X8kLjA"><!--pnid:5o5aaPuy3Mmkp7lmY9OmzU-->通关第 35 关后空闲预下载</td></tr>
+<tr data-page-node-id="813VMp0SDVsknJVY55Fhp2"><td data-page-node-id="Hl843nry1m3E4KY80nonis"><!--pnid:wkt8YKSWyR17FCyeJSRJIu-->分包 C</td><td data-page-node-id="VnrZ7XwXcjJoO74OUxqQim"><!--pnid:MNHKlR0b6jr2lp8m955noX-->场景包 4（五金工具箱）、关卡 61—80</td><td data-page-node-id="kyLK5UM1UUis5rUV8ejlmy"><!--pnid:Bv4YFUlsYzudRM5TXDuy0U-->约 2.5MB</td><td data-page-node-id="t9jVEGWrA2dT8cmn5UWytH"><!--pnid:wmPaBWHFtCXNKDEALnNhes-->通关第 55 关后空闲预下载</td></tr>
+<tr data-page-node-id="VekL5PqvucphmKKkUmZtU7"><td data-page-node-id="XIwh8cvI7qWTQoLSXxyPwV"><!--pnid:W2bu5FDfcguy5XGtewiQ8c-->分包 D</td><td data-page-node-id="eERLH8Cuv0tMeArrPQKZt9"><!--pnid:Asy2q0et0bzTbH2W3bB8ir-->场景包 5（搬家纸箱）、关卡 81—100</td><td data-page-node-id="COyOVloHqOAEKXhuhOBfwY"><!--pnid:1pXitOqpedGwZ1yAcJJkGF-->约 2.5MB</td><td data-page-node-id="vzRzN28gtO6oHC0H5YyKkn"><!--pnid:bHpKzghqhxDol8Fa2zkrc6-->通关第 75 关后空闲预下载</td></tr>
+</tbody>
+</table>
+
+<p data-page-node-id="79i1z4YaFqKnnNwHjqHuzl"><!--pnid:tUdaspKzLufrLRwm1Gh0zJ-->预下载触发点从 v1.0 的“第 18、38、58、78 关”提前到“通关第 15、35、55、75 关”，并在仅 Wi-Fi 或电量高于 30% 时才执行，避免抢带宽和耗电。加载失败不阻断，进入对应关卡时再弹一次重试；单次等待超过 3 秒提供“继续等待”与“返回”两个选项。总包预计 13—15MB，距 30MB 上限有一倍余量，后续加包不必重新规划。</p>
+
+<h2 data-page-node-id="QnEZJVu1NWTRFSjc8S9WNG"><!--pnid:DnVcz4tpn2N2mkcTdIGt7p-->5.4　动画时序</h2>
+
+<p data-page-node-id="T8tHv4EM5ggSRXrdVYLpFr"><!--pnid:aWlpf69sm7LicsJH0X1r8k-->v1.0 的时序的问题是连锁时逐件串行：30 件清屏按“拾取 180 + 飞入 250 + 箱满 300 + 新箱 250”累加，尾部会拖出数秒动画，玩家会觉得“卡”而不是“爽”。v2.0 压缩单段时长，并规定同一次点击触发的多个动画用 40 毫秒阶梯并行，输入不阻塞。</p>
+
+<table data-page-node-id="CUiY0EKrr6UMRyu0SYpSzu">
+<caption data-page-node-id="gENYaWsqnZajrVrWGn9WGv"><!--pnid:0PCylMvk3uHglnBNBNPt4k-->表 5-3　动画时长与曲线（v2.0）</caption>
+<thead data-page-node-id="CzS4ERjF0WWOTOlA8ni1GN"><tr data-page-node-id="YeRcKtBkHgEdTNxzNWzkYx"><th data-page-node-id="Dl5e0v3V8ZvzikNULSZV54" style="width:3.2cm"><!--pnid:KIGJgDAA0JXWIc08k5iFp4-->动作</th><th data-page-node-id="T2BjlYahWsnnMxtgNJCdKy" style="width:1.8cm"><!--pnid:OUAWOZKvF5Nk7O6hO7Hdab-->时长</th><th data-page-node-id="Z3pEE7co0wg2argfEgRZts" style="width:4.6cm"><!--pnid:HuEVJ0xi1nXsQIpkIRBunN-->曲线</th><th data-page-node-id="Lfxl4KduwCHtwxBfnRZ4f9"><!--pnid:akQo1UMPll9mHeKWM01SJh-->附加效果</th></tr></thead>
+<tbody data-page-node-id="C49t6Jdrm2MJjb8Q6MHSpj">
+<tr data-page-node-id="flZRpntO35T7ihISHlVK4r"><td data-page-node-id="mAVq1nwyipGEMpUuXS5CIf"><!--pnid:ff73jgHHCU2QQv8F6qUdUm-->拾取上浮</td><td data-page-node-id="qA8Sx5kQNUvCgHpRd4hsnW"><!--pnid:dKxpR1798ErEgCdAvTk3iP-->140ms</td><td data-page-node-id="ffgpUtOfIqCmq16Jpmashh"><!--pnid:tnLn3K8tVFBepMXeKN7KEC-->cubic-bezier(0.2, 0.8, 0.3, 1)</td><td data-page-node-id="H3Hxixi1qMVf7LpcTMVKtI"><!--pnid:EIAm9tOyv7ZPFMvv3opPFR-->放大至 1.06，投影加深</td></tr>
+<tr data-page-node-id="Gj3T5nnsz227L5DRwpAMPS"><td data-page-node-id="urfUOCLxlvfsRIZpHoQBwh"><!--pnid:yOqopQ9s4yLECkvStXdaez-->飞入箱子</td><td data-page-node-id="twN1Uy54ybXs9ugwQgjjuX"><!--pnid:EvTIkHUBwMtEaapNdXAdp4-->180ms</td><td data-page-node-id="3HKwfmKNWMm5WzIx2IiHJ4"><!--pnid:ohh03jPPtkRom8SnsBS9Wy-->二次贝塞尔抛物线</td><td data-page-node-id="rYNSHFOAbe3eKr3jJISozi"><!--pnid:OTyyqqUc4rlQtybCnvY4jK-->落点箱子弹跳 1.06 并回弹</td></tr>
+<tr data-page-node-id="SQdXYE0K6BFz43QZlcOnBS"><td data-page-node-id="cILQ1WTAqiWTTYpLm0qf5x"><!--pnid:9sVu11OVQOugbI51LStLqB-->入槽</td><td data-page-node-id="sKerGixajezm3oBforYuJP"><!--pnid:Nwkv98DtuU1rwU5NDrysxA-->120ms</td><td data-page-node-id="ctcFH7JnLNBevY2AQebI3s"><!--pnid:RwiEXXjwbxaG4osQlTYDMn-->ease-out</td><td data-page-node-id="S6irCG8MvUCNH9JIJqimg3"><!--pnid:3w4MieuA46SlP0F4wwwNPz-->槽位高亮 100ms</td></tr>
+<tr data-page-node-id="C5pdRexrvZ29FkGfDcsVDg"><td data-page-node-id="TDyY4nOImf8XxlSnp4i1gR"><!--pnid:DDbmF2NupLNrjovgfIGHts-->箱满消除</td><td data-page-node-id="WNWrPv5ttflwdDSZK69p59"><!--pnid:GdQMmCyRvMHJMAdVKjR7rv-->220ms</td><td data-page-node-id="dU0BbF9bSOo7qVIt5ZIgfI"><!--pnid:4L1mx8RG1endRw2FOadnja-->ease-in-out</td><td data-page-node-id="OKEJUE1wkjrZq4bhbxjlhz"><!--pnid:gtwVUL1LTaaTCPKcEpX1LN-->缩放至 0，喷 8 粒粒子，连锁时额外闪光</td></tr>
+<tr data-page-node-id="cLW4pTypzo0Uh9Wr2zZhqL"><td data-page-node-id="MHXgTqhI3irCT9u04t8jtQ"><!--pnid:GBwSDGBQpE49lmgul0GiJ3-->新箱滑入</td><td data-page-node-id="APUTCeb92fSkvTcWyYf24h"><!--pnid:YpbjYkgDFS71FWy5YEbKk8-->200ms</td><td data-page-node-id="5lYeuyLUVkSVmIGdJsokHH"><!--pnid:2xleik66nwLphSizDknxLk-->ease-out</td><td data-page-node-id="hXB2Xb2fPbDaauMWC6IwNZ"><!--pnid:xkGyM67lyZbRM4JwGEo3G1-->从右侧 40 像素外滑入</td></tr>
+<tr data-page-node-id="iIyLFPqT1YjWfJ1Q1KkS8Z"><td data-page-node-id="khLXJdDNisgQLAxHSHhHPt"><!--pnid:e1zPe3MMIt6r94s2oxBvOK-->不可拾取抖动</td><td data-page-node-id="NyPNmt8cHIkPv6LKc9T2T4"><!--pnid:ipaethRQMkC74F8PqUZ88p-->150ms</td><td data-page-node-id="J02QHjS2O0wxRfkAY0sruL"><!--pnid:KHonXtJckbCWRbHCjIAiyb-->左右各 6 像素两次</td><td data-page-node-id="Gj2QX2dLSsHV4BjxcU4iwK"><!--pnid:L0YzoeD1tzxx0GNHss76cX-->描边闪一次</td></tr>
+<tr data-page-node-id="J8p347hAo7Fo64Cl9Tz3SL"><td data-page-node-id="XzVYDvmr1DFScN5IofYqG7"><!--pnid:HwpLxvCAJtsoRTHYSYSXqu-->槽满提示</td><td data-page-node-id="6pK1d0zh2Fgaj46e0Nl2MO"><!--pnid:rW3SUAAv1gNJitg57jOtOF-->200ms</td><td data-page-node-id="HOftHYYL5wQ9GfMP7uVwbI"><!--pnid:4sVxznfvlThmldVvfumaSh-->槽区左右 4 像素两次</td><td data-page-node-id="G4LhrVCRmg4L7fMTbL9F7O"><!--pnid:GlLLmP1Da1CFnUEqXjzGww-->红色描边闪烁，不弹窗</td></tr>
+<tr data-page-node-id="SrmO7cL8acwzu8YJFUA2rm"><td data-page-node-id="Bqkg8Vju4eByNLF5JKuG5A"><!--pnid:duVejDCNwnWeA9NKhX8rNx-->失败面板</td><td data-page-node-id="4ICKsNWwOvjxMjkOhBXLW7"><!--pnid:rMeWFHFEjsL4dFdbQN5apA-->180ms</td><td data-page-node-id="88eAFJ8Md2GgI8rpLsGI6c"><!--pnid:MCHqg9fmavzJUbjgop5kHF-->ease-out 上浮</td><td data-page-node-id="AOZJaNSVJl7w6bBpSOf5JS"><!--pnid:8n8coZwSixINre6FOpTXgv-->背景压暗 40%</td></tr>
+</tbody>
+</table>
+</div>
+
+<div data-page-node-id="9VtL24aEbIAGBbdGamLeMF">
+<h1 data-page-node-id="ejeubHBPOTsowtl9hped1f"><!--pnid:yqmsBAEHUUuhChtGf23bFK-->6　操作与引导</h1>
+
+<h2 data-page-node-id="GOweeVB66XAjmMksAUVyFS"><!--pnid:UNJi9gSQ7uHzNFhysZH4GF-->6.1　触控规范</h2>
+
+<table data-page-node-id="lihUmF1SPnhZq38VTWObN1">
+<caption data-page-node-id="VI9JtJzb1ryWsvflsdxo7z"><!--pnid:j7cjrbiE9nmwCcmMdvj2jR-->表 6-1　触控参数</caption>
+<thead data-page-node-id="L0kV2uCeGEXYdfR2zDxxzC"><tr data-page-node-id="FRGgw9fubWh8M23Ehw4gVa"><th data-page-node-id="xxktgBDjmOPdcbXw6YIiWz" style="width:3.4cm"><!--pnid:881on3vjNZgx26TMvH4Mvz-->项</th><th data-page-node-id="lD7EfM2S7wONlsWCX2QIo2" style="width:4.6cm"><!--pnid:sSmDOgjVK4gJKNjsMSVMg6-->v1.0</th><th data-page-node-id="IjF5arleowvpT99WAYpOuH"><!--pnid:w69vE3ts3XoWlGeRLNiDIj-->v2.0</th></tr></thead>
+<tbody data-page-node-id="mpGiTPQZRnUEbKXM7YbdVd">
+<tr data-page-node-id="XcwumNxPTNlgJeDYmlx2iI"><td data-page-node-id="fpBrTclNGhb4COQPnOy1LV"><!--pnid:EduzYYIjy0ISIowegdtTa0-->主交互</td><td data-page-node-id="gp6rS4MZfn0shrqV7MePyM"><!--pnid:9tOEn6wjo0IXheo3vzicbD-->点按，热区外扩 12%，最小 88 × 88</td><td data-page-node-id="ea5a2SYyghv7ZRnSo4Z6tN"><!--pnid:oQmgn4o2SB1WSi8lcSGzdn-->点按，热区外扩 15%，最小 96 × 96；相邻热区重叠时取上层物件</td></tr>
+<tr data-page-node-id="zYhymdho2cHao6bNqrX0jq"><td data-page-node-id="iMvEufzAAuu9GuLX4OqSpx"><!--pnid:6mfPtKE31PbTV9IsaiU1tr-->拖拽</td><td data-page-node-id="OdFhsFxQiyF25pCNtBgonI"><!--pnid:EALuVryMB4a08r9xqxwH6y-->按住拖到箱子松手生效</td><td data-page-node-id="STLghnGPiX50BbqaOJxdC6"><!--pnid:DjgWL36KsX41yH46Key7kW-->保留为备选，但仅对“可拾取且能直飞”的物品生效；拖到错误箱子按 R2/R3 处理</td></tr>
+<tr data-page-node-id="sYSYaujgQZ0JkHDjs3ohB4"><td data-page-node-id="BQgJ95wCd1isNBY2oEoARJ"><!--pnid:F8ksnBzAIy0X1PmUzrnyl8-->响应时延</td><td data-page-node-id="4g4C9O9ragm7ORgxKQs3fR"><!--pnid:ln0TR23D6GEQyCp5iUE0sS-->点击到响应 ≤50ms</td><td data-page-node-id="s91EHDXEqN3XpZreIyXSWa"><!--pnid:HsmsqxCosdrknV2opNH6JL-->≤50ms（指视觉起效），完整结算可在 200ms 内完成</td></tr>
+<tr data-page-node-id="Q4HZmACkDim7M9MQUwPIdL"><td data-page-node-id="vyVBQFAL1KhOvinx7rKofk"><!--pnid:fA98Pi03luDUWR7NTcq43B-->防连点</td><td data-page-node-id="yUevVK1M0nUwNbqfL6XSwr"><!--pnid:SME1xJRyDLkrMz4TzVeExz-->同一物品 300ms 去重</td><td data-page-node-id="Q29PBaGwINFNSkPsg5O4cp"><!--pnid:ENN51A8TbpT4m4K5ixtney-->不变；另加全局点击间隔 80ms 去抖</td></tr>
+<tr data-page-node-id="KnOrSwTwCubNYZ4PXkKhan"><td data-page-node-id="fIdKQzPuC5Q65rsF37aRU1"><!--pnid:F0Y4rFacH7JjmFMwk68MCs-->长按</td><td data-page-node-id="eZl7O3QZ4hOT6JnAkQW93E"><!--pnid:8fLMFSFIJYaJHwgKf0j8Xt-->400ms 显示物品名与类别</td><td data-page-node-id="FuXq2piObk2UxgVZAk3UWq"><!--pnid:DLFwCjv8GPtGHZKBPR4Fdp-->不变；默认开启，第 10 关后在设置中可关</td></tr>
+</tbody>
+</table>
+
+<h2 data-page-node-id="KgfdB8vpSMlDk8kNvlY9NJ"><!--pnid:Dn4dOXpXi9v4WRmzRTbW1F-->6.2　新手引导</h2>
+
+<p data-page-node-id="QqhQf4w4h9HqBXR3CtbtLk"><!--pnid:0VwCwaIJHauqMsLRwA8GrW-->引导只做在前三关，形式是“手指影子 + 高亮目标 + 单句短文案”，每关最多出现两次，不阻断点击。第 1 关第一次点击前出现食指影子指向最上层的线轴，点击后消失；第 2 关出现一次“被挡住的是点不动的”提示，配以抖动示例；第 3 关出现一次“箱子不对，先放槽里”提示。所有引导文案不超过 12 个字。第 4 关起不再出现任何强引导，卡关 30 秒后由提示按钮接管。</p>
+
+<h2 data-page-node-id="GojFMJuV0jIMaTY9R02IHi"><!--pnid:STgcYjQzrCx1Gw1j9eGFCv-->6.3　容错与降难</h2>
+
+<p data-page-node-id="n1lq8GDYbZhx8tXYE3tdip"><!--pnid:1TSKKXvJqdz5VrKQXDhBAr-->前 3 关不设失败：槽满时不判负，改为自动扩 1 格（上限 7 格）并短暂提示。卡关 30 秒且无操作时，底部提示按钮亮起并显示“看提示”，第一次免费、第二次看视频；40 秒仍无操作则出现指向某个可直飞物件的呼吸光标，不消耗次数。连续失败 3 次的关卡，下次进入槽位临时 +1 至 6 格，通关后恢复。断网时主线、道具、金币全部可用，仅排行榜与每日同关提示“联网后可参与”。</p>
+
+<h2 data-page-node-id="FU4kXHlJpx0ulQkYZWkAMR"><!--pnid:ylzcwDsYkmbUbXEDMF6nhP-->6.4　中老年适配</h2>
+
+<p data-page-node-id="esS0RHGJqr4bgTWeuoqDhm"><!--pnid:Wieup4OREfGJqe1JMiOIZY-->设置页提供“大字模式”，把状态栏、按钮文字、结算数字整体放大 20%，场景物件尺寸不变（放大物件会破坏布局）；全局音效默认开启，震动默认关闭；关键按钮全部放在屏幕下三分之一，顶部只留返回与设置；所有确认类弹窗不超过两个按钮，主按钮在右且尺寸更大；不出现倒计时压迫、不出现“限时领取”类红点；连续 30 秒无操作不自动跳转任何页面。这些条目在上线前按“55 岁以上用户 3 人实机试玩”逐条验收。</p>
+</div>
